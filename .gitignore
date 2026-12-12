@@ -28,6 +28,6 @@ next-env.d.ts
 
 # local design spec archives & scratch files
 /stitch_flexespaces_coworking_platform/
-/stitch_flexespaces_coworking_platform.zip
+*.zip
 /code.html
 /data/uploads/
