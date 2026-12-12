@@ -1,0 +1,591 @@
+[
+  {
+    "id": "sector-44",
+    "slug": "sector-44",
+    "publicRoute": "/sector-44",
+    "type": "coworking",
+    "headerVariant": "sector-44",
+    "breadcrumbCategory": "Gurugram Locations",
+    "breadcrumbCategoryHref": "/coworking",
+    "breadcrumbCurrent": "Flexespaces — Sector 44",
+    "primaryBadge": "250+ SEATS",
+    "secondaryBadge": "5 MINS FROM HUDA CITY CENTRE METRO",
+    "name": "Flexespaces — Sector 44",
+    "tagline": "Enterprise-ready coworking near HUDA City Centre Metro",
+    "address": "Plot No. 44, Institutional Area, Sector 44, Near HUDA City Centre Metro Station, Gurugram, Haryana 122003",
+    "overview": "Situated in the heart of Gurugram's prime institutional and corporate hub, Flexespaces Sector 44 offers a sleek, enterprise-ready workspace just minutes from the Yellow Line Metro. Designed for corporates, consulting firms, and scaling startups that value prestige and connectivity.",
+    "highlightsTitle": "Workspace Highlights",
+    "highlightsBadge": "ENTERPRISE READY",
+    "highlights": [
+      {
+        "label": "Total Capacity",
+        "value": "250+ SEATS"
+      },
+      {
+        "label": "Managed Suites",
+        "value": "2 SUITES (30–50 SEATS)"
+      },
+      {
+        "label": "Private Cabins",
+        "value": "12 CABINS (4–25 SEATS)"
+      },
+      {
+        "label": "Starting Price",
+        "value": "₹5,500 / SEAT / MO",
+        "accent": true
+      },
+      {
+        "label": "Best For",
+        "value": "Corporates & Consultants",
+        "accent": true
+      }
+    ],
+    "primaryCtaLabel": "Book a Free Tour",
+    "whatsappCtaLabel": "WhatsApp Us",
+    "whatsappText": "Hi there, I want to know about Flexespaces Sector 44!",
+    "images": [
+      {
+        "id": "s44-1",
+        "url": "/images/sector44-main.jpg",
+        "alt": "Flexespaces Sector 44 main executive coworking floor and workstations"
+      },
+      {
+        "id": "s44-2",
+        "url": "/images/sector44-boardroom.jpg",
+        "alt": "16-seater glass-walled AV boardroom at Flexespaces Sector 44"
+      },
+      {
+        "id": "s44-3",
+        "url": "/images/sector44-cabins.jpg",
+        "alt": "Sound-insulated private office cabins and phone booths at Sector 44"
+      }
+    ],
+    "capacityEyebrow": "FLOOR CONFIGURATION",
+    "capacityHeading": "Capacity & Seating Breakdown",
+    "capacityDescription": "Flexible floorplate options in Sector 44 designed to accommodate individual consultants, growing teams, and custom 50-seat corporate hubs.",
+    "capacityCol1Header": "Workspace Format",
+    "capacityCol2Header": "Inventory",
+    "capacityCol3Header": "Configuration & Ideal Use",
+    "capacityRows": [
+      {
+        "id": "s44-r1",
+        "format": "Total Hub Capacity",
+        "inventory": "250+ Seats",
+        "configuration": "Full-floor enterprise-grade workspace near HUDA City Centre"
+      },
+      {
+        "id": "s44-r2",
+        "format": "Enterprise Managed Suites",
+        "inventory": "2 Custom Suites",
+        "configuration": "30–50 seats each with dedicated VLAN, branding, and private access"
+      },
+      {
+        "id": "s44-r3",
+        "format": "Private Cabins",
+        "inventory": "12 Cabins",
+        "configuration": "Ranging from 4-seaters to 25-seaters with acoustic glass partitions"
+      },
+      {
+        "id": "s44-r4",
+        "format": "Dedicated Desks",
+        "inventory": "60 Workstations",
+        "configuration": "Ergonomic fixed workstations with lockable pedestals"
+      },
+      {
+        "id": "s44-r5",
+        "format": "Hot / Flexi Desks",
+        "inventory": "25 Open-Zone Seats",
+        "configuration": "Flexible drop-in seating for hybrid teams and visiting consultants"
+      },
+      {
+        "id": "s44-r6",
+        "format": "Meeting & Conference Rooms",
+        "inventory": "3 AV Rooms",
+        "configuration": "6-seater huddle, 10-seater meeting room, and 16-seater AV boardroom"
+      }
+    ],
+    "amenitiesEyebrow": "ALL-INCLUSIVE INFRASTRUCTURE",
+    "amenitiesHeading": "Key Amenities Included",
+    "amenitiesDescription": "Every workstation and suite at Sector 44 is backed by enterprise-grade connectivity, security, and on-site hospitality.",
+    "amenities": [
+      {
+        "id": "s44-a1",
+        "icon": "wifi",
+        "title": "Dual-ISP Fiber Wi-Fi & LAN",
+        "description": "Redundant high-speed internet with dedicated VLAN options for enterprise security."
+      },
+      {
+        "id": "s44-a2",
+        "icon": "bolt",
+        "title": "100% Power & Central HVAC",
+        "description": "Uninterrupted DG power backup and climate-controlled work zones."
+      },
+      {
+        "id": "s44-a3",
+        "icon": "fingerprint",
+        "title": "Biometric & RFID Security",
+        "description": "Controlled floor access paired with 24/7 CCTV surveillance across common areas."
+      },
+      {
+        "id": "s44-a4",
+        "icon": "local_cafe",
+        "title": "Artisanal Tea & Coffee",
+        "description": "Unlimited freshly brewed tea, coffee, and infused water throughout the day."
+      },
+      {
+        "id": "s44-a5",
+        "icon": "support_agent",
+        "title": "Reception & Mail Handling",
+        "description": "Trained front-desk hospitality for guest check-in, couriers, and client visits."
+      },
+      {
+        "id": "s44-a6",
+        "icon": "call",
+        "title": "Phone Booths & Lounge",
+        "description": "Soundproof call booths for confidential calls and relaxed breakout lounges."
+      },
+      {
+        "id": "s44-a7",
+        "icon": "print",
+        "title": "Print, Scan & Copy Hub",
+        "description": "High-speed multifunction printing and scanning station ready on demand."
+      },
+      {
+        "id": "s44-a8",
+        "icon": "local_parking",
+        "title": "Basement & Surface Parking",
+        "description": "Ample dedicated parking for team members and visiting clients."
+      }
+    ],
+    "locationEyebrow": "CONNECTIVITY & NEIGHBORHOOD",
+    "locationHeading": "Location Highlights",
+    "locationHighlights": [
+      {
+        "id": "s44-l1",
+        "metric": "5 mins",
+        "description": "From HUDA City Centre Metro Station (Yellow Line)"
+      },
+      {
+        "id": "s44-l2",
+        "metric": "10 mins",
+        "description": "From Cyber City & MG Road commercial corridors"
+      },
+      {
+        "id": "s44-l3",
+        "metric": "25 mins",
+        "description": "From Indira Gandhi International Airport (T3)"
+      },
+      {
+        "id": "s44-l4",
+        "metric": "Prime Hub",
+        "description": "Surrounded by cafés, business hotels, and corporate HQs"
+      }
+    ],
+    "similarSpace": {
+      "sectionEyebrow": "SIMILAR SPACE IN GURUGRAM",
+      "badge": "180+ SEATS",
+      "title": "Flexespaces — Sector 49",
+      "description": "5th Floor, Eros City Square, Sohna Road. Ideal for Startups, SMEs, MSMEs, and hybrid teams in South Gurugram.",
+      "image": "/images/sector49-similar.jpg",
+      "imageAlt": "Flexespaces Sector 49 workspace on Sohna Road",
+      "ctaLabel": "Explore Sector 49",
+      "ctaHref": "/coworking"
+    },
+    "tourEyebrow": "SCHEDULE A VISIT",
+    "tourHeading": "Tour Flexespaces Sector 44 This Week",
+    "tourDescription": "Walk the floorplate, test the acoustic cabins, and discuss custom managed-suite layouts with our workspace team—zero obligation.",
+    "tourCtaLabel": "Request a Callback / Book a Tour",
+    "tourWhatsappText": "Hi there, I want to book a tour for Sector 44!"
+  },
+  {
+    "id": "udyog-vihar",
+    "slug": "udyog-vihar",
+    "publicRoute": "/udyog-vihar",
+    "type": "coworking",
+    "headerVariant": "coworking",
+    "breadcrumbCategory": "Coworking",
+    "breadcrumbCategoryHref": "/coworking",
+    "breadcrumbCurrent": "Flexespaces — Udyog Vihar",
+    "primaryBadge": "400+ SEATS",
+    "secondaryBadge": "5 MINS FROM DLF CYBER CITY & NH-48",
+    "name": "Flexespaces — Udyog Vihar, Gurugram",
+    "tagline": "Corporate coworking and turnkey managed office floors near Cyber City",
+    "address": "Plot No. 218, Phase IV, Udyog Vihar, Near DLF Cyber City & NH-48, Gurugram, Haryana 122015",
+    "overview": "Positioned in Gurugram's prime enterprise district just minutes from Cyber City and the Delhi border, Flexespaces Udyog Vihar is built for corporates, MNCs, and scaling SMEs requiring large private cabins and custom-built 2,000–4,000 sq. ft. managed office floors.",
+    "highlightsTitle": "Workspace Highlights",
+    "highlightsBadge": "CORPORATE CORRIDOR",
+    "highlights": [
+      {
+        "label": "Total Capacity",
+        "value": "400+ SEATS"
+      },
+      {
+        "label": "Managed Floors",
+        "value": "2,000–4,000 SQ. FT."
+      },
+      {
+        "label": "Private Cabins",
+        "value": "18 CABINS (10–100+ SEATS)"
+      },
+      {
+        "label": "Starting Price",
+        "value": "₹6,000 / SEAT / MO",
+        "accent": true
+      },
+      {
+        "label": "Best For",
+        "value": "Corporates, MNCs & Large SMEs",
+        "accent": true
+      }
+    ],
+    "primaryCtaLabel": "Book a Free Tour",
+    "whatsappCtaLabel": "WhatsApp Us",
+    "whatsappText": "Hi there, I want to know about Flexespaces Udyog Vihar!",
+    "images": [
+      {
+        "id": "uv-1",
+        "url": "/images/hub-udyog-vihar.jpg",
+        "alt": "Flexespaces Udyog Vihar corporate coworking reception and executive floor"
+      },
+      {
+        "id": "uv-2",
+        "url": "/images/udyog-vihar-managed-floor.jpg",
+        "alt": "Custom-built managed office floor with glass executive cabins at Udyog Vihar"
+      },
+      {
+        "id": "uv-3",
+        "url": "/images/segment-corporates.jpg",
+        "alt": "14-seater glass-walled executive AV boardroom and lounge at Udyog Vihar"
+      }
+    ],
+    "capacityEyebrow": "FLOOR CONFIGURATION",
+    "capacityHeading": "Capacity & Seating Breakdown",
+    "capacityDescription": "Enterprise-grade floorplates in Udyog Vihar Phase IV designed for regional headquarters, department wings, and custom managed suites with zero fit-out CapEx.",
+    "capacityCol1Header": "Workspace Format",
+    "capacityCol2Header": "Inventory",
+    "capacityCol3Header": "Configuration & Ideal Use",
+    "capacityRows": [
+      {
+        "id": "uv-r1",
+        "format": "Total Hub Capacity",
+        "inventory": "400+ Seats",
+        "configuration": "Multi-floor corporate center minutes from DLF Cyber City & NH-48"
+      },
+      {
+        "id": "uv-r2",
+        "format": "Dedicated Managed Floors",
+        "inventory": "2,000–4,000 sq. ft.",
+        "configuration": "Turnkey branded HQs with private reception, dedicated VLAN fiber & SLA management"
+      },
+      {
+        "id": "uv-r3",
+        "format": "Enterprise Private Cabins",
+        "inventory": "18 Cabins",
+        "configuration": "10-seater suites up to 100+ seat department wings with biometric access"
+      },
+      {
+        "id": "uv-r4",
+        "format": "Dedicated Workstations",
+        "inventory": "90 Workstations",
+        "configuration": "Fixed ergonomic desks with dual-monitor power bays and lockable pedestals"
+      },
+      {
+        "id": "uv-r5",
+        "format": "Flexible / Hybrid Desks",
+        "inventory": "35 Open-Zone Seats",
+        "configuration": "Plug-and-play seating starting at ₹6,000/seat for agile project teams"
+      },
+      {
+        "id": "uv-r6",
+        "format": "Boardrooms & Training Suites",
+        "inventory": "4 AV Rooms",
+        "configuration": "Two 8-seater huddles, a 14-seater AV boardroom, and a 24-seater training hall"
+      }
+    ],
+    "amenitiesEyebrow": "ALL-INCLUSIVE INFRASTRUCTURE",
+    "amenitiesHeading": "Key Amenities Included",
+    "amenitiesDescription": "Built for enterprise IT compliance and uninterrupted operations—consolidated into one predictable monthly invoice.",
+    "amenities": [
+      {
+        "id": "uv-a1",
+        "icon": "wifi",
+        "title": "Dual-ISP Fiber & Isolated VLAN",
+        "description": "99.9% uptime leased-line fiber with dedicated server racks and enterprise firewall readiness."
+      },
+      {
+        "id": "uv-a2",
+        "icon": "bolt",
+        "title": "100% DG Power & Central HVAC",
+        "description": "Redundant diesel generator backup and zoned climate control operating 24/7 for global shift teams."
+      },
+      {
+        "id": "uv-a3",
+        "icon": "fingerprint",
+        "title": "24/7 Biometric & Turnstile Access",
+        "description": "RFID floor security, digital visitor registration, and continuous CCTV monitoring."
+      },
+      {
+        "id": "uv-a4",
+        "icon": "local_cafe",
+        "title": "Executive Pantry & Café",
+        "description": "Unlimited freshly brewed tea, bean-to-cup coffee, and a curated corporate cafeteria."
+      },
+      {
+        "id": "uv-a5",
+        "icon": "support_agent",
+        "title": "Branded Reception & Mailroom",
+        "description": "Dedicated guest concierge, courier handling, and optional branded entry for managed floors."
+      },
+      {
+        "id": "uv-a6",
+        "icon": "call",
+        "title": "Acoustic Booths & Lounges",
+        "description": "Sound-insulated call pods for client calls plus spacious breakout zones on every wing."
+      },
+      {
+        "id": "uv-a7",
+        "icon": "print",
+        "title": "Enterprise Print & Scan Hub",
+        "description": "High-speed network printers, secure badge-release printing, and scanning stations."
+      },
+      {
+        "id": "uv-a8",
+        "icon": "local_parking",
+        "title": "Multi-Level & EV Parking",
+        "description": "Dedicated basement and surface bays with EV charging points for leadership and staff."
+      }
+    ],
+    "locationEyebrow": "CONNECTIVITY & NEIGHBORHOOD",
+    "locationHeading": "Location Highlights",
+    "locationHighlights": [
+      {
+        "id": "uv-l1",
+        "metric": "5 mins",
+        "description": "From DLF Cyber City & Rapid Metro Phase 2 Station"
+      },
+      {
+        "id": "uv-l2",
+        "metric": "3 mins",
+        "description": "Direct entry onto NH-48 (Delhi–Jaipur Expressway)"
+      },
+      {
+        "id": "uv-l3",
+        "metric": "15 mins",
+        "description": "From Indira Gandhi International Airport (Terminal 3)"
+      },
+      {
+        "id": "uv-l4",
+        "metric": "Enterprise Hub",
+        "description": "Surrounded by Fortune 500 offices, 5-star hotels & Ambience Mall"
+      }
+    ],
+    "similarSpace": {
+      "sectionEyebrow": "SIMILAR SPACE IN GURUGRAM",
+      "badge": "250+ SEATS",
+      "title": "Flexespaces — Sector 44",
+      "description": "Plot No. 44, Institutional Area near HUDA City Centre Metro. Ideal for Corporates, Consulting Firms, and scaling teams.",
+      "image": "/images/sector44-main.jpg",
+      "imageAlt": "Flexespaces Sector 44 workspace near HUDA City Centre Metro",
+      "ctaLabel": "Explore Sector 44",
+      "ctaHref": "/sector-44"
+    },
+    "tourEyebrow": "SCHEDULE A VISIT",
+    "tourHeading": "Tour Flexespaces Udyog Vihar This Week",
+    "tourDescription": "Walk our Phase IV enterprise floorplates, review custom 2,000–4,000 sq. ft. managed office layouts, and get a turnkey quote within 24 hours.",
+    "tourCtaLabel": "Request a Callback / Book a Tour",
+    "tourWhatsappText": "Hi there, I want to book a tour for Udyog Vihar!"
+  },
+  {
+    "id": "residences",
+    "slug": "residences",
+    "publicRoute": "/residences",
+    "type": "coliving",
+    "headerVariant": "coliving",
+    "breadcrumbCategory": "Coliving",
+    "breadcrumbCategoryHref": "/coliving",
+    "breadcrumbCurrent": "Flexespaces Residences — Gurugram",
+    "primaryBadge": "60+ EXECUTIVE SUITES",
+    "secondaryBadge": "SEPARATE RESIDENTIAL PROPERTY · FROM ₹3,500 / NIGHT",
+    "name": "Flexespaces Residences — Gurugram",
+    "tagline": "Dedicated corporate coliving suites, private floors & guest houses",
+    "address": "Block C, Sushant Lok Phase I, Peaceful Residential Enclave (Near Galleria Market & Sector 44), Gurugram, Haryana 122002",
+    "overview": "Located in a calm, tree-lined residential enclave completely separate from our commercial coworking hubs, Flexespaces Residences delivers hotel-grade private suites, dedicated 3–30 room corporate floors, and full-building guest houses under consolidated GST billing.",
+    "highlightsTitle": "Residence Highlights",
+    "highlightsBadge": "CORPORATE STAYS",
+    "highlights": [
+      {
+        "label": "Flex Rooms",
+        "value": "2–6 ROOMS · ₹3,500 / NIGHT"
+      },
+      {
+        "label": "Complete Private Floors",
+        "value": "3–30 ROOMS · TEAM BATCHES"
+      },
+      {
+        "label": "Corporate Guest Houses",
+        "value": "160–540 SQ. YARDS"
+      },
+      {
+        "label": "Best For",
+        "value": "Founders, Relocating & MNC Teams",
+        "accent": true
+      }
+    ],
+    "primaryCtaLabel": "Schedule a Tour",
+    "whatsappCtaLabel": "WhatsApp Us",
+    "whatsappText": "Hi there, I want to enquire about Flexespaces Residences Gurugram!",
+    "images": [
+      {
+        "id": "res-1",
+        "url": "/images/coliving-residence.jpg",
+        "alt": "Flexespaces Residences sunlit executive coliving suite and ergonomic work nook"
+      },
+      {
+        "id": "res-2",
+        "url": "/images/sector49-similar.jpg",
+        "alt": "Sunlit shared residential lounge and dining area at Flexespaces Residences"
+      },
+      {
+        "id": "res-3",
+        "url": "/images/sector44-cabins.jpg",
+        "alt": "Private residential floor corridor and executive suite entries at Flexespaces Residences"
+      }
+    ],
+    "capacityEyebrow": "ACCOMMODATION INVENTORY",
+    "capacityHeading": "Stay Formats & Room Breakdown",
+    "capacityDescription": "Flexible corporate residential configurations—from individual executive suites booked nightly to private floors and managed standalone guest houses.",
+    "capacityCol1Header": "Stay Format",
+    "capacityCol2Header": "Inventory / Scale",
+    "capacityCol3Header": "Configuration & Ideal Use",
+    "capacityRows": [
+      {
+        "id": "res-r1",
+        "format": "Flex Rooms (Executive Suites)",
+        "inventory": "2–6 Rooms · ₹3,500/nt",
+        "configuration": "Private furnished rooms with ergonomic desk, fiber Wi-Fi & daily housekeeping"
+      },
+      {
+        "id": "res-r2",
+        "format": "Complete Private Floors",
+        "inventory": "3–30 Rooms · ₹3,500/nt",
+        "configuration": "Keycard-secured exclusive floor with shared lounge for onboarding & training batches"
+      },
+      {
+        "id": "res-r3",
+        "format": "Corporate Guest Houses",
+        "inventory": "160–540 sq. yards",
+        "configuration": "Full-building managed residences with dedicated caretaker & custom dining for MNC leadership"
+      },
+      {
+        "id": "res-r4",
+        "format": "Extended-Stay Studios",
+        "inventory": "12 Studio Suites",
+        "configuration": "Long-stay suites featuring private kitchenette, balcony, and dedicated workspace"
+      },
+      {
+        "id": "res-r5",
+        "format": "Residential Lounges & Dining",
+        "inventory": "3 Shared Lounges",
+        "configuration": "Calm communal lounges, stocked pantry kitchens, and daily breakfast/dinner plans"
+      },
+      {
+        "id": "res-r6",
+        "format": "Billing & Lock-In Terms",
+        "inventory": "Single GST Invoice",
+        "configuration": "Flexible nightly, weekly, or monthly corporate terms with zero brokerage or hidden utilities"
+      }
+    ],
+    "amenitiesEyebrow": "ALL-INCLUSIVE HOSPITALITY",
+    "amenitiesHeading": "Residence Amenities Included",
+    "amenitiesDescription": "Every room, private floor, and guest house includes hotel-grade housekeeping, security, and work-ready connectivity managed in-house.",
+    "amenities": [
+      {
+        "id": "res-a1",
+        "icon": "cleaning_services",
+        "title": "Daily Housekeeping & Linen",
+        "description": "Hotel-grade room cleaning, fresh bed linen, and towel replacements on a fixed daily schedule."
+      },
+      {
+        "id": "res-a2",
+        "icon": "wifi",
+        "title": "High-Speed Fiber & Work Desk",
+        "description": "Dedicated ergonomic study desk and reliable high-speed fiber Wi-Fi in every suite."
+      },
+      {
+        "id": "res-a3",
+        "icon": "restaurant",
+        "title": "Curated Dining & Pantry",
+        "description": "Nutritious daily breakfast and dinner plans alongside stocked shared kitchenettes."
+      },
+      {
+        "id": "res-a4",
+        "icon": "fingerprint",
+        "title": "24/7 Caretaker & Biometric",
+        "description": "Round-the-clock on-site caretaker desk, keycard floor entry, and full perimeter CCTV."
+      },
+      {
+        "id": "res-a5",
+        "icon": "bolt",
+        "title": "100% Power Backup & AC",
+        "description": "Uninterrupted DG power backup, split climate control, and 24/7 hot water bundled in."
+      },
+      {
+        "id": "res-a6",
+        "icon": "receipt_long",
+        "title": "Consolidated GST Billing",
+        "description": "One clean corporate invoice per month—eliminating fragmented employee hotel reimbursements."
+      },
+      {
+        "id": "res-a7",
+        "icon": "local_laundry_service",
+        "title": "On-Demand Laundry & Ironing",
+        "description": "Convenient doorstep wash, dry, and press service tailored for visiting executives."
+      },
+      {
+        "id": "res-a8",
+        "icon": "local_parking",
+        "title": "Dedicated Resident Parking",
+        "description": "Secure stilt and street-front parking inside a gated residential lane."
+      }
+    ],
+    "locationEyebrow": "CONNECTIVITY & NEIGHBORHOOD",
+    "locationHeading": "Location Highlights",
+    "locationHighlights": [
+      {
+        "id": "res-l1",
+        "metric": "8 mins",
+        "description": "From HUDA City Centre Metro & Sector 44 Corporate Hub"
+      },
+      {
+        "id": "res-l2",
+        "metric": "12 mins",
+        "description": "From DLF Cyber City & Udyog Vihar Business Corridor"
+      },
+      {
+        "id": "res-l3",
+        "metric": "20 mins",
+        "description": "From Indira Gandhi International Airport (Terminal 3)"
+      },
+      {
+        "id": "res-l4",
+        "metric": "Quiet Enclave",
+        "description": "Gated residential lane near Galleria Market, parks & healthcare"
+      }
+    ],
+    "similarSpace": {
+      "sectionEyebrow": "PAIR WITH COWORKING IN GURUGRAM",
+      "badge": "400+ SEATS",
+      "title": "Flexespaces — Udyog Vihar",
+      "description": "Combine your team's residential stays with plug-and-play cabins or a managed office floor 12 minutes away near Cyber City.",
+      "image": "/images/hub-udyog-vihar.jpg",
+      "imageAlt": "Flexespaces Udyog Vihar corporate coworking hub",
+      "ctaLabel": "Explore Udyog Vihar",
+      "ctaHref": "/udyog-vihar"
+    },
+    "tourEyebrow": "SCHEDULE A RESIDENCE VISIT",
+    "tourHeading": "Tour Flexespaces Residences This Week",
+    "tourDescription": "Inspect our executive Flex Rooms, Private Floors, and standalone Corporate Guest Houses—or request a custom quote for your upcoming team batch.",
+    "tourCtaLabel": "Schedule a Residence Tour",
+    "tourWhatsappText": "Hi there, I want to book a tour for Flexespaces Residences Gurugram!"
+  }
+]

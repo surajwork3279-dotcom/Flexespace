@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.material-symbols-outlined.text-body-sm {
+  font-size: 13px;
+}
+
+.material-symbols-outlined.text-body-md {
+  font-size: 15px;
+}
+
+.material-symbols-outlined.text-title-md {
+  font-size: 16px;
+}
+
+.material-symbols-outlined.text-title-lg {
+  font-size: 18px;
+}
+
+.material-symbols-outlined.text-headline-sm {
+  font-size: 22px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes testimonial-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-testimonial-marquee {
+  display: flex;
+  width: max-content;
+  animation: testimonial-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.animate-testimonial-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-blog-marquee {
+  display: flex;
+  width: max-content;
+  animation: testimonial-marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-blog-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
