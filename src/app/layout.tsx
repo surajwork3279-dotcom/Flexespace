@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Red_Hat_Text, Source_Code_Pro } from "next/font/google";
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import "./globals.css";
 
 const redHatText = Red_Hat_Text({
@@ -48,6 +49,7 @@ export default function RootLayout({
       </head>
       <body className="bg-surface text-on-surface antialiased font-body">
         {children}
+        <FloatingWhatsAppButton />
       </body>
     </html>
   );
