@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogCarousel } from "@/components/BlogCarousel";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { TopUtilityBar } from "@/components/TopUtilityBar";
@@ -1666,13 +1667,10 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 9. Blog Section — Continuous Horizontal Carousel (Just Above Footer) */}
-        <section
-          id="blogs"
-          className="bg-surface border-b border-outline overflow-hidden"
-        >
-          <div className="py-section-md lg:py-section-lg flex flex-col gap-gutter-xl">
-            <div className="max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        {/* 9. Blog Section — Contained Carousel with Left & Right Arrows (Just Above Footer) */}
+        <section id="blogs" className="bg-surface border-b border-outline">
+          <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-section-md lg:py-section-lg flex flex-col gap-gutter-xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
               <div className="flex flex-col gap-gutter-sm max-w-2xl">
                 <span
                   className="font-mono text-mono-sm text-primary"
@@ -1701,98 +1699,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            {/* Seamless Infinite Horizontal Blog Carousel */}
-            <div
-              className="w-full overflow-hidden"
-              aria-label="Flexespaces blog articles carousel"
-            >
-              <div className="animate-blog-marquee">
-                {[0, 1].map((trackIndex) => (
-                  <div
-                    key={trackIndex}
-                    aria-hidden={trackIndex === 1}
-                    className="flex items-stretch gap-gutter-lg pr-gutter-lg shrink-0"
-                  >
-                    {publishedBlogs.map((post) => (
-                      <article
-                        key={`${trackIndex}-${post.id}`}
-                        data-component-id="card-action"
-                        data-component-type="card"
-                        data-component-variant="action"
-                        className="w-[320px] sm:w-[360px] lg:w-[400px] shrink-0 bg-surface-container-low border border-outline rounded-lg overflow-hidden flex flex-col justify-between"
-                      >
-                        <div>
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            tabIndex={trackIndex === 1 ? -1 : undefined}
-                            className="block overflow-hidden border-b border-outline"
-                          >
-                            <img
-                              src={post.image}
-                              alt={post.imageAlt}
-                              className="w-full h-48 object-cover block"
-                            />
-                          </Link>
-                          <div className="p-gutter-lg flex flex-col gap-gutter-sm">
-                            <div className="flex items-center justify-between gap-gutter-sm">
-                              <span
-                                className="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs font-mono text-mono-sm"
-                                data-design-text-token="mono-sm"
-                              >
-                                {post.category}
-                              </span>
-                              <span
-                                className="font-mono text-mono-sm text-on-surface-variant tabular-nums"
-                                data-design-text-token="mono-sm"
-                              >
-                                {post.readTime}
-                              </span>
-                            </div>
-                            <Link
-                              href={`/blog/${post.slug}`}
-                              tabIndex={trackIndex === 1 ? -1 : undefined}
-                              className="font-title text-title-lg text-on-surface hover:text-primary transition-colors duration-state-change text-balance"
-                              data-design-text-token="title-lg"
-                            >
-                              {post.title}
-                            </Link>
-                            <p
-                              className="font-body text-body-sm text-on-surface-variant text-pretty"
-                              data-design-text-token="body-sm"
-                            >
-                              {post.excerpt}
-                            </p>
-                          </div>
-                        </div>
-                        <footer className="px-gutter-lg py-gutter-md bg-surface border-t border-outline flex items-center justify-between gap-gutter-sm">
-                          <span
-                            className="font-mono text-mono-sm text-on-surface-variant tabular-nums"
-                            data-design-text-token="mono-sm"
-                          >
-                            {post.date}
-                          </span>
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            tabIndex={trackIndex === 1 ? -1 : undefined}
-                            className="font-label text-label-md text-primary hover:text-primary-hover inline-flex items-center gap-gutter-xs transition-colors duration-state-change"
-                          >
-                            <span data-design-text-token="label-md">
-                              Read Article
-                            </span>
-                            <span
-                              className="material-symbols-outlined text-body-md"
-                              aria-hidden="true"
-                            >
-                              arrow_forward
-                            </span>
-                          </Link>
-                        </footer>
-                      </article>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <BlogCarousel posts={publishedBlogs} />
           </div>
         </section>
       </main>
