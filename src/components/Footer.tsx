@@ -1,139 +1,78 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-type ActivePage = "home" | "about" | "coworking" | "coliving" | "sector-44" | "blog";
-
-interface FooterProps {
-  activePage: ActivePage;
-}
-
-export function Footer({ activePage }: FooterProps) {
-  const isSector44 = activePage === "sector-44";
+export function Footer() {
+  const pathname = usePathname() || "/";
+  const isHome = pathname === "/";
+  const isAbout = pathname === "/about";
+  const isCoworking =
+    pathname === "/coworking" ||
+    pathname === "/sector-44" ||
+    pathname === "/udyog-vihar";
+  const isColiving = pathname === "/coliving" || pathname === "/residences";
+  const isBlog = pathname.startsWith("/blog");
 
   return (
-    <footer className="bg-surface text-on-surface">
-      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-section-md grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl border-b border-outline">
-        {/* Associate With Us */}
-        <div className="flex flex-col gap-gutter-md">
-          <h4
-            className="font-label text-label-md text-on-surface uppercase"
-            data-design-text-token="label-md"
-          >
-            Associate With Us
-          </h4>
-          <ul className="flex flex-col gap-gutter-sm">
-            <li>
-              <a
-                href="#contact"
-                className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                data-design-text-token="body-sm"
-              >
-                {isSector44
-                  ? "Partner With Us (Landlords & Owners)"
-                  : "Partner With Us (Landlords & Property Owners)"}
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                data-design-text-token="body-sm"
-              >
-                Channel Partners &amp; Brokers
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                data-design-text-token="body-sm"
-              >
-                Enterprise &amp; Bulk Inquiries
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                data-design-text-token="body-sm"
-              >
-                Careers
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        {/* Relevant Links */}
-        <div className="flex flex-col gap-gutter-md">
-          <h4
-            className="font-label text-label-md text-on-surface uppercase"
-            data-design-text-token="label-md"
-          >
-            Relevant Links
-          </h4>
-          {isSector44 ? (
-            <ul className="flex flex-col gap-gutter-sm">
+    <footer className="bg-light-surface text-light-on-surface border-t border-light-outline-variant">
+      <div className="max-w-7xl mx-auto px-5 md:px-page-margin pt-16 pb-24 sm:pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-light-outline-variant">
+          {/* Associate With Us */}
+          <div className="flex flex-col gap-4">
+            <h3 className="font-label text-label-md tracking-wider uppercase text-light-on-surface">
+              ASSOCIATE WITH US
+            </h3>
+            <ul className="flex flex-col gap-2.5">
               <li>
                 <Link
-                  href="/"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
+                  href="/#contact"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                 >
-                  Home
+                  Partner With Us (Landlords &amp; Property Owners)
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/about"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
+                  href="/#contact"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                 >
-                  About Us
+                  Channel Partners &amp; Brokers
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#why-us"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
+                  href="/#contact"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                 >
-                  Coworking &amp; Coliving
+                  Enterprise &amp; Bulk Inquiries
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/coworking"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
+                  href="/#contact"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                 >
-                  Gurugram Locations
+                  Careers
                 </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
-                >
-                  Contact Us
-                </a>
               </li>
             </ul>
-          ) : (
-            <ul className="flex flex-col gap-gutter-sm">
+          </div>
+
+          {/* Relevant Links */}
+          <div className="flex flex-col gap-4">
+            <h3 className="font-label text-label-md tracking-wider uppercase text-light-on-surface">
+              RELEVANT LINKS
+            </h3>
+            <ul className="flex flex-col gap-2.5">
               <li>
                 <Link
                   href="/"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
+                  className={
+                    isHome
+                      ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
+                      : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                  }
                 >
                   Home
                 </Link>
@@ -142,11 +81,10 @@ export function Footer({ activePage }: FooterProps) {
                 <Link
                   href="/about"
                   className={
-                    activePage === "about"
-                      ? "font-body text-body-sm text-primary transition-colors duration-state-change"
-                      : "font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+                    isAbout
+                      ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
+                      : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   }
-                  data-design-text-token="body-sm"
                 >
                   About
                 </Link>
@@ -155,199 +93,184 @@ export function Footer({ activePage }: FooterProps) {
                 <Link
                   href="/coworking"
                   className={
-                    activePage === "coworking"
-                      ? "font-body text-body-sm text-primary transition-colors duration-state-change"
-                      : "font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+                    isCoworking
+                      ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
+                      : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   }
-                  data-design-text-token="body-sm"
                 >
-                  Coworking (Sector 32 &amp; Udyog Vihar)
+                  Coworking (Sector 32, Sector 44 &amp; Udyog Vihar)
                 </Link>
               </li>
               <li>
                 <Link
                   href="/coliving"
                   className={
-                    activePage === "coliving"
-                      ? "font-body text-body-sm text-primary transition-colors duration-state-change"
-                      : "font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+                    isColiving
+                      ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
+                      : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   }
-                  data-design-text-token="body-sm"
                 >
                   Coliving
                 </Link>
               </li>
               <li>
                 <Link
-                  href={activePage === "home" ? "#testimonials" : "/#testimonials"}
-                  className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
+                  href={isHome ? "#testimonials" : "/#testimonials"}
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                 >
                   Media Gallery
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/blog"
+                  href="/blogs"
                   className={
-                    activePage === "blog"
-                      ? "font-body text-body-sm text-primary transition-colors duration-state-change"
-                      : "font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
+                    isBlog
+                      ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
+                      : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                   }
-                  data-design-text-token="body-sm"
                 >
                   Blog
                 </Link>
               </li>
               <li>
-                <a
-                  href="#contact"
-                  className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                  data-design-text-token="body-sm"
+                <Link
+                  href={isHome ? "#contact" : "/#contact"}
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
                 >
                   Contact Us
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Other Verticals */}
+          <div className="flex flex-col gap-4">
+            <h3 className="font-label text-label-md tracking-wider uppercase text-light-on-surface">
+              OTHER VERTICALS
+            </h3>
+            <ul className="flex flex-col gap-2.5">
+              <li>
+                <a
+                  href="https://flexettle.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary inline-flex items-center gap-1 transition-colors duration-state-change"
+                >
+                  <span>Corporate Real Estate Advisory — Flexettle</span>
+                  <span
+                    className="material-symbols-outlined text-[14px]"
+                    aria-hidden="true"
+                  >
+                    open_in_new
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://flexewealth.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary inline-flex items-center gap-1 transition-colors duration-state-change"
+                >
+                  <span>Portfolio Management — Flexewealth</span>
+                  <span
+                    className="material-symbols-outlined text-[14px]"
+                    aria-hidden="true"
+                  >
+                    open_in_new
+                  </span>
                 </a>
               </li>
             </ul>
-          )}
-        </div>
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <a
+                href="https://www.linkedin.com/company/flexettle"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://www.facebook.com/flexettle"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+              >
+                Facebook
+              </a>
+              <a
+                href="https://www.instagram.com/flexettle"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://www.twitter.com/flexettle"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+              >
+                X
+              </a>
+            </div>
+          </div>
 
-        {/* Other Verticals */}
-        <div className="flex flex-col gap-gutter-md">
-          <h4
-            className="font-label text-label-md text-on-surface uppercase"
-            data-design-text-token="label-md"
-          >
-            Other Verticals
-          </h4>
-          <ul className="flex flex-col gap-gutter-sm">
-            <li>
+          {/* Office Addresses & Direct Contact */}
+          <div className="flex flex-col gap-4">
+            <h3 className="font-label text-label-md tracking-wider uppercase text-light-on-surface">
+              OFFICE ADDRESSES &amp; CONTACT
+            </h3>
+            <div className="flex flex-col gap-2.5">
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                <strong className="font-semibold text-light-on-surface">
+                  Corporate Office:
+                </strong>{" "}
+                1st Floor, Plot No 44, Sector 44, near HUDA City Centre,
+                Gurugram, Haryana, India 122003
+              </p>
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                <strong className="font-semibold text-light-on-surface">
+                  Registered Office:
+                </strong>{" "}
+                505, 5th Floor, Eros City Square, Sector 49, Rosewood City,
+                Gurugram, Haryana, India 122018
+              </p>
               <a
-                href="https://flexettle.vercel.app/"
+                href="https://wa.me/919899557876?text=Hi%20there%2C%20I%20want%20to%20know%20about%20Flexespaces%20coworking%20%26%20coliving%20spaces%20in%20Gurugram!"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                data-design-text-token="body-sm"
+                className="font-label text-label-md text-light-primary hover:text-light-primary-hover hover:underline tabular-nums w-fit"
               >
-                Corporate Real Estate Advisory — Flexettle
+                WhatsApp: +91 98995 57876
               </a>
-            </li>
-            <li>
-              <a
-                href="https://flexewealth.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                data-design-text-token="body-sm"
-              >
-                Portfolio Management — Flexewealth
-              </a>
-            </li>
-          </ul>
-          <div className="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
-            <a
-              href="https://www.linkedin.com/company/flexettle"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-label text-label-md text-on-surface-variant hover:text-primary"
-              data-design-text-token="label-md"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://www.facebook.com/flexettle"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-label text-label-md text-on-surface-variant hover:text-primary"
-              data-design-text-token="label-md"
-            >
-              Facebook
-            </a>
-            <a
-              href="https://www.instagram.com/flexettle"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-label text-label-md text-on-surface-variant hover:text-primary"
-              data-design-text-token="label-md"
-            >
-              Instagram
-            </a>
-            <a
-              href="https://www.twitter.com/flexettle"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-label text-label-md text-on-surface-variant hover:text-primary"
-              data-design-text-token="label-md"
-            >
-              X
-            </a>
+            </div>
           </div>
         </div>
 
-        {/* Office Addresses & Direct Contact */}
-        <div className="flex flex-col gap-gutter-md">
-          <h4
-            className="font-label text-label-md text-on-surface uppercase"
-            data-design-text-token="label-md"
-          >
-            Office Addresses &amp; Contact
-          </h4>
-          <div className="flex flex-col gap-gutter-sm">
-            <p
-              className="font-body text-body-sm text-on-surface-variant"
-              data-design-text-token="body-sm"
+        {/* Bottom Legal Bar */}
+        <div className="pt-8 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-body text-body-sm text-light-on-surface-variant">
+          <span>
+            © 2026 Flexespaces (A Flexettle Initiative · Gangaur Realtech and
+            Relocations Pvt Ltd). All rights reserved.
+          </span>
+          <div className="flex items-center gap-6 shrink-0">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-light-primary transition-colors duration-state-change"
             >
-              <strong className="font-semibold text-on-surface">
-                Corporate Office:
-              </strong>{" "}
-              1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurgaon,
-              HARYANA, INDIA 122003
-            </p>
-            <p
-              className="font-body text-body-sm text-on-surface-variant"
-              data-design-text-token="body-sm"
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms-and-conditions"
+              className="hover:text-light-primary transition-colors duration-state-change"
             >
-              <strong className="font-semibold text-on-surface">
-                Registered Office:
-              </strong>{" "}
-              505, 5th Floor, Eros City Square, Sector 49, Rosewood City,
-              Gurgaon, HARYANA, INDIA 122018
-            </p>
-            <a
-              href="https://api.whatsapp.com/send?phone=919899557876&text=Hi+there%2C+I+want+to+know+about+your+services%21"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-mono-sm text-primary hover:text-primary-hover tabular-nums"
-              data-design-text-token="mono-sm"
-            >
-              WhatsApp: +91 98995 57876
-            </a>
+              Terms &amp; Conditions
+            </Link>
           </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
-        <span
-          className="font-body text-body-sm text-on-surface-variant"
-          data-design-text-token="body-sm"
-        >
-          © 2026 Flexespaces. All rights reserved.
-        </span>
-        <div className="flex items-center gap-gutter-lg">
-          <a
-            href="#privacy"
-            className="font-body text-body-sm text-on-surface-variant hover:text-primary"
-            data-design-text-token="body-sm"
-          >
-            Privacy Policy
-          </a>
-          <a
-            href="#terms"
-            className="font-body text-body-sm text-on-surface-variant hover:text-primary"
-            data-design-text-token="body-sm"
-          >
-            Terms &amp; Conditions
-          </a>
         </div>
       </div>
     </footer>

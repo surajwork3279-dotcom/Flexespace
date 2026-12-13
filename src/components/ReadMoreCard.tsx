@@ -28,41 +28,29 @@ export function ReadMoreCard({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-      <div className="flex items-center justify-between gap-gutter-sm">
-        <div className="w-10 h-10 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+    <article className="bg-light-surface border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-2">
+        <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
           <span
-            className="material-symbols-outlined text-title-lg"
+            className="material-symbols-outlined text-[20px]"
             aria-hidden="true"
           >
             {icon}
           </span>
         </div>
-        <span
-          className="inline-flex items-center rounded-full bg-surface-container-low border border-outline px-gutter-sm py-gutter-xs font-mono text-mono-sm text-primary tabular-nums"
-          data-design-text-token="mono-sm"
-        >
+        <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">
           {badge}
         </span>
       </div>
 
-      <div className="flex flex-col gap-gutter-xs">
-        <span
-          className="font-mono text-mono-sm text-on-surface-variant"
-          data-design-text-token="mono-sm"
-        >
+      <div className="flex flex-col gap-1.5">
+        <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
           {eyebrow}
         </span>
-        <h3
-          className="font-title text-title-lg text-on-surface"
-          data-design-text-token="title-lg"
-        >
+        <h3 className="font-title text-title-lg text-light-on-surface">
           {title}
         </h3>
-        <p
-          className="font-body text-body-md text-on-surface-variant"
-          data-design-text-token="body-md"
-        >
+        <p className="font-body text-body-md text-light-on-surface-variant">
           {summary}
         </p>
       </div>
@@ -71,35 +59,25 @@ export function ReadMoreCard({
       <div
         id={id}
         hidden={!expanded}
-        className="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-xs"
+        className="pt-3 border-t border-light-outline-variant flex flex-col gap-1.5"
       >
-        <span
-          className="font-label text-label-md text-on-surface"
-          data-design-text-token="label-md"
-        >
+        <span className="font-label text-label-md text-light-on-surface">
           {detailHeading}
         </span>
-        <p
-          className="font-body text-body-sm text-on-surface-variant"
-          data-design-text-token="body-sm"
-        >
+        <p className="font-body text-body-sm text-light-on-surface-variant">
           {detailBody}
         </p>
       </div>
 
-      <div className="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-sm">
-        <div className="flex flex-wrap items-center gap-gutter-xs">
-          <span
-            className="font-mono text-mono-sm text-on-surface-variant mr-gutter-xs"
-            data-design-text-token="mono-sm"
-          >
-            BEST FOR:
+      <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-3 mt-auto">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant mr-1">
+            Best for:
           </span>
           {bestFor.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center rounded-full bg-surface-container-low border border-outline px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface"
-              data-design-text-token="label-md"
+              className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md"
             >
               {tag}
             </span>
@@ -107,16 +85,14 @@ export function ReadMoreCard({
         </div>
         <button
           type="button"
-          className="read-more-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover w-fit transition-colors duration-state-change"
+          className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:text-light-primary-hover w-fit transition-colors duration-state-change"
           aria-expanded={expanded}
           aria-controls={id}
           onClick={() => setExpanded((prev) => !prev)}
         >
-          <span className="btn-text" data-design-text-token="label-md">
-            {expanded ? "Read Less" : "Read More"}
-          </span>
+          <span>{expanded ? "Read Less" : "Read More"}</span>
           <span
-            className="material-symbols-outlined text-body-md btn-icon"
+            className="material-symbols-outlined text-[18px]"
             aria-hidden="true"
           >
             {expanded ? "expand_less" : "expand_more"}

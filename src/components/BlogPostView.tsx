@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { formatBlogDate } from "@/lib/date";
 import type { BlogBlock, BlogPost } from "@/lib/types";
 import { ImageDropzone } from "./ImageDropzone";
 import { InlineEditable } from "./InlineEditable";
@@ -138,90 +139,102 @@ export function BlogPostView({
   return (
     <main id="top" className="flex-1">
       {/* 1. Article Header, Cover Image & Editorial Body */}
-      <article className="bg-surface border-b border-outline">
-        <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-section-md flex flex-col gap-gutter-xl">
-          {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-gutter-xs"
-          >
-            {editable ? (
-              <span className="font-body text-body-sm text-on-surface-variant">
-                Home
-              </span>
-            ) : (
-              <Link
-                href="/"
-                className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                data-design-text-token="body-sm"
+      <article className="bg-light-surface border-b border-light-outline-variant">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-8">
+          {/* Top Back Link & Breadcrumb */}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-1.5"
+            >
+              {editable ? (
+                <span className="font-body text-body-sm text-light-on-surface-variant">
+                  Home
+                </span>
+              ) : (
+                <Link
+                  href="/"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                >
+                  Home
+                </Link>
+              )}
+              <span
+                className="font-body text-body-sm text-light-on-surface-variant"
+                aria-hidden="true"
               >
-                Home
+                /
+              </span>
+              {editable ? (
+                <span className="font-body text-body-sm text-light-on-surface-variant">
+                  Blog
+                </span>
+              ) : (
+                <Link
+                  href="/blogs"
+                  className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                >
+                  Blog
+                </Link>
+              )}
+              <span
+                className="font-body text-body-sm text-light-on-surface-variant"
+                aria-hidden="true"
+              >
+                /
+              </span>
+              <span className="font-label text-label-md text-light-on-surface">
+                {post.category || "UNCATEGORIZED"}
+              </span>
+            </nav>
+
+            {!editable && (
+              <Link
+                href="/blogs"
+                className="font-label text-label-md text-light-primary hover:text-light-primary-hover inline-flex items-center gap-1.5 transition-colors duration-state-change"
+              >
+                <span
+                  className="material-symbols-outlined text-[16px]"
+                  aria-hidden="true"
+                >
+                  arrow_back
+                </span>
+                <span>Back to Flexespaces Journal</span>
               </Link>
             )}
-            <span
-              className="font-body text-body-sm text-on-surface-variant"
-              aria-hidden="true"
-            >
-              /
-            </span>
-            {editable ? (
-              <span className="font-body text-body-sm text-on-surface-variant">
-                Blog
-              </span>
-            ) : (
-              <Link
-                href="/blog"
-                className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
-                data-design-text-token="body-sm"
-              >
-                Blog
-              </Link>
-            )}
-            <span
-              className="font-body text-body-sm text-on-surface-variant"
-              aria-hidden="true"
-            >
-              /
-            </span>
-            <span
-              className="font-label text-label-md text-on-surface"
-              data-design-text-token="label-md"
-            >
-              {post.category || "UNCATEGORIZED"}
-            </span>
-          </nav>
+          </div>
 
           {/* Title & Metadata */}
-          <header className="max-w-4xl flex flex-col gap-gutter-md">
-            <div className="flex flex-wrap items-center gap-gutter-sm">
+          <div className="max-w-4xl flex flex-col gap-4">
+            <div className="flex flex-wrap items-center gap-2.5">
               {editable && (
-                <div className="inline-flex items-center rounded-sm border border-outline bg-surface-container-low p-0.5">
+                <div className="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-low p-0.5">
                   <button
                     type="button"
                     onClick={() => update({ status: "published" })}
-                    className={`px-gutter-sm py-1 rounded-sm font-mono text-mono-sm transition-colors ${
+                    className={`px-2.5 py-1 rounded font-label text-label-md transition-colors ${
                       post.status === "published"
-                        ? "bg-primary text-on-primary"
-                        : "text-on-surface-variant hover:text-on-surface"
+                        ? "bg-light-primary text-light-on-primary"
+                        : "text-light-on-surface-variant hover:text-light-on-surface"
                     }`}
                   >
-                    PUBLISHED
+                    Published
                   </button>
                   <button
                     type="button"
                     onClick={() => update({ status: "draft" })}
-                    className={`px-gutter-sm py-1 rounded-sm font-mono text-mono-sm transition-colors ${
+                    className={`px-2.5 py-1 rounded font-label text-label-md transition-colors ${
                       post.status === "draft"
-                        ? "bg-on-surface text-on-primary"
-                        : "text-on-surface-variant hover:text-on-surface"
+                        ? "bg-light-on-surface text-light-on-primary"
+                        : "text-light-on-surface-variant hover:text-light-on-surface"
                     }`}
                   >
-                    DRAFT
+                    Draft
                   </button>
                 </div>
               )}
 
-              <span className="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container">
                 <InlineEditable
                   editable={editable}
                   value={post.category}
@@ -229,30 +242,29 @@ export function BlogPostView({
                     update({ category: category.toUpperCase() })
                   }
                   placeholder="CATEGORY"
-                  className="font-mono text-mono-sm uppercase"
-                  dataDesignTextToken="mono-sm"
+                  className="font-label text-label-md uppercase"
                   ariaLabel="Blog category"
                 />
               </span>
 
-              <span
-                className="inline-flex items-center rounded-full bg-surface-container text-on-surface px-gutter-md py-gutter-xs border border-outline font-mono text-mono-sm tabular-nums"
-                data-design-text-token="mono-sm"
-              >
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant tabular-nums">
                 {post.readTime}
               </span>
 
-              <div className="inline-flex items-center gap-1 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <div className="inline-flex items-center gap-1.5 font-mono text-label-sm text-light-on-surface-variant tabular-nums">
                 <span>PUBLISHED</span>
-                <InlineEditable
-                  editable={editable}
-                  value={post.date}
-                  onChange={(date) => update({ date })}
-                  placeholder="Dec 12, 2026"
-                  className="font-mono text-mono-sm text-on-surface-variant uppercase tabular-nums"
-                  dataDesignTextToken="mono-sm"
-                  ariaLabel="Publish date"
-                />
+                {editable ? (
+                  <InlineEditable
+                    editable
+                    value={post.date}
+                    onChange={(date) => update({ date })}
+                    placeholder="12 Dec 2026"
+                    className="font-mono text-label-sm text-light-on-surface-variant tabular-nums"
+                    ariaLabel="Publish date"
+                  />
+                ) : (
+                  <span>{formatBlogDate(post.date)}</span>
+                )}
               </div>
             </div>
 
@@ -269,15 +281,14 @@ export function BlogPostView({
                 update(patch);
               }}
               placeholder="Enter blog post title..."
-              className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
-              dataDesignTextToken="display-lg"
+              className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
               ariaLabel="Blog title"
             />
 
             {editable && (
-              <div className="flex flex-wrap items-center gap-gutter-xs bg-surface-container-low border border-outline rounded-sm px-gutter-md py-gutter-sm">
-                <span className="font-mono text-mono-sm text-on-surface-variant">
-                  URL SLUG: /blog/
+              <div className="flex flex-wrap items-center gap-2 bg-light-surface-container-low border border-light-outline-variant rounded px-4 py-2">
+                <span className="font-mono text-label-sm text-light-on-surface-variant">
+                  URL SLUG: /blogs/
                 </span>
                 <input
                   type="text"
@@ -288,7 +299,7 @@ export function BlogPostView({
                     update({ slug: slugifyTitle(e.target.value) });
                   }}
                   placeholder="auto-generated-from-title"
-                  className="flex-1 min-w-[200px] bg-surface border border-outline rounded-sm px-gutter-sm py-1 font-mono text-mono-sm text-primary focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="flex-1 min-w-[200px] bg-light-surface border border-light-outline-variant rounded px-2.5 py-1 font-mono text-label-sm text-light-primary focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                 />
               </div>
             )}
@@ -300,18 +311,17 @@ export function BlogPostView({
               value={post.excerpt}
               onChange={(excerpt) => update({ excerpt })}
               placeholder="Write a concise summary / excerpt for cards and SEO..."
-              className="font-body text-body-lg text-on-surface-variant text-pretty"
-              dataDesignTextToken="body-lg"
+              className="font-body text-body-lg text-light-on-surface-variant text-pretty"
               ariaLabel="Blog excerpt"
             />
 
             {/* Tags Row */}
             {(editable || (post.tags && post.tags.length > 0)) && (
-              <div className="flex flex-wrap items-center gap-gutter-xs">
+              <div className="flex flex-wrap items-center gap-2">
                 {(post.tags || []).map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 rounded-full bg-surface-container-low border border-outline px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant"
+                    className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-md text-light-on-surface-variant"
                   >
                     <span>#{tag}</span>
                     {editable && (
@@ -323,7 +333,7 @@ export function BlogPostView({
                             tags: (post.tags || []).filter((t) => t !== tag),
                           })
                         }
-                        className="hover:text-error leading-none"
+                        className="hover:text-light-error leading-none"
                       >
                         ×
                       </button>
@@ -348,18 +358,18 @@ export function BlogPostView({
                         }
                       }}
                       placeholder="+ Add tag & Enter"
-                      className="w-36 rounded-full border border-dashed border-outline-variant bg-surface px-gutter-sm py-1 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0"
+                      className="w-36 rounded-full border border-dashed border-light-outline bg-light-surface px-3 py-1 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0"
                     />
                   </div>
                 )}
               </div>
             )}
 
-            <div className="pt-gutter-md border-t border-outline flex flex-wrap items-center justify-between gap-gutter-md">
-              <div className="flex items-center gap-gutter-sm flex-1 min-w-[240px]">
-                <div className="w-10 h-10 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <div className="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3 flex-1 min-w-[240px]">
+                <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
                   <span
-                    className="material-symbols-outlined text-title-lg"
+                    className="material-symbols-outlined text-[20px]"
                     aria-hidden="true"
                   >
                     person
@@ -371,8 +381,7 @@ export function BlogPostView({
                     value={post.author}
                     onChange={(author) => update({ author })}
                     placeholder="Author Name"
-                    className="font-title text-title-md text-on-surface"
-                    dataDesignTextToken="title-md"
+                    className="font-title text-title-md text-light-on-surface"
                     ariaLabel="Author name"
                   />
                   <InlineEditable
@@ -380,49 +389,33 @@ export function BlogPostView({
                     value={post.authorRole}
                     onChange={(authorRole) => update({ authorRole })}
                     placeholder="Author Role / Title"
-                    className="font-body text-body-sm text-on-surface-variant"
-                    dataDesignTextToken="body-sm"
+                    className="font-body text-body-sm text-light-on-surface-variant"
                     ariaLabel="Author role"
                   />
                 </div>
               </div>
-
-              {!editable && (
-                <Link
-                  href="/blog"
-                  className="font-label text-label-md text-primary hover:text-primary-hover inline-flex items-center gap-gutter-xs transition-colors duration-state-change"
-                >
-                  <span
-                    className="material-symbols-outlined text-body-md"
-                    aria-hidden="true"
-                  >
-                    arrow_back
-                  </span>
-                  <span data-design-text-token="label-md">All Articles</span>
-                </Link>
-              )}
             </div>
-          </header>
+          </div>
 
           {/* Cover Image (with Drag-and-Drop upload in Edit Mode) */}
-          <div className="flex flex-col gap-gutter-sm">
+          <div className="flex flex-col gap-2">
             {post.image ? (
-              <div className="relative border border-outline rounded-lg overflow-hidden bg-surface-container-low">
+              <div className="relative border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface-container-low">
                 <img
                   src={post.image}
                   alt={post.imageAlt || post.title}
                   className="w-full h-72 md:h-96 lg:h-[460px] object-cover block"
                 />
                 {editable && (
-                  <div className="p-gutter-md bg-surface border-t border-outline flex flex-col gap-gutter-sm">
-                    <div className="flex items-center justify-between gap-gutter-sm">
-                      <span className="font-mono text-mono-sm text-primary">
-                        COVER IMAGE
+                  <div className="p-4 bg-light-surface border-t border-light-outline-variant flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
+                        Cover Image
                       </span>
                       <button
                         type="button"
                         onClick={() => update({ image: "" })}
-                        className="font-label text-label-md text-error hover:underline"
+                        className="font-label text-label-md text-light-error hover:underline"
                       >
                         Remove Cover
                       </button>
@@ -462,24 +455,22 @@ export function BlogPostView({
           </div>
 
           {/* Editorial Content (Clean Single-Column max-w-4xl) */}
-          <div className="max-w-4xl flex flex-col gap-gutter-lg pt-gutter-md">
+          <div
+            className={
+              editable
+                ? "max-w-4xl flex flex-col gap-6 pt-4"
+                : "max-w-4xl blog-prose pt-2"
+            }
+          >
             {post.blocks.map((block, index) => {
               if (!editable) {
                 if (block.type === "heading") {
                   return block.level === 2 ? (
-                    <h2
-                      key={block.id}
-                      className="font-headline text-headline-md text-on-surface text-balance pt-gutter-sm"
-                      data-design-text-token="headline-md"
-                    >
+                    <h2 key={block.id} className="text-balance">
                       {block.text}
                     </h2>
                   ) : (
-                    <h3
-                      key={block.id}
-                      className="font-headline text-headline-sm text-on-surface text-balance pt-gutter-xs"
-                      data-design-text-token="headline-sm"
-                    >
+                    <h3 key={block.id} className="text-balance">
                       {block.text}
                     </h3>
                   );
@@ -487,11 +478,7 @@ export function BlogPostView({
 
                 if (block.type === "paragraph") {
                   return (
-                    <p
-                      key={block.id}
-                      className="font-body text-body-lg text-on-surface-variant text-pretty"
-                      data-design-text-token="body-lg"
-                    >
+                    <p key={block.id} className="text-pretty">
                       <RichInlineText text={block.text} />
                     </p>
                   );
@@ -500,12 +487,7 @@ export function BlogPostView({
                 if (block.type === "list") {
                   const ListTag = block.ordered ? "ol" : "ul";
                   return (
-                    <ListTag
-                      key={block.id}
-                      className={`flex flex-col gap-gutter-sm pl-gutter-lg font-body text-body-lg text-on-surface-variant ${
-                        block.ordered ? "list-decimal" : "list-disc"
-                      }`}
-                    >
+                    <ListTag key={block.id}>
                       {block.items.map((item, idx) => (
                         <li key={idx}>
                           <RichInlineText text={item} />
@@ -517,30 +499,24 @@ export function BlogPostView({
 
                 if (block.type === "quote") {
                   return (
-                    <blockquote
-                      key={block.id}
-                      className="border-l-4 border-primary bg-surface-container-low rounded-r-lg px-gutter-lg py-gutter-md font-body text-body-lg text-on-surface italic"
-                    >
-                      <RichInlineText text={block.text} />
+                    <blockquote key={block.id}>
+                      <p>
+                        <RichInlineText text={block.text} />
+                      </p>
                     </blockquote>
                   );
                 }
 
                 if (block.type === "image" && block.url) {
                   return (
-                    <figure
-                      key={block.id}
-                      className="flex flex-col gap-gutter-xs my-gutter-sm"
-                    >
-                      <div className="border border-outline rounded-lg overflow-hidden bg-surface-container-low">
-                        <img
-                          src={block.url}
-                          alt={block.alt || "Article visual"}
-                          className="w-full max-h-[420px] object-cover block"
-                        />
-                      </div>
+                    <figure key={block.id} className="my-6 flex flex-col gap-2">
+                      <img
+                        src={block.url}
+                        alt={block.alt || "Article visual"}
+                        className="w-full max-h-[420px] object-cover block"
+                      />
                       {block.caption && (
-                        <figcaption className="font-body text-body-sm text-on-surface-variant">
+                        <figcaption className="font-body text-body-sm text-light-on-surface-variant">
                           {block.caption}
                         </figcaption>
                       )}
@@ -555,19 +531,19 @@ export function BlogPostView({
               return (
                 <div
                   key={block.id}
-                  className="group relative rounded-lg border border-outline hover:border-primary/60 bg-surface p-gutter-md flex flex-col gap-gutter-sm transition-colors"
+                  className="group relative rounded-lg border border-light-outline-variant hover:border-light-primary/60 bg-light-surface p-4 flex flex-col gap-3 transition-colors"
                 >
                   {/* Block Toolbar */}
-                  <div className="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-outline">
-                    <div className="flex items-center gap-gutter-sm">
-                      <span className="font-mono text-mono-sm text-primary uppercase">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+                    <div className="flex items-center gap-2">
+                      <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
                         {block.type === "heading"
-                          ? `HEADING H${block.level}`
+                          ? `Heading H${block.level}`
                           : block.type === "list"
                             ? block.ordered
-                              ? "NUMBERED LIST"
-                              : "BULLET LIST"
-                            : block.type.toUpperCase()}
+                              ? "Numbered List"
+                              : "Bullet List"
+                            : block.type}
                       </span>
 
                       {block.type === "heading" && (
@@ -583,10 +559,10 @@ export function BlogPostView({
                                 ),
                               )
                             }
-                            className={`px-1.5 py-0.5 rounded-sm font-mono text-mono-sm ${
+                            className={`px-2 py-0.5 rounded font-mono text-label-sm ${
                               block.level === 2
-                                ? "bg-primary text-on-primary"
-                                : "bg-surface-container text-on-surface-variant"
+                                ? "bg-light-primary text-light-on-primary"
+                                : "bg-light-surface-container text-light-on-surface-variant"
                             }`}
                           >
                             H2
@@ -602,10 +578,10 @@ export function BlogPostView({
                                 ),
                               )
                             }
-                            className={`px-1.5 py-0.5 rounded-sm font-mono text-mono-sm ${
+                            className={`px-2 py-0.5 rounded font-mono text-label-sm ${
                               block.level === 3
-                                ? "bg-primary text-on-primary"
-                                : "bg-surface-container text-on-surface-variant"
+                                ? "bg-light-primary text-light-on-primary"
+                                : "bg-light-surface-container text-light-on-surface-variant"
                             }`}
                           >
                             H3
@@ -619,7 +595,7 @@ export function BlogPostView({
                             type="button"
                             title="Wrap selected text in **bold**"
                             onClick={() => wrapSelection(block.id, "**")}
-                            className="px-2 py-0.5 rounded-sm border border-outline hover:bg-primary-container font-label text-label-md text-on-surface"
+                            className="px-2 py-0.5 rounded border border-light-outline-variant hover:bg-light-primary-container font-label text-label-md text-light-on-surface"
                           >
                             <strong>B</strong>
                           </button>
@@ -627,7 +603,7 @@ export function BlogPostView({
                             type="button"
                             title="Wrap selected text in *italic*"
                             onClick={() => wrapSelection(block.id, "*")}
-                            className="px-2 py-0.5 rounded-sm border border-outline hover:bg-primary-container font-label text-label-md text-on-surface italic"
+                            className="px-2 py-0.5 rounded border border-light-outline-variant hover:bg-light-primary-container font-label text-label-md text-light-on-surface italic"
                           >
                             I
                           </button>
@@ -646,7 +622,7 @@ export function BlogPostView({
                               ),
                             )
                           }
-                          className="px-2 py-0.5 rounded-sm border border-outline hover:bg-primary-container font-mono text-mono-sm text-on-surface"
+                          className="px-2 py-0.5 rounded border border-light-outline-variant hover:bg-light-primary-container font-label text-label-md text-light-on-surface"
                         >
                           Switch to {block.ordered ? "Bullets" : "Numbers"}
                         </button>
@@ -659,9 +635,12 @@ export function BlogPostView({
                         title="Move block up"
                         disabled={index === 0}
                         onClick={() => moveBlock(index, -1)}
-                        className="w-7 h-7 rounded-sm border border-outline inline-flex items-center justify-center hover:bg-surface-container-low disabled:opacity-30"
+                        className="w-7 h-7 rounded border border-light-outline-variant inline-flex items-center justify-center hover:bg-light-surface-container-low disabled:opacity-30"
                       >
-                        <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                        <span
+                          className="material-symbols-outlined text-[16px]"
+                          aria-hidden="true"
+                        >
                           arrow_upward
                         </span>
                       </button>
@@ -670,9 +649,12 @@ export function BlogPostView({
                         title="Move block down"
                         disabled={index === post.blocks.length - 1}
                         onClick={() => moveBlock(index, 1)}
-                        className="w-7 h-7 rounded-sm border border-outline inline-flex items-center justify-center hover:bg-surface-container-low disabled:opacity-30"
+                        className="w-7 h-7 rounded border border-light-outline-variant inline-flex items-center justify-center hover:bg-light-surface-container-low disabled:opacity-30"
                       >
-                        <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                        <span
+                          className="material-symbols-outlined text-[16px]"
+                          aria-hidden="true"
+                        >
                           arrow_downward
                         </span>
                       </button>
@@ -680,9 +662,12 @@ export function BlogPostView({
                         type="button"
                         title="Delete block"
                         onClick={() => deleteBlock(block.id)}
-                        className="w-7 h-7 rounded-sm border border-outline inline-flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container"
+                        className="w-7 h-7 rounded border border-light-outline-variant inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container"
                       >
-                        <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                        <span
+                          className="material-symbols-outlined text-[16px]"
+                          aria-hidden="true"
+                        >
                           delete
                         </span>
                       </button>
@@ -705,8 +690,8 @@ export function BlogPostView({
                       }
                       className={
                         block.level === 2
-                          ? "font-headline text-headline-md text-on-surface"
-                          : "font-headline text-headline-sm text-on-surface"
+                          ? "font-headline text-headline-md text-light-on-surface"
+                          : "font-headline text-headline-sm text-light-on-surface"
                       }
                     />
                   )}
@@ -727,18 +712,18 @@ export function BlogPostView({
                           ),
                         )
                       }
-                      className="w-full rounded-sm border border-dashed border-primary/40 hover:border-primary focus:border-primary focus:border-solid bg-transparent px-gutter-sm py-gutter-xs font-body text-body-lg text-on-surface-variant focus:ring-0"
+                      className="w-full rounded border border-dashed border-light-primary/40 hover:border-light-primary focus:border-light-primary focus:border-solid bg-transparent px-3 py-2 font-body text-body-lg text-light-on-surface-variant focus:ring-0"
                     />
                   )}
 
                   {block.type === "list" && (
-                    <div className="flex flex-col gap-gutter-sm">
+                    <div className="flex flex-col gap-2">
                       {block.items.map((item, itemIdx) => (
                         <div
                           key={itemIdx}
-                          className="flex items-center gap-gutter-sm"
+                          className="flex items-center gap-2"
                         >
-                          <span className="font-mono text-mono-sm text-primary w-5 text-right shrink-0">
+                          <span className="font-mono text-label-sm text-light-primary w-5 text-right shrink-0">
                             {block.ordered ? `${itemIdx + 1}.` : "•"}
                           </span>
                           <input
@@ -758,7 +743,7 @@ export function BlogPostView({
                                 ),
                               )
                             }
-                            className="flex-1 rounded-sm border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-md text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"
+                            className="flex-1 rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-md text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                           />
                           <button
                             type="button"
@@ -777,9 +762,12 @@ export function BlogPostView({
                                 ),
                               )
                             }
-                            className="text-on-surface-variant hover:text-error p-1"
+                            className="text-light-on-surface-variant hover:text-light-error p-1"
                           >
-                            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                            <span
+                              className="material-symbols-outlined text-[16px]"
+                              aria-hidden="true"
+                            >
                               close
                             </span>
                           </button>
@@ -796,9 +784,12 @@ export function BlogPostView({
                             ),
                           )
                         }
-                        className="inline-flex items-center gap-1 font-label text-label-md text-primary w-fit pl-7"
+                        className="inline-flex items-center gap-1 font-label text-label-md text-light-primary w-fit pl-7"
                       >
-                        <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                        <span
+                          className="material-symbols-outlined text-[16px]"
+                          aria-hidden="true"
+                        >
                           add
                         </span>
                         <span>Add List Item</span>
@@ -807,7 +798,7 @@ export function BlogPostView({
                   )}
 
                   {block.type === "quote" && (
-                    <div className="border-l-4 border-primary pl-gutter-md">
+                    <div className="border-l-4 border-light-primary pl-4">
                       <InlineEditable
                         editable
                         multiline
@@ -821,15 +812,15 @@ export function BlogPostView({
                             ),
                           )
                         }
-                        className="font-body text-body-lg text-on-surface italic"
+                        className="font-body text-body-lg text-light-on-surface italic"
                       />
                     </div>
                   )}
 
                   {block.type === "image" && (
-                    <div className="flex flex-col gap-gutter-sm">
+                    <div className="flex flex-col gap-2">
                       {block.url ? (
-                        <div className="border border-outline rounded-lg overflow-hidden bg-surface-container-low">
+                        <div className="border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface-container-low">
                           <img
                             src={block.url}
                             alt={block.alt || "Inline image"}
@@ -873,7 +864,7 @@ export function BlogPostView({
                             ),
                           )
                         }
-                        className="w-full rounded-sm border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-sm text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"
+                        className="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                       />
                     </div>
                   )}
@@ -883,16 +874,19 @@ export function BlogPostView({
 
             {/* Add Rich Content Block Bar */}
             {editable && (
-              <div className="rounded-lg border-2 border-dashed border-outline-variant/60 bg-surface-container-low p-gutter-md flex flex-wrap items-center gap-gutter-sm">
-                <span className="font-mono text-mono-sm text-on-surface-variant mr-gutter-xs">
-                  ADD CONTENT BLOCK:
+              <div className="rounded-lg border-2 border-dashed border-light-outline/60 bg-light-surface-container-low p-4 flex flex-wrap items-center gap-2">
+                <span className="font-label text-label-md tracking-wider uppercase text-light-on-surface-variant mr-1">
+                  Add Content Block:
                 </span>
                 <button
                   type="button"
                   onClick={() => addBlock("heading")}
-                  className="inline-flex items-center gap-1 rounded-sm bg-surface border border-outline hover:border-primary hover:text-primary px-gutter-sm py-1.5 font-label text-label-md text-on-surface transition-colors"
+                  className="inline-flex items-center gap-1 rounded bg-light-surface border border-light-outline-variant hover:border-light-primary hover:text-light-primary px-3 py-1.5 font-label text-label-md text-light-on-surface transition-colors"
                 >
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
                     title
                   </span>
                   <span>Heading</span>
@@ -900,9 +894,12 @@ export function BlogPostView({
                 <button
                   type="button"
                   onClick={() => addBlock("paragraph")}
-                  className="inline-flex items-center gap-1 rounded-sm bg-surface border border-outline hover:border-primary hover:text-primary px-gutter-sm py-1.5 font-label text-label-md text-on-surface transition-colors"
+                  className="inline-flex items-center gap-1 rounded bg-light-surface border border-light-outline-variant hover:border-light-primary hover:text-light-primary px-3 py-1.5 font-label text-label-md text-light-on-surface transition-colors"
                 >
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
                     notes
                   </span>
                   <span>Paragraph</span>
@@ -910,9 +907,12 @@ export function BlogPostView({
                 <button
                   type="button"
                   onClick={() => addBlock("list", false)}
-                  className="inline-flex items-center gap-1 rounded-sm bg-surface border border-outline hover:border-primary hover:text-primary px-gutter-sm py-1.5 font-label text-label-md text-on-surface transition-colors"
+                  className="inline-flex items-center gap-1 rounded bg-light-surface border border-light-outline-variant hover:border-light-primary hover:text-light-primary px-3 py-1.5 font-label text-label-md text-light-on-surface transition-colors"
                 >
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
                     format_list_bulleted
                   </span>
                   <span>Bullet List</span>
@@ -920,9 +920,12 @@ export function BlogPostView({
                 <button
                   type="button"
                   onClick={() => addBlock("list", true)}
-                  className="inline-flex items-center gap-1 rounded-sm bg-surface border border-outline hover:border-primary hover:text-primary px-gutter-sm py-1.5 font-label text-label-md text-on-surface transition-colors"
+                  className="inline-flex items-center gap-1 rounded bg-light-surface border border-light-outline-variant hover:border-light-primary hover:text-light-primary px-3 py-1.5 font-label text-label-md text-light-on-surface transition-colors"
                 >
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
                     format_list_numbered
                   </span>
                   <span>Numbered List</span>
@@ -930,9 +933,12 @@ export function BlogPostView({
                 <button
                   type="button"
                   onClick={() => addBlock("quote")}
-                  className="inline-flex items-center gap-1 rounded-sm bg-surface border border-outline hover:border-primary hover:text-primary px-gutter-sm py-1.5 font-label text-label-md text-on-surface transition-colors"
+                  className="inline-flex items-center gap-1 rounded bg-light-surface border border-light-outline-variant hover:border-light-primary hover:text-light-primary px-3 py-1.5 font-label text-label-md text-light-on-surface transition-colors"
                 >
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
                     format_quote
                   </span>
                   <span>Quote</span>
@@ -940,9 +946,12 @@ export function BlogPostView({
                 <button
                   type="button"
                   onClick={() => addBlock("image")}
-                  className="inline-flex items-center gap-1 rounded-sm bg-surface border border-outline hover:border-primary hover:text-primary px-gutter-sm py-1.5 font-label text-label-md text-on-surface transition-colors"
+                  className="inline-flex items-center gap-1 rounded bg-light-surface border border-light-outline-variant hover:border-light-primary hover:text-light-primary px-3 py-1.5 font-label text-label-md text-light-on-surface transition-colors"
                 >
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
                     image
                   </span>
                   <span>Inline Image</span>
@@ -955,30 +964,24 @@ export function BlogPostView({
 
       {/* 2. Related Articles (Public View Only) */}
       {!editable && relatedPosts.length > 0 && (
-        <section className="bg-surface-container-low border-b border-outline">
-          <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-section-md lg:py-section-lg flex flex-col gap-gutter-xl">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-              <div className="flex flex-col gap-gutter-sm">
-                <span
-                  className="font-mono text-mono-sm text-primary"
-                  data-design-text-token="mono-sm"
-                >
-                  CONTINUE READING
+        <section className="bg-light-surface-container-low border-b border-light-outline-variant">
+          <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="flex flex-col gap-2">
+                <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
+                  Continue Reading
                 </span>
-                <h2
-                  className="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface text-balance"
-                  data-design-text-token="headline-md"
-                >
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface text-balance">
                   More From the Flexespaces Journal
                 </h2>
               </div>
               <Link
-                href="/blog"
-                className="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-gutter-xs transition-colors duration-state-change"
+                href="/blogs"
+                className="font-label text-label-lg text-light-primary hover:text-light-primary-hover inline-flex items-center gap-1.5 transition-colors duration-state-change"
               >
-                <span data-design-text-token="label-lg">View All Blogs</span>
+                <span>View All Blogs</span>
                 <span
-                  className="material-symbols-outlined text-title-md"
+                  className="material-symbols-outlined text-[18px]"
                   aria-hidden="true"
                 >
                   arrow_forward
@@ -986,16 +989,16 @@ export function BlogPostView({
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
               {relatedPosts.map((related) => (
                 <article
                   key={related.slug}
-                  className="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col justify-between h-full"
+                  className="bg-light-surface border border-light-outline-variant hover:border-light-primary rounded-lg overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change"
                 >
                   <div>
                     <Link
-                      href={`/blog/${related.slug}`}
-                      className="block overflow-hidden border-b border-outline"
+                      href={`/blogs/${related.slug}`}
+                      className="block overflow-hidden border-b border-light-outline-variant"
                     >
                       <img
                         src={related.image || "/images/hero-coworking.jpg"}
@@ -1003,54 +1006,42 @@ export function BlogPostView({
                         className="w-full h-44 object-cover block"
                       />
                     </Link>
-                    <div className="p-gutter-lg flex flex-col gap-gutter-sm">
-                      <div className="flex items-center justify-between gap-gutter-sm">
-                        <span
-                          className="font-mono text-mono-sm text-primary"
-                          data-design-text-token="mono-sm"
-                        >
+                    <div className="p-6 flex flex-col gap-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
                           {related.category}
                         </span>
-                        <span
-                          className="font-mono text-mono-sm text-on-surface-variant tabular-nums"
-                          data-design-text-token="mono-sm"
-                        >
+                        <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
                           {related.readTime}
                         </span>
                       </div>
-                      <h3
-                        className="font-title text-title-md text-on-surface text-balance"
-                        data-design-text-token="title-md"
-                      >
+                      <h3 className="font-title text-title-md text-light-on-surface text-balance">
                         <Link
-                          href={`/blog/${related.slug}`}
-                          className="hover:text-primary transition-colors duration-state-change"
+                          href={`/blogs/${related.slug}`}
+                          className="hover:text-light-primary transition-colors duration-state-change"
                         >
                           {related.title}
                         </Link>
                       </h3>
                     </div>
                   </div>
-                  <footer className="px-gutter-lg py-gutter-md bg-surface-container-low border-t border-outline flex items-center justify-between gap-gutter-sm">
-                    <span
-                      className="font-mono text-mono-sm text-on-surface-variant tabular-nums"
-                      data-design-text-token="mono-sm"
-                    >
-                      {related.date}
+                  <div className="px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-2">
+                    <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                      {formatBlogDate(related.date)}
                     </span>
                     <Link
-                      href={`/blog/${related.slug}`}
-                      className="font-label text-label-md text-primary hover:text-primary-hover inline-flex items-center gap-gutter-xs transition-colors duration-state-change"
+                      href={`/blogs/${related.slug}`}
+                      className="font-label text-label-md text-light-primary hover:text-light-primary-hover inline-flex items-center gap-1 transition-colors duration-state-change"
                     >
                       <span>Read</span>
                       <span
-                        className="material-symbols-outlined text-body-md"
+                        className="material-symbols-outlined text-[16px]"
                         aria-hidden="true"
                       >
                         arrow_forward
                       </span>
                     </Link>
-                  </footer>
+                  </div>
                 </article>
               ))}
             </div>
@@ -1060,45 +1051,31 @@ export function BlogPostView({
 
       {/* 3. Contact CTA Band (Public View Only) */}
       {!editable && (
-        <section id="contact" className="bg-surface border-b border-outline">
-          <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-section-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-xs max-w-2xl">
-              <span
-                className="font-mono text-mono-sm text-primary"
-                data-design-text-token="mono-sm"
-              >
-                BOOK A TOUR
+        <section
+          id="contact"
+          className="bg-light-surface border-b border-light-outline-variant"
+        >
+          <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="flex flex-col gap-2 max-w-2xl">
+              <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
+                Book a Tour
               </span>
-              <h2
-                className="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface text-balance"
-                data-design-text-token="headline-md"
-              >
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface text-balance">
                 Ready to See Flexespaces in Person?
               </h2>
-              <p
-                className="font-body text-body-md text-on-surface-variant text-pretty"
-                data-design-text-token="body-md"
-              >
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                 Share your seat count or stay dates and our Gurugram team will
                 schedule a walkthrough within 24 hours.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
               <a
                 href="https://api.whatsapp.com/send?phone=919899557876&text=Hi+there%2C+I+want+to+book+a+tour+at+Flexespaces%21"
                 target="_blank"
                 rel="noopener noreferrer"
-                data-component-id="button-primary"
-                data-component-type="button"
-                data-component-variant="primary"
-                className="inline-flex items-center justify-center rounded-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-sm min-h-12 transition-colors duration-state-change ease-state-change"
+                className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
               >
-                <span
-                  className="font-label text-label-lg"
-                  data-design-text-token="label-lg"
-                >
-                  Request a Callback / Book a Tour
-                </span>
+                <span>Request a Callback / Book a Tour</span>
               </a>
             </div>
           </div>

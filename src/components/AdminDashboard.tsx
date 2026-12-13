@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { formatBlogDate, getTodayBlogDate } from "@/lib/date";
 import type { BlogPost, PropertyData } from "@/lib/types";
 import { BlogPostView, slugifyTitle } from "./BlogPostView";
 import { PropertyDetailView } from "./PropertyDetailView";
@@ -23,11 +24,7 @@ interface ToastMessage {
 }
 
 function createEmptyBlog(): BlogPost {
-  const today = new Date().toLocaleDateString("en-US", {
-    month: "short",
-    day: "2-digit",
-    year: "numeric",
-  });
+  const today = getTodayBlogDate();
   return {
     id: "",
     slug: "",
@@ -69,10 +66,12 @@ export function AdminDashboard({
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
 
-  const [activeSection, setActiveSection] = useState<AdminSection>("properties");
+  const [activeSection, setActiveSection] =
+    useState<AdminSection>("properties");
 
   // Properties state (strictly the 3 existing properties — update only)
-  const [properties, setProperties] = useState<PropertyData[]>(initialProperties);
+  const [properties, setProperties] =
+    useState<PropertyData[]>(initialProperties);
   const [selectedPropertyId, setSelectedPropertyId] = useState<
     PropertyData["id"]
   >(initialProperties[0]?.id || "sector-44");
@@ -321,7 +320,7 @@ export function AdminDashboard({
             : `"${data.blog.title}" saved as Draft (hidden from public site).`,
         liveHref:
           data.blog.status === "published"
-            ? `/blog/${data.blog.slug}`
+            ? `/blogs/${data.blog.slug}`
             : undefined,
         tone: "success",
       });
@@ -373,32 +372,35 @@ export function AdminDashboard({
   // ──────────────────────────────────────────────────────────────────────────
   if (!authenticated) {
     return (
-      <div className="min-h-screen bg-surface-container-low flex flex-col justify-between">
-        <header className="bg-surface border-b border-outline">
-          <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-gutter-sm">
-              <div className="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+      <div className="min-h-screen bg-light-surface-container-low flex flex-col justify-between">
+        <header className="bg-light-surface border-b border-light-outline-variant">
+          <div className="max-w-7xl mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
                 <span
-                  className="material-symbols-outlined text-title-lg"
+                  className="material-symbols-outlined text-[20px]"
                   aria-hidden="true"
                 >
                   corporate_fare
                 </span>
               </div>
               <div className="flex flex-col">
-                <span className="font-headline text-title-lg text-on-surface leading-none">
-                  Flexespaces
+                <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
+                  FLEXESPACES
                 </span>
-                <span className="font-mono text-mono-sm text-on-surface-variant leading-tight">
+                <span className="font-label text-label-sm text-light-on-surface-variant tracking-wider uppercase leading-tight mt-0.5">
                   ADMIN CONSOLE
                 </span>
               </div>
             </Link>
             <Link
               href="/"
-              className="font-label text-label-md text-on-surface-variant hover:text-primary inline-flex items-center gap-gutter-xs"
+              className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary inline-flex items-center gap-1.5 transition-colors duration-state-change"
             >
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+              <span
+                className="material-symbols-outlined text-[16px]"
+                aria-hidden="true"
+              >
                 arrow_back
               </span>
               <span>Back to Public Website</span>
@@ -406,16 +408,16 @@ export function AdminDashboard({
           </div>
         </header>
 
-        <main className="flex-1 flex items-center justify-center px-gutter-md py-section-lg">
-          <div className="w-full max-w-md bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-mono text-mono-sm text-primary">
-                RESTRICTED ACCESS · FLEXESPACES CMS
+        <main className="flex-1 flex items-center justify-center px-5 py-section-lg">
+          <div className="w-full max-w-md bg-light-surface border border-light-outline-variant rounded-lg p-8 flex flex-col gap-6">
+            <div className="flex flex-col gap-1.5">
+              <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
+                Restricted Access · Flexespaces CMS
               </span>
-              <h1 className="font-headline text-headline-md text-on-surface">
+              <h1 className="font-headline text-headline-md text-light-on-surface">
                 Admin Dashboard Sign In
               </h1>
-              <p className="font-body text-body-md text-on-surface-variant">
+              <p className="font-body text-body-md text-light-on-surface-variant">
                 Sign in to live-edit Gurugram properties and publish articles to
                 the Flexespaces Journal.
               </p>
@@ -424,23 +426,23 @@ export function AdminDashboard({
             {loginError && (
               <div
                 role="alert"
-                className="rounded-sm bg-error-container text-on-error-container px-gutter-md py-gutter-sm font-body text-body-sm flex items-center gap-gutter-xs"
+                className="rounded bg-light-error-container text-light-on-error-container px-4 py-2.5 font-body text-body-sm flex items-center gap-2"
               >
-                <span className="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[18px] shrink-0"
+                  aria-hidden="true"
+                >
                   error
                 </span>
                 <span>{loginError}</span>
               </div>
             )}
 
-            <form
-              onSubmit={handleLogin}
-              className="flex flex-col gap-gutter-md"
-            >
-              <div className="flex flex-col gap-gutter-xs">
+            <form onSubmit={handleLogin} className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="admin-username"
-                  className="font-label text-label-lg text-on-surface"
+                  className="font-label text-label-lg text-light-on-surface"
                 >
                   Username
                 </label>
@@ -452,14 +454,14 @@ export function AdminDashboard({
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="admin"
-                  className="w-full rounded-sm border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="w-full rounded border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                 />
               </div>
 
-              <div className="flex flex-col gap-gutter-xs">
+              <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="admin-password"
-                  className="font-label text-label-lg text-on-surface"
+                  className="font-label text-label-lg text-light-on-surface"
                 >
                   Password
                 </label>
@@ -471,16 +473,19 @@ export function AdminDashboard({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-sm border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="w-full rounded border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loggingIn}
-                className="w-full inline-flex items-center justify-center gap-gutter-xs rounded-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-sm min-h-12 font-label text-label-lg transition-colors duration-state-change disabled:opacity-60 mt-gutter-xs"
+                className="w-full inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors duration-state-change disabled:opacity-60 mt-1"
               >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
                   lock_open
                 </span>
                 <span>{loggingIn ? "Signing In..." : "Sign In to Admin"}</span>
@@ -489,8 +494,8 @@ export function AdminDashboard({
           </div>
         </main>
 
-        <footer className="bg-surface border-t border-outline py-gutter-md text-center">
-          <span className="font-mono text-mono-sm text-on-surface-variant">
+        <footer className="bg-light-surface border-t border-light-outline-variant py-4 text-center">
+          <span className="font-mono text-label-sm uppercase tracking-wider text-light-on-surface-variant">
             FLEXESPACES · FLEXETTLE ECOSYSTEM ADMIN
           </span>
         </footer>
@@ -511,26 +516,26 @@ export function AdminDashboard({
     (activeSection === "blogs" && Boolean(editingBlog));
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface pb-28">
+    <div className="min-h-screen flex flex-col bg-light-surface pb-28">
       {/* Admin Top Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-surface border-b border-outline">
-        <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <header className="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-4 flex flex-wrap items-center justify-between gap-4">
           {/* Brand + Role */}
-          <div className="flex items-center gap-gutter-md">
-            <div className="flex items-center gap-gutter-sm">
-              <div className="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
                 <span
-                  className="material-symbols-outlined text-title-lg"
+                  className="material-symbols-outlined text-[20px]"
                   aria-hidden="true"
                 >
                   admin_panel_settings
                 </span>
               </div>
               <div className="flex flex-col">
-                <span className="font-headline text-title-lg text-on-surface leading-none">
-                  Flexespaces Admin
+                <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
+                  FLEXESPACES ADMIN
                 </span>
-                <span className="font-mono text-mono-sm text-primary leading-tight">
+                <span className="font-label text-label-sm text-light-primary tracking-wider uppercase leading-tight mt-0.5">
                   LIVE WYSIWYG CMS
                 </span>
               </div>
@@ -539,26 +544,29 @@ export function AdminDashboard({
             {/* Section Switcher */}
             <nav
               aria-label="Admin Sections"
-              className="flex items-center gap-gutter-xs bg-surface-container-low border border-outline rounded-sm p-1"
+              className="flex items-center gap-1 bg-light-surface-container-low border border-light-outline-variant rounded p-1"
             >
               <button
                 type="button"
                 onClick={() => setActiveSection("properties")}
-                className={`inline-flex items-center gap-gutter-xs rounded-sm px-gutter-md py-1.5 font-label text-label-md transition-colors duration-state-change ${
+                className={`inline-flex items-center gap-1.5 rounded px-4 py-1.5 font-label text-label-md transition-colors duration-state-change ${
                   activeSection === "properties"
-                    ? "bg-primary text-on-primary"
-                    : "text-on-surface-variant hover:text-on-surface"
+                    ? "bg-light-primary text-light-on-primary"
+                    : "text-light-on-surface-variant hover:text-light-on-surface"
                 }`}
               >
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[16px]"
+                  aria-hidden="true"
+                >
                   domain
                 </span>
                 <span>Properties</span>
                 <span
-                  className={`font-mono text-mono-sm px-1.5 rounded-full tabular-nums ${
+                  className={`font-mono text-label-sm px-1.5 rounded-full tabular-nums ${
                     activeSection === "properties"
-                      ? "bg-on-primary/20 text-on-primary"
-                      : "bg-surface-container text-on-surface-variant"
+                      ? "bg-light-on-primary/20 text-light-on-primary"
+                      : "bg-light-surface-container text-light-on-surface-variant"
                   }`}
                 >
                   {properties.length}
@@ -568,21 +576,24 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setActiveSection("blogs")}
-                className={`inline-flex items-center gap-gutter-xs rounded-sm px-gutter-md py-1.5 font-label text-label-md transition-colors duration-state-change ${
+                className={`inline-flex items-center gap-1.5 rounded px-4 py-1.5 font-label text-label-md transition-colors duration-state-change ${
                   activeSection === "blogs"
-                    ? "bg-primary text-on-primary"
-                    : "text-on-surface-variant hover:text-on-surface"
+                    ? "bg-light-primary text-light-on-primary"
+                    : "text-light-on-surface-variant hover:text-light-on-surface"
                 }`}
               >
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[16px]"
+                  aria-hidden="true"
+                >
                   article
                 </span>
                 <span>Blogs</span>
                 <span
-                  className={`font-mono text-mono-sm px-1.5 rounded-full tabular-nums ${
+                  className={`font-mono text-label-sm px-1.5 rounded-full tabular-nums ${
                     activeSection === "blogs"
-                      ? "bg-on-primary/20 text-on-primary"
-                      : "bg-surface-container text-on-surface-variant"
+                      ? "bg-light-on-primary/20 text-light-on-primary"
+                      : "bg-light-surface-container text-light-on-surface-variant"
                   }`}
                 >
                   {blogs.length}
@@ -592,24 +603,30 @@ export function AdminDashboard({
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-gutter-sm">
+          <div className="flex items-center gap-2">
             <Link
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-gutter-xs rounded-sm bg-surface hover:bg-surface-container-low text-on-surface border border-outline px-gutter-md py-gutter-xs min-h-9 font-label text-label-md transition-colors"
+              className="inline-flex items-center gap-1.5 rounded bg-light-surface hover:border-light-primary hover:text-light-primary text-light-on-surface border border-light-outline-variant px-4 py-2 min-h-10 font-label text-label-md transition-colors"
             >
               <span>View Public Site</span>
-              <span className="material-symbols-outlined text-body-sm text-primary" aria-hidden="true">
+              <span
+                className="material-symbols-outlined text-[14px] text-light-primary"
+                aria-hidden="true"
+              >
                 open_in_new
               </span>
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-gutter-xs rounded-sm bg-surface hover:bg-error-container text-on-surface hover:text-on-error-container border border-outline px-gutter-md py-gutter-xs min-h-9 font-label text-label-md transition-colors"
+              className="inline-flex items-center gap-1.5 rounded bg-light-surface hover:bg-light-error-container text-light-on-surface hover:text-light-on-error-container border border-light-outline-variant px-4 py-2 min-h-10 font-label text-label-md transition-colors"
             >
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+              <span
+                className="material-symbols-outlined text-[16px]"
+                aria-hidden="true"
+              >
                 logout
               </span>
               <span>Logout</span>
@@ -622,24 +639,28 @@ export function AdminDashboard({
       {toast && (
         <div
           role="status"
-          className={`fixed top-20 right-6 z-50 max-w-md bg-surface border rounded-lg p-gutter-md flex items-start gap-gutter-sm ${
-            toast.tone === "error" ? "border-error" : "border-primary"
+          className={`fixed top-20 right-6 z-50 max-w-md bg-light-surface border rounded-lg p-4 shadow-ambient flex items-start gap-3 ${
+            toast.tone === "error"
+              ? "border-light-error"
+              : "border-light-primary"
           }`}
         >
           <span
-            className={`material-symbols-outlined text-title-lg shrink-0 ${
-              toast.tone === "error" ? "text-error" : "text-primary"
+            className={`material-symbols-outlined text-[20px] shrink-0 ${
+              toast.tone === "error"
+                ? "text-light-error"
+                : "text-light-primary"
             }`}
             aria-hidden="true"
           >
             {toast.tone === "error" ? "error" : "check_circle"}
           </span>
-          <div className="flex flex-col gap-gutter-xs flex-1">
-            <span className="font-title text-title-md text-on-surface">
+          <div className="flex flex-col gap-1 flex-1">
+            <span className="font-title text-title-md text-light-on-surface">
               {toast.title}
             </span>
             {toast.detail && (
-              <span className="font-body text-body-sm text-on-surface-variant">
+              <span className="font-body text-body-sm text-light-on-surface-variant">
                 {toast.detail}
               </span>
             )}
@@ -648,10 +669,13 @@ export function AdminDashboard({
                 href={toast.liveHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-label-md text-primary hover:text-primary-hover inline-flex items-center gap-1 pt-1"
+                className="font-label text-label-md text-light-primary hover:text-light-primary-hover inline-flex items-center gap-1 pt-1"
               >
                 <span>Open Live Page</span>
-                <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[14px]"
+                  aria-hidden="true"
+                >
                   open_in_new
                 </span>
               </Link>
@@ -661,9 +685,12 @@ export function AdminDashboard({
             type="button"
             aria-label="Dismiss notification"
             onClick={() => setToast(null)}
-            className="text-on-surface-variant hover:text-on-surface"
+            className="text-light-on-surface-variant hover:text-light-on-surface"
           >
-            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-[16px]"
+              aria-hidden="true"
+            >
               close
             </span>
           </button>
@@ -676,13 +703,13 @@ export function AdminDashboard({
       {activeSection === "properties" && (
         <div className="flex flex-col flex-1">
           {/* Sub-header: 3 Fixed Properties Selector + Edit/Preview Toggle */}
-          <div className="bg-surface-container-low border-b border-outline">
-            <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
-              <div className="flex flex-col gap-gutter-xs">
-                <span className="font-mono text-mono-sm text-primary">
-                  PROPERTIES MANAGER · 3 EXISTING SPACES (UPDATE-ONLY)
+          <div className="bg-light-surface-container-low border-b border-light-outline-variant">
+            <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="flex flex-col gap-2">
+                <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
+                  Properties Manager · 3 Existing Spaces (Update-Only)
                 </span>
-                <div className="flex flex-wrap items-center gap-gutter-sm">
+                <div className="flex flex-wrap items-center gap-2">
                   {properties.map((prop) => {
                     const isSelected = prop.id === selectedPropertyId;
                     return (
@@ -690,14 +717,14 @@ export function AdminDashboard({
                         key={prop.id}
                         type="button"
                         onClick={() => selectProperty(prop.id)}
-                        className={`inline-flex items-center gap-gutter-xs rounded-sm border px-gutter-md py-gutter-xs min-h-10 transition-colors duration-state-change ${
+                        className={`inline-flex items-center gap-1.5 rounded border px-4 py-2 min-h-10 transition-colors duration-state-change ${
                           isSelected
-                            ? "bg-primary-container border-primary text-on-primary-container"
-                            : "bg-surface border-outline hover:border-outline-variant text-on-surface"
+                            ? "bg-light-primary-container border-light-primary text-light-on-primary-container"
+                            : "bg-light-surface border-light-outline-variant hover:border-light-primary text-light-on-surface"
                         }`}
                       >
                         <span
-                          className="material-symbols-outlined text-body-md text-primary"
+                          className="material-symbols-outlined text-[18px] text-light-primary"
                           aria-hidden="true"
                         >
                           {prop.type === "coworking" ? "domain" : "apartment"}
@@ -705,7 +732,7 @@ export function AdminDashboard({
                         <span className="font-label text-label-md">
                           {prop.name}
                         </span>
-                        <span className="font-mono text-mono-sm text-on-surface-variant uppercase hidden sm:inline">
+                        <span className="font-mono text-label-sm text-light-on-surface-variant uppercase hidden sm:inline">
                           · {prop.type}
                         </span>
                       </button>
@@ -714,18 +741,21 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
-                <div className="inline-flex items-center rounded-sm border border-outline bg-surface p-0.5">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="inline-flex items-center rounded border border-light-outline-variant bg-light-surface p-0.5">
                   <button
                     type="button"
                     onClick={() => setPropertyPreviewMode(false)}
-                    className={`inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-sm font-label text-label-md transition-colors ${
+                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded font-label text-label-md transition-colors ${
                       !propertyPreviewMode
-                        ? "bg-primary text-on-primary"
-                        : "text-on-surface-variant hover:text-on-surface"
+                        ? "bg-light-primary text-light-on-primary"
+                        : "text-light-on-surface-variant hover:text-light-on-surface"
                     }`}
                   >
-                    <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[15px]"
+                      aria-hidden="true"
+                    >
                       edit
                     </span>
                     <span>WYSIWYG Edit</span>
@@ -733,13 +763,16 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={() => setPropertyPreviewMode(true)}
-                    className={`inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-sm font-label text-label-md transition-colors ${
+                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded font-label text-label-md transition-colors ${
                       propertyPreviewMode
-                        ? "bg-primary text-on-primary"
-                        : "text-on-surface-variant hover:text-on-surface"
+                        ? "bg-light-primary text-light-on-primary"
+                        : "text-light-on-surface-variant hover:text-light-on-surface"
                     }`}
                   >
-                    <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[15px]"
+                      aria-hidden="true"
+                    >
                       visibility
                     </span>
                     <span>Live Preview</span>
@@ -751,10 +784,13 @@ export function AdminDashboard({
                     href={propertyDraft.publicRoute}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-sm bg-surface hover:bg-surface-container border border-outline px-gutter-md py-1.5 min-h-9 font-label text-label-md text-primary"
+                    className="inline-flex items-center gap-1 rounded bg-light-surface hover:bg-light-primary-container border border-light-primary px-4 py-1.5 min-h-10 font-label text-label-md text-light-primary transition-colors"
                   >
                     <span>Live Page</span>
-                    <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[14px]"
+                      aria-hidden="true"
+                    >
                       open_in_new
                     </span>
                   </Link>
@@ -765,10 +801,13 @@ export function AdminDashboard({
 
           {/* Inline WYSIWYG Helper Strip */}
           {!propertyPreviewMode && (
-            <div className="bg-primary-container border-b border-outline">
-              <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
-                <span className="font-body text-body-sm text-on-primary-container inline-flex items-center gap-gutter-xs">
-                  <span className="material-symbols-outlined text-body-md text-primary" aria-hidden="true">
+            <div className="bg-light-primary-container border-b border-light-outline-variant">
+              <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-2 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-body text-body-sm text-light-on-primary-container inline-flex items-center gap-1.5">
+                  <span
+                    className="material-symbols-outlined text-[16px] text-light-primary"
+                    aria-hidden="true"
+                  >
                     touch_app
                   </span>
                   <span>
@@ -777,7 +816,7 @@ export function AdminDashboard({
                     into the gallery.
                   </span>
                 </span>
-                <span className="font-mono text-mono-sm text-on-primary-container">
+                <span className="font-mono text-label-sm uppercase tracking-wider text-light-on-primary-container">
                   EXACT 1:1 LIVE LAYOUT PARITY
                 </span>
               </div>
@@ -802,17 +841,17 @@ export function AdminDashboard({
         <div className="flex flex-col flex-1">
           {!editingBlog ? (
             /* Blog List View */
-            <section className="flex-1 bg-surface-container-low">
-              <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-section-md flex flex-col gap-gutter-xl">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-                  <div className="flex flex-col gap-gutter-xs">
-                    <span className="font-mono text-mono-sm text-primary">
-                      BLOG MANAGER · FULL CRUD
+            <section className="flex-1 bg-light-surface-container-low">
+              <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col gap-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                  <div className="flex flex-col gap-2">
+                    <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
+                      Blog Manager · Full CRUD
                     </span>
-                    <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                    <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
                       Manage Journal Articles
                     </h1>
-                    <p className="font-body text-body-md text-on-surface-variant">
+                    <p className="font-body text-body-md text-light-on-surface-variant">
                       Create new articles, edit existing posts with rich blocks
                       and drag-and-drop images, switch between Draft and
                       Published, or delete posts immediately.
@@ -822,9 +861,12 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={openNewBlogEditor}
-                    className="inline-flex items-center justify-center gap-gutter-xs rounded-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-sm min-h-11 font-label text-label-lg transition-colors shrink-0"
+                    className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg transition-colors shrink-0"
                   >
-                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                    >
                       add
                     </span>
                     <span>New Blog Post</span>
@@ -832,17 +874,17 @@ export function AdminDashboard({
                 </div>
 
                 {/* Status Filter Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-                  <div className="inline-flex items-center gap-gutter-xs">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="inline-flex items-center gap-2">
                     {(["all", "published", "draft"] as const).map((status) => (
                       <button
                         key={status}
                         type="button"
                         onClick={() => setBlogFilter(status)}
-                        className={`rounded-full px-gutter-md py-gutter-xs font-mono text-mono-sm uppercase border transition-colors ${
+                        className={`rounded-full px-4 py-1.5 font-label text-label-md uppercase border transition-colors ${
                           blogFilter === status
-                            ? "bg-primary-container border-primary text-on-primary-container"
-                            : "bg-surface border-outline text-on-surface-variant hover:text-on-surface"
+                            ? "bg-light-primary-container border-light-primary text-light-on-primary-container"
+                            : "bg-light-surface border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface"
                         }`}
                       >
                         {status} (
@@ -856,91 +898,88 @@ export function AdminDashboard({
                 </div>
 
                 {/* Blog Posts Table */}
-                <div className="w-full overflow-x-auto bg-surface border border-outline rounded-lg">
+                <div className="w-full overflow-x-auto bg-light-surface border border-light-outline-variant rounded-lg">
                   <table className="w-full text-left border-collapse">
-                    <thead className="bg-surface-container border-b border-outline">
+                    <thead className="bg-light-surface-container border-b border-light-outline-variant">
                       <tr>
-                        <th scope="col" className="px-gutter-lg py-gutter-md">
-                          <span className="font-label text-label-md text-on-surface uppercase">
+                        <th scope="col" className="px-6 py-4">
+                          <span className="font-label text-label-md text-light-on-surface uppercase">
                             Article
                           </span>
                         </th>
-                        <th scope="col" className="px-gutter-lg py-gutter-md">
-                          <span className="font-label text-label-md text-on-surface uppercase">
+                        <th scope="col" className="px-6 py-4">
+                          <span className="font-label text-label-md text-light-on-surface uppercase">
                             Author &amp; Date
                           </span>
                         </th>
-                        <th scope="col" className="px-gutter-lg py-gutter-md">
-                          <span className="font-label text-label-md text-on-surface uppercase">
+                        <th scope="col" className="px-6 py-4">
+                          <span className="font-label text-label-md text-light-on-surface uppercase">
                             Status
                           </span>
                         </th>
-                        <th
-                          scope="col"
-                          className="px-gutter-lg py-gutter-md text-right"
-                        >
-                          <span className="font-label text-label-md text-on-surface uppercase">
+                        <th scope="col" className="px-6 py-4 text-right">
+                          <span className="font-label text-label-md text-light-on-surface uppercase">
                             Actions
                           </span>
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-outline">
+                    <tbody className="divide-y divide-light-outline-variant">
                       {filteredBlogs.map((post) => (
                         <tr
                           key={post.id}
-                          className="hover:bg-surface-container-low transition-colors duration-state-change"
+                          className="hover:bg-light-surface-container-low transition-colors duration-state-change"
                         >
-                          <td className="px-gutter-lg py-gutter-md">
-                            <div className="flex items-center gap-gutter-md min-w-[280px]">
+                          <td className="px-6 py-4">
+                            <div className="flex items-center gap-4 min-w-[280px]">
                               <img
                                 src={post.image || "/images/hero-coworking.jpg"}
                                 alt={post.imageAlt || post.title}
-                                className="w-20 h-14 object-cover rounded-sm border border-outline shrink-0 block"
+                                className="w-20 h-14 object-cover rounded border border-light-outline-variant shrink-0 block"
                               />
-                              <div className="flex flex-col gap-gutter-xs">
-                                <span className="font-title text-title-md text-on-surface">
+                              <div className="flex flex-col gap-1">
+                                <span className="font-title text-title-md text-light-on-surface">
                                   {post.title}
                                 </span>
-                                <span className="font-mono text-mono-sm text-on-surface-variant">
-                                  /blog/{post.slug} · {post.category}
+                                <span className="font-mono text-label-sm text-light-on-surface-variant">
+                                  /blogs/{post.slug} · {post.category}
                                 </span>
                               </div>
                             </div>
                           </td>
-                          <td className="px-gutter-lg py-gutter-md whitespace-nowrap">
+                          <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex flex-col">
-                              <span className="font-body text-body-sm text-on-surface">
+                              <span className="font-body text-body-sm text-light-on-surface">
                                 {post.author}
                               </span>
-                              <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                                {post.date}
+                              <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                                {formatBlogDate(post.date)}
                               </span>
                             </div>
                           </td>
-                          <td className="px-gutter-lg py-gutter-md whitespace-nowrap">
+                          <td className="px-6 py-4 whitespace-nowrap">
                             <span
-                              className={`inline-flex items-center rounded-full px-gutter-md py-gutter-xs font-mono text-mono-sm uppercase ${
+                              className={`inline-flex items-center rounded-full px-3 py-1 font-label text-label-md uppercase ${
                                 post.status === "published"
-                                  ? "bg-primary-container text-on-primary-container"
-                                  : "bg-surface-container text-on-surface-variant border border-outline"
+                                  ? "bg-light-primary-container text-light-on-primary-container"
+                                  : "bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant"
                               }`}
                             >
                               {post.status}
                             </span>
                           </td>
-                          <td className="px-gutter-lg py-gutter-md whitespace-nowrap text-right">
-                            <div className="inline-flex items-center gap-gutter-xs">
+                          <td className="px-6 py-4 whitespace-nowrap text-right">
+                            <div className="inline-flex items-center gap-1.5">
                               {post.status === "published" && (
                                 <Link
-                                  href={`/blog/${post.slug}`}
+                                  href={`/blogs/${post.slug}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   title="View live post"
-                                  className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline bg-surface hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors"
+                                  className="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface-variant hover:text-light-primary transition-colors"
                                 >
                                   <span
-                                    className="material-symbols-outlined text-body-md"
+                                    className="material-symbols-outlined text-[16px]"
                                     aria-hidden="true"
                                   >
                                     open_in_new
@@ -950,10 +989,10 @@ export function AdminDashboard({
                               <button
                                 type="button"
                                 onClick={() => openExistingBlogEditor(post)}
-                                className="inline-flex items-center gap-1 rounded-sm border border-outline bg-surface hover:border-primary hover:text-primary px-gutter-md py-gutter-xs min-h-9 font-label text-label-md text-on-surface transition-colors"
+                                className="inline-flex items-center gap-1 rounded border border-light-outline-variant bg-light-surface hover:border-light-primary hover:text-light-primary px-3 py-1.5 min-h-9 font-label text-label-md text-light-on-surface transition-colors"
                               >
                                 <span
-                                  className="material-symbols-outlined text-body-md"
+                                  className="material-symbols-outlined text-[16px]"
                                   aria-hidden="true"
                                 >
                                   edit
@@ -963,10 +1002,10 @@ export function AdminDashboard({
                               <button
                                 type="button"
                                 onClick={() => setDeleteTargetBlog(post)}
-                                className="inline-flex items-center gap-1 rounded-sm border border-outline bg-surface hover:bg-error-container hover:border-error hover:text-on-error-container px-gutter-sm py-gutter-xs min-h-9 font-label text-label-md text-on-surface-variant transition-colors"
+                                className="inline-flex items-center gap-1 rounded border border-light-outline-variant bg-light-surface hover:bg-light-error-container hover:border-light-error hover:text-light-on-error-container px-3 py-1.5 min-h-9 font-label text-label-md text-light-on-surface-variant transition-colors"
                               >
                                 <span
-                                  className="material-symbols-outlined text-body-md"
+                                  className="material-symbols-outlined text-[16px]"
                                   aria-hidden="true"
                                 >
                                   delete
@@ -981,7 +1020,7 @@ export function AdminDashboard({
                         <tr>
                           <td
                             colSpan={4}
-                            className="px-gutter-lg py-section-md text-center font-body text-body-md text-on-surface-variant"
+                            className="px-6 py-section-sm text-center font-body text-body-md text-light-on-surface-variant"
                           >
                             No blog posts match this filter.
                           </td>
@@ -995,41 +1034,47 @@ export function AdminDashboard({
           ) : (
             /* Blog Editor (Create & Edit with WYSIWYG + Live Preview Toggle) */
             <div className="flex flex-col flex-1">
-              <div className="bg-surface-container-low border-b border-outline">
-                <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-                  <div className="flex items-center gap-gutter-md">
+              <div className="bg-light-surface-container-low border-b border-light-outline-variant">
+                <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-4 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
                     <button
                       type="button"
                       onClick={() => {
                         setEditingBlog(null);
                         setIsCreatingBlog(false);
                       }}
-                      className="inline-flex items-center gap-1 rounded-sm bg-surface hover:bg-surface-container border border-outline px-gutter-md py-1.5 min-h-9 font-label text-label-md text-on-surface transition-colors"
+                      className="inline-flex items-center gap-1 rounded bg-light-surface hover:border-light-primary hover:text-light-primary border border-light-outline-variant px-4 py-1.5 min-h-10 font-label text-label-md text-light-on-surface transition-colors"
                     >
-                      <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                      <span
+                        className="material-symbols-outlined text-[16px]"
+                        aria-hidden="true"
+                      >
                         arrow_back
                       </span>
                       <span>Back to Blog List</span>
                     </button>
-                    <span className="font-mono text-mono-sm text-primary">
+                    <span className="font-mono text-label-sm uppercase tracking-wider text-light-primary">
                       {isCreatingBlog
                         ? "CREATING NEW BLOG POST"
-                        : `EDITING POST · /blog/${editingBlog.slug}`}
+                        : `EDITING POST · /blogs/${editingBlog.slug}`}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-gutter-sm">
-                    <div className="inline-flex items-center rounded-sm border border-outline bg-surface p-0.5">
+                  <div className="flex items-center gap-2">
+                    <div className="inline-flex items-center rounded border border-light-outline-variant bg-light-surface p-0.5">
                       <button
                         type="button"
                         onClick={() => setBlogPreviewMode(false)}
-                        className={`inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-sm font-label text-label-md transition-colors ${
+                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded font-label text-label-md transition-colors ${
                           !blogPreviewMode
-                            ? "bg-primary text-on-primary"
-                            : "text-on-surface-variant hover:text-on-surface"
+                            ? "bg-light-primary text-light-on-primary"
+                            : "text-light-on-surface-variant hover:text-light-on-surface"
                         }`}
                       >
-                        <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                        <span
+                          className="material-symbols-outlined text-[15px]"
+                          aria-hidden="true"
+                        >
                           edit
                         </span>
                         <span>WYSIWYG Edit</span>
@@ -1037,13 +1082,16 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => setBlogPreviewMode(true)}
-                        className={`inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-sm font-label text-label-md transition-colors ${
+                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded font-label text-label-md transition-colors ${
                           blogPreviewMode
-                            ? "bg-primary text-on-primary"
-                            : "text-on-surface-variant hover:text-on-surface"
+                            ? "bg-light-primary text-light-on-primary"
+                            : "text-light-on-surface-variant hover:text-light-on-surface"
                         }`}
                       >
-                        <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                        <span
+                          className="material-symbols-outlined text-[15px]"
+                          aria-hidden="true"
+                        >
                           visibility
                         </span>
                         <span>Live Preview</span>
@@ -1054,9 +1102,12 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => setDeleteTargetBlog(editingBlog)}
-                        className="inline-flex items-center gap-1 rounded-sm bg-surface hover:bg-error-container border border-outline hover:border-error text-on-surface-variant hover:text-on-error-container px-gutter-sm py-1.5 min-h-9 font-label text-label-md transition-colors"
+                        className="inline-flex items-center gap-1 rounded bg-light-surface hover:bg-light-error-container border border-light-outline-variant hover:border-light-error text-light-on-surface-variant hover:text-light-on-error-container px-3 py-1.5 min-h-10 font-label text-label-md transition-colors"
                       >
-                        <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                        <span
+                          className="material-symbols-outlined text-[16px]"
+                          aria-hidden="true"
+                        >
                           delete
                         </span>
                         <span>Delete</span>
@@ -1084,25 +1135,28 @@ export function AdminDashboard({
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-blog-dialog-title"
-          className="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center px-gutter-md"
+          className="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center px-5"
         >
-          <div className="w-full max-w-md bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
-            <div className="flex items-start gap-gutter-sm">
-              <div className="w-10 h-10 rounded-sm bg-error-container text-on-error-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
+          <div className="w-full max-w-md bg-light-surface border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4 shadow-ambient">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   warning
                 </span>
               </div>
-              <div className="flex flex-col gap-gutter-xs">
+              <div className="flex flex-col gap-1">
                 <h2
                   id="delete-blog-dialog-title"
-                  className="font-headline text-headline-sm text-on-surface"
+                  className="font-headline text-headline-sm text-light-on-surface"
                 >
                   Delete Blog Post?
                 </h2>
-                <p className="font-body text-body-md text-on-surface-variant">
+                <p className="font-body text-body-md text-light-on-surface-variant">
                   Are you sure you want to permanently delete{" "}
-                  <strong className="font-semibold text-on-surface">
+                  <strong className="font-semibold text-light-on-surface">
                     &ldquo;{deleteTargetBlog.title}&rdquo;
                   </strong>
                   ? It will be removed from the public website immediately.
@@ -1110,12 +1164,12 @@ export function AdminDashboard({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
               <button
                 type="button"
                 disabled={deletingBlog}
                 onClick={() => setDeleteTargetBlog(null)}
-                className="rounded-sm bg-surface hover:bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-xs min-h-10 font-label text-label-md"
+                className="rounded bg-light-surface hover:bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-4 py-2 min-h-10 font-label text-label-md"
               >
                 Cancel
               </button>
@@ -1123,7 +1177,7 @@ export function AdminDashboard({
                 type="button"
                 disabled={deletingBlog}
                 onClick={() => void confirmDeleteBlog()}
-                className="rounded-sm bg-error hover:opacity-90 text-on-error px-gutter-md py-gutter-xs min-h-10 font-label text-label-md disabled:opacity-50"
+                className="rounded bg-light-error hover:opacity-90 text-light-on-error px-4 py-2 min-h-10 font-label text-label-md disabled:opacity-50"
               >
                 {deletingBlog ? "Deleting..." : "Delete Post"}
               </button>
@@ -1135,24 +1189,24 @@ export function AdminDashboard({
       {/* Prominent Sticky / Floating Save & Publish Bar */}
       {showFloatingSaveBar && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-4xl">
-          <div className="bg-on-surface text-on-primary border border-outline-variant rounded-lg px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-            <div className="flex items-center gap-gutter-sm">
+          <div className="bg-light-on-surface text-light-on-primary border border-light-outline rounded-lg px-6 py-4 shadow-ambient flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
               <span
                 className={`w-2.5 h-2.5 rounded-full shrink-0 ${
                   (activeSection === "properties" && isPropertyDirty) ||
                   (activeSection === "blogs" && isBlogDirty)
-                    ? "bg-primary-container"
-                    : "bg-surface-container-high/50"
+                    ? "bg-light-primary-container"
+                    : "bg-light-surface-container-high/50"
                 }`}
                 aria-hidden="true"
               />
               <div className="flex flex-col">
-                <span className="font-label text-label-lg text-on-primary leading-tight">
+                <span className="font-label text-label-lg text-light-on-primary leading-tight">
                   {activeSection === "properties"
                     ? propertyDraft?.name
                     : editingBlog?.title || "Untitled Blog Post"}
                 </span>
-                <span className="font-mono text-mono-sm text-surface-container-high">
+                <span className="font-mono text-label-sm uppercase tracking-wider text-light-surface-container-high">
                   {activeSection === "properties"
                     ? isPropertyDirty
                       ? "UNSAVED PROPERTY CHANGES"
@@ -1166,7 +1220,7 @@ export function AdminDashboard({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-gutter-sm">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 disabled={
@@ -1179,7 +1233,7 @@ export function AdminDashboard({
                     ? discardPropertyChanges
                     : discardBlogChanges
                 }
-                className="rounded-sm border border-outline-variant text-on-primary hover:bg-on-surface-variant/30 disabled:opacity-40 px-gutter-md py-gutter-xs min-h-10 font-label text-label-md transition-colors"
+                className="rounded border border-light-outline text-light-on-primary hover:bg-light-on-surface-variant/30 disabled:opacity-40 px-4 py-2 min-h-10 font-label text-label-md transition-colors"
               >
                 Discard Changes
               </button>
@@ -1194,9 +1248,12 @@ export function AdminDashboard({
                     ? savePropertyChanges()
                     : saveBlogChanges())
                 }
-                className="inline-flex items-center justify-center gap-gutter-xs rounded-sm bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-xs min-h-10 font-label text-label-lg transition-colors disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-1.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-5 py-2 min-h-10 font-label text-label-lg transition-colors disabled:opacity-60"
               >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
                   publish
                 </span>
                 <span>

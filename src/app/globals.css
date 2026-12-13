@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,
@@ -37,6 +41,22 @@
   font-size: 22px;
 }
 
+.material-symbols-outlined.text-\[13px\] {
+  font-size: 13px;
+}
+
+.material-symbols-outlined.text-\[14px\] {
+  font-size: 14px;
+}
+
+.material-symbols-outlined.text-\[20px\] {
+  font-size: 20px;
+}
+
+.material-symbols-outlined.text-\[24px\] {
+  font-size: 24px;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -68,6 +88,106 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Unified Flex Family Blog Prose Styling */
+.blog-prose {
+  font-size: 16px;
+  line-height: 28px;
+  color: #505f76;
+}
+
+.blog-prose h2 {
+  font-family: var(--font-red-hat-text), "Red Hat Text", sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+  color: #0b1c30;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-prose h3 {
+  font-family: var(--font-red-hat-text), "Red Hat Text", sans-serif;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.15px;
+  font-weight: 600;
+  color: #0b1c30;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.blog-prose p {
+  margin-bottom: 1.25rem;
+}
+
+.blog-prose strong {
+  color: #0b1c30;
+  font-weight: 600;
+}
+
+.blog-prose ul,
+.blog-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.blog-prose ul {
+  list-style-type: disc;
+}
+
+.blog-prose ol {
+  list-style-type: decimal;
+}
+
+.blog-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.blog-prose blockquote {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #1d4ed8;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  color: #0b1c30;
+  font-style: italic;
+}
+
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.blog-prose th {
+  background-color: #f1f5f9;
+  color: #0b1c30;
+  font-weight: 600;
+  font-size: 13px;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.blog-prose td {
+  padding: 0.75rem 1rem;
+  font-size: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.blog-prose img {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin: 1.5rem 0;
+  max-width: 100%;
+  height: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

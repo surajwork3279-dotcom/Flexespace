@@ -44,7 +44,7 @@ export function InlineEditable({
     );
   }
 
-  const editClasses = `${className} bg-transparent border border-dashed border-primary/40 hover:border-primary focus:border-primary focus:border-solid focus:bg-primary-container/25 focus:outline-none focus:ring-0 rounded-sm px-1 -mx-1 transition-colors duration-state-change`;
+  const editClasses = `${className} bg-transparent border border-dashed border-light-primary/40 hover:border-light-primary focus:border-light-primary focus:border-solid focus:bg-light-primary-container/25 focus:outline-none focus:ring-0 rounded px-1 -mx-1 transition-colors duration-state-change`;
 
   if (multiline) {
     return (
@@ -66,7 +66,9 @@ export function InlineEditable({
       value={value}
       placeholder={placeholder}
       aria-label={ariaLabel}
-      size={autoWidth ? Math.max((value || placeholder).length + 2, 8) : undefined}
+      size={
+        autoWidth ? Math.max((value || placeholder).length + 2, 8) : undefined
+      }
       onChange={(e) => onChange(e.target.value)}
       className={`${editClasses} ${autoWidth ? "w-auto max-w-full" : "w-full min-w-[4rem]"}`}
     />

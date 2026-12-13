@@ -62,7 +62,7 @@ export function ImageDropzone({
   }
 
   return (
-    <div className="flex flex-col gap-gutter-xs">
+    <div className="flex flex-col gap-1">
       <div
         role="button"
         tabIndex={0}
@@ -89,12 +89,12 @@ export function ImageDropzone({
           setIsDragging(false);
           void processFiles(e.dataTransfer.files);
         }}
-        className={`w-full rounded-lg border-2 border-dashed cursor-pointer transition-colors duration-state-change flex flex-col items-center justify-center text-center gap-gutter-xs ${
-          compact ? "p-gutter-md" : "p-gutter-lg"
+        className={`w-full rounded-lg border-2 border-dashed cursor-pointer transition-colors duration-state-change flex flex-col items-center justify-center text-center gap-1 ${
+          compact ? "p-4" : "p-6"
         } ${
           isDragging
-            ? "border-primary bg-primary-container text-on-primary-container"
-            : "border-outline-variant/60 bg-surface-container-low hover:border-primary hover:bg-primary-container/30 text-on-surface"
+            ? "border-light-primary bg-light-primary-container text-light-on-primary-container"
+            : "border-light-outline/60 bg-light-surface-container-low hover:border-light-primary hover:bg-light-primary-container/30 text-light-on-surface"
         }`}
       >
         <input
@@ -106,23 +106,20 @@ export function ImageDropzone({
           onChange={(e) => void processFiles(e.target.files)}
         />
         <span
-          className="material-symbols-outlined text-headline-sm text-primary"
+          className="material-symbols-outlined text-[24px] text-light-primary"
           aria-hidden="true"
         >
           {uploading ? "hourglass_top" : "cloud_upload"}
         </span>
-        <span className="font-label text-label-lg text-on-surface">
+        <span className="font-label text-label-lg text-light-on-surface">
           {uploading ? "Uploading image..." : label}
         </span>
-        <span className="font-mono text-mono-sm text-on-surface-variant">
+        <span className="font-mono text-label-sm text-light-on-surface-variant">
           {sublabel}
         </span>
       </div>
       {error && (
-        <span
-          role="alert"
-          className="font-body text-body-sm text-error"
-        >
+        <span role="alert" className="font-body text-body-sm text-light-error">
           {error}
         </span>
       )}

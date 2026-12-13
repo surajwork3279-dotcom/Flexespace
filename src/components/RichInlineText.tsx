@@ -15,7 +15,7 @@ export function RichInlineText({ text }: RichInlineTextProps) {
       {tokens.map((token, idx) => {
         if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
           return (
-            <strong key={idx} className="font-semibold text-on-surface">
+            <strong key={idx} className="font-semibold text-light-on-surface">
               {token.slice(2, -2)}
             </strong>
           );

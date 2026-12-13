@@ -44,7 +44,6 @@ export function FloatingContactWidget() {
     }, AUTO_COLLAPSE_MS);
   }, [clearTimer]);
 
-  // Start / clear 5-second auto-collapse timer whenever open state changes
   useEffect(() => {
     if (isOpen) {
       scheduleAutoCollapse();
@@ -54,7 +53,6 @@ export function FloatingContactWidget() {
     return clearTimer;
   }, [isOpen, scheduleAutoCollapse, clearTimer]);
 
-  // Close on Escape key or click outside
   useEffect(() => {
     if (!isOpen) return;
 
@@ -78,7 +76,6 @@ export function FloatingContactWidget() {
     };
   }, [isOpen]);
 
-  // Collapse automatically when navigating between routes
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
@@ -115,7 +112,7 @@ export function FloatingContactWidget() {
       ref={widgetRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3"
+      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3"
     >
       {/* Stacked Child Action Buttons (WhatsApp & Phone Call) */}
       <div
@@ -125,7 +122,7 @@ export function FloatingContactWidget() {
           isOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
       >
-        {/* 1. WhatsApp Action (Top of stack — 50ms stagger on open, 0ms on close) */}
+        {/* 1. WhatsApp Action */}
         <a
           href={WHATSAPP_URL}
           target="_blank"
@@ -133,19 +130,16 @@ export function FloatingContactWidget() {
           tabIndex={isOpen ? 0 : -1}
           aria-label="Chat with us on WhatsApp"
           onClick={handleChildActionClick}
-          className={`group flex items-center gap-gutter-sm transition-all duration-200 ease-surface-enter focus-visible:outline-none ${
+          className={`group flex items-center gap-gutter-sm transition-all duration-surface-enter ease-surface-enter focus-visible:outline-none ${
             isOpen
               ? "opacity-100 translate-y-0 scale-100 delay-[50ms]"
               : "opacity-0 translate-y-3 scale-90 delay-0 pointer-events-none"
           }`}
         >
-          <span
-            className="hidden sm:inline-flex items-center rounded-full bg-surface border border-outline px-gutter-md py-gutter-xs font-label text-label-md text-on-surface shadow-sm group-hover:border-[#25D366] transition-colors duration-state-change"
-            data-design-text-token="label-md"
-          >
+          <span className="hidden sm:inline-flex items-center rounded-full bg-light-surface border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface shadow-ambient group-hover:border-[#25D366] transition-colors duration-state-change">
             WhatsApp
           </span>
-          <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface hover:bg-surface-container-low border border-outline group-hover:border-[#25D366] text-[#25D366] shadow-sm transition-colors duration-state-change group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2">
+          <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface hover:bg-light-surface-container-low border border-light-outline-variant group-hover:border-[#25D366] text-[#25D366] shadow-ambient transition-colors duration-state-change group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-light-primary">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 32 32"
@@ -157,27 +151,24 @@ export function FloatingContactWidget() {
           </span>
         </a>
 
-        {/* 2. Phone Call Action (Bottom of stack — 0ms on open, 50ms stagger on close) */}
+        {/* 2. Phone Call Action */}
         <a
           href={PHONE_URL}
           tabIndex={isOpen ? 0 : -1}
           aria-label="Call Flexespaces"
           onClick={handleChildActionClick}
-          className={`group flex items-center gap-gutter-sm transition-all duration-200 ease-surface-enter focus-visible:outline-none ${
+          className={`group flex items-center gap-gutter-sm transition-all duration-surface-enter ease-surface-enter focus-visible:outline-none ${
             isOpen
               ? "opacity-100 translate-y-0 scale-100 delay-0"
               : "opacity-0 translate-y-3 scale-90 delay-[50ms] pointer-events-none"
           }`}
         >
-          <span
-            className="hidden sm:inline-flex items-center rounded-full bg-surface border border-outline px-gutter-md py-gutter-xs font-label text-label-md text-on-surface shadow-sm group-hover:border-primary transition-colors duration-state-change"
-            data-design-text-token="label-md"
-          >
+          <span className="hidden sm:inline-flex items-center rounded-full bg-light-surface border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface shadow-ambient group-hover:border-light-primary transition-colors duration-state-change">
             Call Us
           </span>
-          <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface hover:bg-surface-container-low border border-outline group-hover:border-primary text-primary shadow-sm transition-colors duration-state-change group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2">
+          <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface hover:bg-light-surface-container-low border border-light-outline-variant group-hover:border-light-primary text-light-primary shadow-ambient transition-colors duration-state-change group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-light-primary">
             <span
-              className="material-symbols-outlined text-title-lg"
+              className="material-symbols-outlined text-[20px]"
               aria-hidden="true"
             >
               call
@@ -193,10 +184,10 @@ export function FloatingContactWidget() {
         aria-expanded={isOpen}
         aria-controls="floating-contact-actions"
         onClick={handleToggle}
-        className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary hover:bg-primary-hover text-on-primary shadow-md transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-light-primary hover:bg-light-primary-hover text-light-on-primary shadow-md transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
       >
         <span
-          className={`material-symbols-outlined text-headline-sm transition-transform duration-state-change ease-state-change ${
+          className={`material-symbols-outlined text-[24px] transition-transform duration-state-change ease-state-change ${
             isOpen ? "rotate-90" : "rotate-0"
           }`}
           aria-hidden="true"
