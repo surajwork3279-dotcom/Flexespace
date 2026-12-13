@@ -223,24 +223,24 @@ export function Footer({ activePage }: FooterProps) {
           <ul className="flex flex-col gap-gutter-sm">
             <li>
               <a
-                href="https://flexettle.com"
+                href="https://flexettle.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
                 data-design-text-token="body-sm"
               >
-                Corporate Real Estate Advisory — Flexettle.com
+                Corporate Real Estate Advisory — Flexettle
               </a>
             </li>
             <li>
               <a
-                href="https://flexesquare.com"
+                href="https://flexewealth.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change"
                 data-design-text-token="body-sm"
               >
-                Portfolio Management — Flexesquare.com
+                Portfolio Management — Flexewealth
               </a>
             </li>
           </ul>

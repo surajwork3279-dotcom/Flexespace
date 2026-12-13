@@ -10,13 +10,13 @@ export function TopUtilityBar() {
             FLEXETTLE ECOSYSTEM:
           </span>
           <a
-            href="https://flexettle.com"
+            href="https://flexettle.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change inline-flex items-center gap-gutter-xs"
           >
             <span data-design-text-token="body-sm">
-              Corporate Real Estate Advisory (Flexettle.com)
+              Corporate Real Estate Advisory (Flexettle)
             </span>
             <span
               className="material-symbols-outlined text-body-sm"
@@ -32,13 +32,13 @@ export function TopUtilityBar() {
             |
           </span>
           <a
-            href="https://flexesquare.com"
+            href="https://flexewealth.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change inline-flex items-center gap-gutter-xs"
           >
             <span data-design-text-token="body-sm">
-              Portfolio Management (Flexesquare.com)
+              Portfolio Management (Flexewealth)
             </span>
             <span
               className="material-symbols-outlined text-body-sm"

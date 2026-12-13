@@ -7,7 +7,7 @@ import { TopUtilityBar } from "@/components/TopUtilityBar";
 export const metadata: Metadata = {
   title: "Flexespaces — About Us & Founder's Note",
   description:
-    "Meet the founder of Flexespaces, explore our vision and mission, discover our Corporate Real Estate Advisory (Flexettle) and Portfolio Management (Flexesquare) verticals, and book a 15-minute morning video call.",
+    "Meet the founder of Flexespaces, explore our vision and mission, discover our Corporate Real Estate Advisory (Flexettle) and Portfolio Management (Flexewealth) verticals, and book a 15-minute morning video call.",
 };
 
 export default function AboutPage() {
@@ -311,10 +311,10 @@ export default function AboutPage() {
                     className="font-mono text-mono-sm text-on-surface-variant"
                     data-design-text-token="mono-sm"
                   >
-                    FLEXETTLE.COM
+                    FLEXETTLE.VERCEL.APP
                   </span>
                   <a
-                    href="https://flexettle.com"
+                    href="https://flexettle.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-component-id="button-secondary"
@@ -326,7 +326,7 @@ export default function AboutPage() {
                       className="font-label text-label-md"
                       data-design-text-token="label-md"
                     >
-                      Visit Flexettle.com
+                      Visit Flexettle
                     </span>
                     <span
                       className="material-symbols-outlined text-body-md text-primary"
@@ -338,7 +338,7 @@ export default function AboutPage() {
                 </div>
               </article>
 
-              {/* Vertical 2: Flexesquare — Portfolio Real Estate Management */}
+              {/* Vertical 2: Flexewealth — Portfolio Real Estate Management */}
               <article className="bg-surface-container-low border border-outline rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full">
                 <div className="flex flex-col gap-gutter-md">
                   <div className="flex items-center justify-between gap-gutter-sm">
@@ -363,7 +363,7 @@ export default function AboutPage() {
                       className="font-headline text-headline-sm text-on-surface"
                       data-design-text-token="headline-sm"
                     >
-                      Flexesquare
+                      Flexewealth
                     </h3>
                     <p
                       className="font-body text-body-md text-on-surface-variant text-pretty"
@@ -403,10 +403,10 @@ export default function AboutPage() {
                     className="font-mono text-mono-sm text-on-surface-variant"
                     data-design-text-token="mono-sm"
                   >
-                    FLEXESQUARE.COM
+                    FLEXEWEALTH.VERCEL.APP
                   </span>
                   <a
-                    href="https://flexesquare.com"
+                    href="https://flexewealth.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-component-id="button-secondary"
@@ -418,7 +418,7 @@ export default function AboutPage() {
                       className="font-label text-label-md"
                       data-design-text-token="label-md"
                     >
-                      Visit Flexesquare.com
+                      Visit Flexewealth
                     </span>
                     <span
                       className="material-symbols-outlined text-body-md text-primary"

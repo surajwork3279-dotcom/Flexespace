@@ -24,6 +24,7 @@ const sourceCodePro = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://flexespace.vercel.app/"),
   title: "Flexespaces — Smart Coworking & Coliving Spaces in Gurugram",
   description:
     "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32 & Udyog Vihar, and a dedicated Coliving residence for corporate teams and professionals.",
