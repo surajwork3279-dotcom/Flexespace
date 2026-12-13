@@ -248,6 +248,10 @@ export function BlogsCatalogClient({ posts }: BlogsCatalogClientProps) {
                   <img
                     src={post.image || "/images/hero-coworking.jpg"}
                     alt={post.imageAlt || post.title}
+                    width={1344}
+                    height={756}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-52 object-cover block"
                   />
                 </Link>

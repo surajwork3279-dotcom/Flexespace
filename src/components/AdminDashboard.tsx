@@ -935,6 +935,10 @@ export function AdminDashboard({
                               <img
                                 src={post.image || "/images/hero-coworking.jpg"}
                                 alt={post.imageAlt || post.title}
+                                width={160}
+                                height={112}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-20 h-14 object-cover rounded border border-light-outline-variant shrink-0 block"
                               />
                               <div className="flex flex-col gap-1">

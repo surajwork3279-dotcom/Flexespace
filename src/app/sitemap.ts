@@ -3,7 +3,9 @@ import { getBlogs } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-const BASE_URL = "https://flexespace.vercel.app";
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://flexespaces.com"
+).replace(/\/+$/, "");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
@@ -11,73 +13,76 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${BASE_URL}/`,
+      url: `${SITE_URL}/`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${BASE_URL}/about`,
+      url: `${SITE_URL}/about`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/coworking`,
+      url: `${SITE_URL}/coworking`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/coliving`,
+      url: `${SITE_URL}/coliving`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/sector-44`,
+      url: `${SITE_URL}/udyog-vihar`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/udyog-vihar`,
+      url: `${SITE_URL}/sector-44`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/residences`,
+      url: `${SITE_URL}/residences`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/blogs`,
+      url: `${SITE_URL}/blogs`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/privacy-policy`,
+      url: `${SITE_URL}/privacy-policy`,
       lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${BASE_URL}/terms-and-conditions`,
+      url: `${SITE_URL}/terms-and-conditions`,
       lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
     },
   ];
 
-  const blogRoutes: MetadataRoute.Sitemap = publishedBlogs.map((post) => ({
-    url: `${BASE_URL}/blogs/${post.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  const blogRoutes: MetadataRoute.Sitemap = publishedBlogs.map((post) => {
+    const parsedDate = Date.parse(post.date);
+    return {
+      url: `${SITE_URL}/blogs/${post.slug}`,
+      lastModified: Number.isNaN(parsedDate) ? now : new Date(parsedDate),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    };
+  });
 
   return [...staticRoutes, ...blogRoutes];
 }

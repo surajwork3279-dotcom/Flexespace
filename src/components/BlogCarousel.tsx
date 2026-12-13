@@ -77,6 +77,10 @@ export function BlogCarousel({ posts }: BlogCarouselProps) {
                 <img
                   src={post.image || "/images/hero-coworking.jpg"}
                   alt={post.imageAlt || post.title}
+                  width={1344}
+                  height={756}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-48 object-cover block"
                 />
               </Link>

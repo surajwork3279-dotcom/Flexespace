@@ -404,6 +404,10 @@ export function BlogPostView({
                 <img
                   src={post.image}
                   alt={post.imageAlt || post.title}
+                  width={1344}
+                  height={756}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-72 md:h-96 lg:h-[460px] object-cover block"
                 />
                 {editable && (
@@ -513,6 +517,10 @@ export function BlogPostView({
                       <img
                         src={block.url}
                         alt={block.alt || "Article visual"}
+                        width={1344}
+                        height={756}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full max-h-[420px] object-cover block"
                       />
                       {block.caption && (
@@ -824,6 +832,10 @@ export function BlogPostView({
                           <img
                             src={block.url}
                             alt={block.alt || "Inline image"}
+                            width={1344}
+                            height={756}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full max-h-80 object-cover block"
                           />
                         </div>
@@ -1003,6 +1015,10 @@ export function BlogPostView({
                       <img
                         src={related.image || "/images/hero-coworking.jpg"}
                         alt={related.imageAlt || related.title}
+                        width={1344}
+                        height={756}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-44 object-cover block"
                       />
                     </Link>

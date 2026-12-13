@@ -154,7 +154,7 @@ export function Header() {
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href={contactHref}
-            className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-4 sm:px-5 py-2.5 min-h-10 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-4 sm:px-5 py-2.5 min-h-11 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
             Contact Us
           </Link>
@@ -166,7 +166,7 @@ export function Header() {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center rounded bg-light-surface hover:bg-light-surface-container-low text-light-on-surface border border-light-outline-variant w-10 h-10 transition-colors duration-state-change ease-state-change"
+            className="lg:hidden inline-flex items-center justify-center rounded bg-light-surface hover:bg-light-surface-container-low text-light-on-surface border border-light-outline-variant w-11 h-11 transition-colors duration-state-change ease-state-change"
           >
             <span
               className="material-symbols-outlined text-[20px]"
@@ -439,9 +439,9 @@ export function Header() {
               <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
                 ZERO CAPEX · MOVE-IN READY
               </span>
-              <h3 className="font-title text-title-md text-light-on-surface">
+              <p className="font-title text-title-md text-light-on-surface">
                 Need help selecting the right workspace or stay?
-              </h3>
+              </p>
               <p className="font-body text-body-sm text-light-on-surface-variant">
                 Compare seats, private floors, or custom managed suites with our
                 Gurugram advisory desk.
@@ -451,7 +451,7 @@ export function Header() {
               <Link
                 href={contactHref}
                 onClick={() => setOfferingsOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-4 py-2.5 min-h-10 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+                className="w-full inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-4 py-2.5 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change"
               >
                 Book a Free Tour
               </Link>
@@ -549,7 +549,7 @@ export function Header() {
               href="https://wa.me/919899557876?text=Hi%20there%2C%20I%20want%20to%20know%20about%20Flexespaces%20coworking%20%26%20coliving%20spaces%20in%20Gurugram!"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:border-light-primary hover:text-light-primary text-light-on-surface border border-light-outline-variant px-4 py-2.5 min-h-10 font-label text-label-lg transition-colors duration-state-change ease-state-change"
+              className="w-full inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:border-light-primary hover:text-light-primary text-light-on-surface border border-light-outline-variant px-4 py-2.5 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change"
             >
               <span
                 className="material-symbols-outlined text-[16px] text-light-primary"

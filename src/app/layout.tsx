@@ -24,11 +24,27 @@ const sourceCodePro = Source_Code_Pro({
   display: "swap",
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://flexespaces.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://flexespace.vercel.app/"),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "./",
+  },
   title: "Flexespaces — Smart Coworking & Coliving Spaces in Gurugram",
   description:
     "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32, Sector 44 & Udyog Vihar, and a dedicated Coliving residence in Gurugram.",
+  openGraph: {
+    title: "Flexespaces — Smart Coworking & Coliving Spaces in Gurugram",
+    description:
+      "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32, Sector 44 & Udyog Vihar, and a dedicated Coliving residence in Gurugram.",
+    siteName: "Flexespaces",
+    type: "website",
+    images: ["/images/hero-coworking.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

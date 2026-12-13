@@ -11,7 +11,7 @@ const TERMS_SECTIONS = [
   {
     title: "1. Acceptance of Terms",
     body: [
-      "By accessing or using the Flexespaces website (https://flexespace.vercel.app/), you agree to comply with these Terms & Conditions. Flexespaces is operated as a Flexettle Initiative by Gangaur Realtech and Relocations Pvt Ltd in Gurugram, Haryana, India.",
+      "By accessing or using the Flexespaces website (https://flexespaces.com), you agree to comply with these Terms & Conditions. Flexespaces is operated as a Flexettle Initiative by Gangaur Realtech and Relocations Pvt Ltd in Gurugram, Haryana, India.",
     ],
   },
   {

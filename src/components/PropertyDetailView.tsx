@@ -512,6 +512,10 @@ export function PropertyDetailView({
                   <img
                     src={mainImage.url}
                     alt={mainImage.alt}
+                    width={1344}
+                    height={756}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-72 lg:h-96 object-cover block"
                   />
                   {editable && (
@@ -549,6 +553,10 @@ export function PropertyDetailView({
                       <img
                         src={img.url}
                         alt={img.alt}
+                        width={1344}
+                        height={756}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-44 lg:h-[184px] object-cover block"
                       />
                     </div>
@@ -570,6 +578,10 @@ export function PropertyDetailView({
                       <img
                         src={img.url}
                         alt={img.alt}
+                        width={1344}
+                        height={756}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-48 object-cover block"
                       />
                     </div>
@@ -1098,6 +1110,10 @@ export function PropertyDetailView({
                   <img
                     src={property.similarSpace.image}
                     alt={property.similarSpace.imageAlt}
+                    width={1152}
+                    height={864}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-48 sm:h-full object-cover block"
                   />
                 </div>

@@ -1,0 +1,42 @@
+# Flexespaces
+
+> Smart Coworking, Turnkey Managed Offices & Dedicated Corporate Coliving in Gurugram, India — a Flexettle Initiative operated by Gangaur Realtech and Relocations Pvt Ltd.
+
+Flexespaces provides two distinct, move-in ready real estate ecosystems across Gurugram with zero upfront fit-out CapEx, 99.9% power and dual-ISP enterprise fiber uptime, and single consolidated GST billing:
+
+1. **Coworking & Managed Offices** across **Sector 32**, **Sector 44** (near HUDA City Centre Metro), and **Udyog Vihar Phase IV** (near DLF Cyber City & NH-48) — serving startups, MSMEs, SMEs, and corporates.
+2. **Corporate Coliving (`Flexespaces Residences`)** in a separate residential enclave in Gurugram — built for visiting founders, relocating teams, onboarding batches, and MNC leadership.
+
+## Key Pages
+
+- [Home](https://flexespaces.com/): Overview of Coworking, Coliving, business segments, client testimonials, interactive 15-minute video call booking, and latest journal articles.
+- [Coworking Overview](https://flexespaces.com/coworking): Flexible Desks, Private Cabins, Dedicated Managed Spaces, all-inclusive amenities, and Gurugram coworking hubs.
+- [Flexespaces — Sector 44](https://flexespaces.com/sector-44): 250+ seat enterprise coworking hub near HUDA City Centre Metro (Yellow Line), with 12 private cabins, 2 custom managed suites (30–50 seats), and 3 AV meeting rooms.
+- [Flexespaces — Udyog Vihar](https://flexespaces.com/udyog-vihar): 400+ seat corporate hub in Udyog Vihar Phase IV near DLF Cyber City & NH-48, featuring 18 enterprise cabins (10–100+ seats) and 2,000–4,000 sq. ft. custom managed office floors.
+- [Coliving Overview](https://flexespaces.com/coliving): Flex Rooms, Complete Private Floors, and standalone Corporate Guest Houses managed end-to-end.
+- [Flexespaces Residences — Gurugram](https://flexespaces.com/residences): 60+ executive suites in Sushant Lok Phase I (separate from commercial coworking hubs) with daily housekeeping, fiber Wi-Fi, curated dining, 24/7 caretaker security, and consolidated GST billing.
+- [About Us & Founder's Note](https://flexespaces.com/about): Message from Founder & Managing Director Suraj Sharma, vision and mission, Flexettle ecosystem verticals, and 15-minute founder video call booking.
+- [Flexespaces Journal (Blogs)](https://flexespaces.com/blogs): Guides and playbooks on zero-CapEx managed offices, Gurugram commercial hubs (Sector 32, Sector 44, Udyog Vihar), enterprise IT checklists, and corporate coliving.
+- [Privacy Policy](https://flexespaces.com/privacy-policy): Data handling and privacy compliance policy.
+- [Terms & Conditions](https://flexespaces.com/terms-and-conditions): Website and indicative workspace/coliving terms.
+
+## Pricing & Format Highlights
+
+- **Flexible Desks (2–20 seats)**: ₹5,500 – ₹6,500 / seat / month (Sector 32, Sector 44 & Udyog Vihar).
+- **Private Cabins (4–100+ seats)**: ₹5,500 – ₹6,500 / seat / month; lockable acoustic glass suites with biometric access.
+- **Dedicated Offices / Managed Spaces (2,000–4,000 sq. ft.)**: Price on request; custom floor branding, isolated VLAN fiber, private reception, and SLA facility management.
+- **Coliving Flex Rooms (2–6 rooms)**: Starting at ₹3,500 / night per room.
+- **Complete Private Floors (3–30 rooms)**: Starting at ₹3,500 / night per room; keycard-secured exclusive floor for team batches.
+- **Corporate Guest Houses (160–540 sq. yards)**: Available on request; full-building managed residences for MNC leadership.
+
+## Contact & Offices
+
+- **Phone & WhatsApp**: +91 98995 57876 (`https://api.whatsapp.com/send?phone=919899557876`)
+- **15-Minute Video Call Booking**: Embedded live on `https://flexespaces.com/#contact` and `https://flexespaces.com/about#book-call`
+- **Corporate Office**: 1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurugram, Haryana, India 122003
+- **Registered Office**: 505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurugram, Haryana, India 122018
+
+## Flexettle Ecosystem Sister Verticals
+
+- [Flexettle — Corporate Real Estate Advisory](https://flexettle.vercel.app/): Tenant representation, commercial lease advisory, expansion planning, and build-to-suit headquarters across NCR.
+- [Flexewealth — Portfolio Real Estate Management](https://flexewealth.vercel.app/): End-to-end asset governance, yield optimization, and tenant operations for landlords, family offices, and institutional owners.

@@ -101,6 +101,10 @@ export default async function HomePage() {
           <img
             src="/images/hero-coworking.jpg"
             alt="Sunlit modern Flexespaces coworking lounge and glass-walled private suites in Gurugram"
+            width={1344}
+            height={756}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-72 md:h-96 lg:h-[448px] object-cover block"
           />
         </div>
@@ -386,6 +390,10 @@ export default async function HomePage() {
                 <img
                   src="/images/hub-sector-32.jpg"
                   alt="Flexespaces Coworking hubs across Sector 44 and Udyog Vihar, Gurugram"
+                  width={1344}
+                  height={756}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-48 lg:h-52 object-cover block border-b border-light-outline-variant"
                 />
                 <div className="p-6 flex flex-col gap-1.5">
@@ -459,6 +467,10 @@ export default async function HomePage() {
               <img
                 src="/images/coliving-residence.jpg"
                 alt="Flexespaces Residences sunlit modern residential coliving suite in Gurugram"
+                width={1152}
+                height={864}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-72 md:h-96 lg:h-full min-h-[320px] object-cover block"
               />
               <div className="px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
@@ -606,6 +618,10 @@ export default async function HomePage() {
                 <img
                   src="/images/segment-corporates.jpg"
                   alt="Sleek glass-walled corporate enterprise office suite at Flexespaces Gurugram"
+                  width={1344}
+                  height={756}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-44 object-cover border-b border-light-outline-variant block"
                 />
                 <div className="p-6 flex flex-col gap-4">
@@ -688,6 +704,10 @@ export default async function HomePage() {
                 <img
                   src="/images/segment-startups.jpg"
                   alt="Bright collaborative startup hub with young founders working at Flexespaces"
+                  width={1344}
+                  height={756}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-44 object-cover border-b border-light-outline-variant block"
                 />
                 <div className="p-6 flex flex-col gap-4">
@@ -770,6 +790,10 @@ export default async function HomePage() {
                 <img
                   src="/images/segment-smes.jpg"
                   alt="Polished private team cabin and executive boardroom for SMEs at Flexespaces"
+                  width={1344}
+                  height={756}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-44 object-cover border-b border-light-outline-variant block"
                 />
                 <div className="p-6 flex flex-col gap-4">
@@ -852,6 +876,10 @@ export default async function HomePage() {
                 <img
                   src="/images/segment-msmes.jpg"
                   alt="Clean sunlit dedicated desk zone for lean MSME teams at Flexespaces"
+                  width={1344}
+                  height={756}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-44 object-cover border-b border-light-outline-variant block"
                 />
                 <div className="p-6 flex flex-col gap-4">

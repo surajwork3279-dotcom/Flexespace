@@ -153,6 +153,10 @@ export default async function ColivingPage() {
                 residences?.images[0]?.alt ||
                 "Flexespaces Residences sunlit modern residential coliving suite in Gurugram"
               }
+              width={1152}
+              height={864}
+              loading="lazy"
+              decoding="async"
               className="w-full h-72 md:h-80 object-cover block"
             />
           </div>

@@ -154,6 +154,10 @@ export default async function CoworkingPage() {
                 sector44?.images[0]?.alt ||
                 "Flexespaces Sector 44 Gurugram coworking hub near HUDA City Centre Metro"
               }
+              width={1344}
+              height={756}
+              loading="lazy"
+              decoding="async"
               className="w-full h-72 md:h-80 object-cover block"
             />
           </div>
@@ -259,6 +263,10 @@ export default async function CoworkingPage() {
                 udyogVihar?.images[0]?.alt ||
                 "Flexespaces Udyog Vihar Gurugram corporate coworking and managed office floor"
               }
+              width={1344}
+              height={756}
+              loading="lazy"
+              decoding="async"
               className="w-full h-72 md:h-80 object-cover block"
             />
           </div>

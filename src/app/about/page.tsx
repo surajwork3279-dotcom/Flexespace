@@ -22,6 +22,10 @@ export default function AboutPage() {
               <img
                 src="/images/founder-portrait.jpg"
                 alt="Suraj Sharma, Founder & Managing Director of Flexespaces in Gurugram"
+                width={800}
+                height={730}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-96 md:h-[440px] object-cover object-top block"
               />
               <div className="px-6 py-4 bg-light-surface border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
