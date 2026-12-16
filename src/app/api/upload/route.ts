@@ -68,7 +68,8 @@ export async function POST(request: Request) {
       url: `/api/uploads/${safeName}`,
       filename: safeName,
     });
-  } catch {
+  } catch (err) {
+    console.error("[POST /api/upload] Failed to upload image:", err);
     return NextResponse.json(
       { error: "Failed to upload image." },
       { status: 500 },

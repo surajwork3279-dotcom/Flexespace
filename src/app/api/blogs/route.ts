@@ -25,12 +25,16 @@ export async function POST(request: Request) {
     revalidatePath("/");
     revalidatePath("/blog");
     revalidatePath(`/blog/${created.slug}`);
+    revalidatePath("/blogs");
+    revalidatePath(`/blogs/${created.slug}`);
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ ok: true, blog: created }, { status: 201 });
-  } catch {
+  } catch (err) {
+    console.error("[POST /api/blogs] Failed to create blog:", err);
     return NextResponse.json(
       { error: "Failed to create blog post." },
-      { status: 400 },
+      { status: 500 },
     );
   }
 }

@@ -31,14 +31,21 @@ export async function PUT(
 
     revalidatePath("/");
     revalidatePath("/blog");
-    if (prev?.slug) revalidatePath(`/blog/${prev.slug}`);
+    revalidatePath("/blogs");
+    if (prev?.slug) {
+      revalidatePath(`/blog/${prev.slug}`);
+      revalidatePath(`/blogs/${prev.slug}`);
+    }
     revalidatePath(`/blog/${saved.slug}`);
+    revalidatePath(`/blogs/${saved.slug}`);
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ ok: true, blog: saved });
-  } catch {
+  } catch (err) {
+    console.error(`[PUT /api/blogs/${id}] Failed to update blog:`, err);
     return NextResponse.json(
       { error: "Failed to update blog post." },
-      { status: 400 },
+      { status: 500 },
     );
   }
 }
@@ -53,20 +60,33 @@ export async function DELETE(
   }
 
   const { id } = await context.params;
-  const existingList = await getBlogs();
-  const prev = existingList.find((b) => b.id === id);
+  try {
+    const existingList = await getBlogs();
+    const prev = existingList.find((b) => b.id === id);
 
-  const deleted = await deleteBlogById(id);
-  if (!deleted) {
+    const deleted = await deleteBlogById(id);
+    if (!deleted) {
+      return NextResponse.json(
+        { error: "Blog post not found." },
+        { status: 404 },
+      );
+    }
+
+    revalidatePath("/");
+    revalidatePath("/blog");
+    revalidatePath("/blogs");
+    if (prev?.slug) {
+      revalidatePath(`/blog/${prev.slug}`);
+      revalidatePath(`/blogs/${prev.slug}`);
+    }
+    revalidatePath("/sitemap.xml");
+
+    return NextResponse.json({ ok: true, id });
+  } catch (err) {
+    console.error(`[DELETE /api/blogs/${id}] Failed to delete blog:`, err);
     return NextResponse.json(
-      { error: "Blog post not found." },
-      { status: 404 },
+      { error: "Failed to delete blog post." },
+      { status: 500 },
     );
   }
-
-  revalidatePath("/");
-  revalidatePath("/blog");
-  if (prev?.slug) revalidatePath(`/blog/${prev.slug}`);
-
-  return NextResponse.json({ ok: true, id });
 }

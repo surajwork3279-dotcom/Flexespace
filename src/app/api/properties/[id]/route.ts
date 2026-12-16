@@ -56,12 +56,14 @@ export async function PUT(
     revalidatePath("/sector-44");
     revalidatePath("/udyog-vihar");
     revalidatePath("/residences");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ ok: true, property: saved });
-  } catch {
+  } catch (err) {
+    console.error(`[PUT /api/properties/${id}] Failed to save property:`, err);
     return NextResponse.json(
       { error: "Failed to save property updates." },
-      { status: 400 },
+      { status: 500 },
     );
   }
 }
