@@ -1,6 +1,6 @@
 export function EcosystemBar() {
   return (
-    <div className="bg-light-surface-container-low border-b border-light-outline-variant">
+    <div className="hidden md:block bg-light-surface-container-low border-b border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-2 flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="font-mono text-label-sm uppercase tracking-wider text-light-on-surface-variant">
           FLEXETTLE ECOSYSTEM:
