@@ -152,7 +152,7 @@ export function Footer() {
             <ul className="flex flex-col gap-2.5">
               <li>
                 <a
-                  href="https://flexettle.vercel.app/"
+                  href="https://flexettle.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary inline-flex items-center gap-1 transition-colors duration-state-change"
@@ -168,7 +168,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://flexewealth.vercel.app/"
+                  href="https://flexewealth.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary inline-flex items-center gap-1 transition-colors duration-state-change"

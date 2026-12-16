@@ -38,5 +38,5 @@ Flexespaces provides two distinct, move-in ready real estate ecosystems across G
 
 ## Flexettle Ecosystem Sister Verticals
 
-- [Flexettle — Corporate Real Estate Advisory](https://flexettle.vercel.app/): Tenant representation, commercial lease advisory, expansion planning, and build-to-suit headquarters across NCR.
-- [Flexewealth — Portfolio Real Estate Management](https://flexewealth.vercel.app/): End-to-end asset governance, yield optimization, and tenant operations for landlords, family offices, and institutional owners.
+- [Flexettle — Corporate Real Estate Advisory](https://flexettle.com/): Tenant representation, commercial lease advisory, expansion planning, and build-to-suit headquarters across NCR.
+- [Flexewealth — Portfolio Real Estate Management](https://flexewealth.com/): End-to-end asset governance, yield optimization, and tenant operations for landlords, family offices, and institutional owners.

@@ -237,10 +237,10 @@ export default function AboutPage() {
 
               <div className="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono text-label-sm text-light-on-surface-variant">
-                  flexettle.vercel.app
+                  flexettle.com
                 </span>
                 <a
-                  href="https://flexettle.vercel.app/"
+                  href="https://flexettle.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-5 py-2.5 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
@@ -300,10 +300,10 @@ export default function AboutPage() {
 
               <div className="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono text-label-sm text-light-on-surface-variant">
-                  flexewealth.vercel.app
+                  flexewealth.com
                 </span>
                 <a
-                  href="https://flexewealth.vercel.app/"
+                  href="https://flexewealth.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-5 py-2.5 min-h-11 font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
