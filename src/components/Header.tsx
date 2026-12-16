@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { BrandLogoMark } from "./BrandLogoMark";
 
 export function Header() {
   const pathname = usePathname() || "/";
@@ -63,14 +64,7 @@ export function Header() {
           href="/"
           className="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded"
         >
-          <div className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-            <span
-              className="material-symbols-outlined text-[20px]"
-              aria-hidden="true"
-            >
-              corporate_fare
-            </span>
-          </div>
+          <BrandLogoMark className="h-9 sm:h-10 w-auto shrink-0" />
           <div className="flex flex-col">
             <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
               FLEXESPACES

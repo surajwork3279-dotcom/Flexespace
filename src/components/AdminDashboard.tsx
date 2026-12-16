@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { formatBlogDate, getTodayBlogDate } from "@/lib/date";
 import type { BlogPost, PropertyData } from "@/lib/types";
 import { BlogPostView, slugifyTitle } from "./BlogPostView";
+import { BrandLogoMark } from "./BrandLogoMark";
 import { PropertyDetailView } from "./PropertyDetailView";
 
 interface AdminDashboardProps {
@@ -376,14 +377,7 @@ export function AdminDashboard({
         <header className="bg-light-surface border-b border-light-outline-variant">
           <div className="max-w-7xl mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-                <span
-                  className="material-symbols-outlined text-[20px]"
-                  aria-hidden="true"
-                >
-                  corporate_fare
-                </span>
-              </div>
+              <BrandLogoMark className="h-9 w-auto shrink-0" />
               <div className="flex flex-col">
                 <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
                   FLEXESPACES
