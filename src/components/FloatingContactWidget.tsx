@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -7,11 +8,8 @@ const AUTO_COLLAPSE_MS = 5000;
 
 const RAW_WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919899557876";
-const RAW_CONTACT_PHONE =
-  process.env.NEXT_PUBLIC_CONTACT_PHONE || "919899557876";
 
 const WHATSAPP_DIGITS = RAW_WHATSAPP_NUMBER.replace(/\D/g, "") || "919899557876";
-const PHONE_DIGITS = RAW_CONTACT_PHONE.replace(/\D/g, "") || "919899557876";
 
 const PREFILLED_MESSAGE =
   "Hi there, I want to know about Flexespaces coworking & coliving spaces in Gurugram!";
@@ -19,7 +17,6 @@ const PREFILLED_MESSAGE =
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(
   PREFILLED_MESSAGE,
 )}`;
-const PHONE_URL = `tel:+${PHONE_DIGITS}`;
 
 export function FloatingContactWidget() {
   const pathname = usePathname();
@@ -114,7 +111,7 @@ export function FloatingContactWidget() {
       onMouseLeave={handleMouseLeave}
       className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3"
     >
-      {/* Stacked Child Action Buttons (WhatsApp & Phone Call) */}
+      {/* Stacked Child Action Buttons (WhatsApp & Book a Call — no phone number exposed) */}
       <div
         id="floating-contact-actions"
         aria-hidden={!isOpen}
@@ -151,11 +148,11 @@ export function FloatingContactWidget() {
           </span>
         </a>
 
-        {/* 2. Phone Call Action */}
-        <a
-          href={PHONE_URL}
+        {/* 2. Book a Video Call Action */}
+        <Link
+          href="/#contact"
           tabIndex={isOpen ? 0 : -1}
-          aria-label="Call Flexespaces"
+          aria-label="Book a 15-minute video call"
           onClick={handleChildActionClick}
           className={`group flex items-center gap-gutter-sm transition-all duration-surface-enter ease-surface-enter focus-visible:outline-none ${
             isOpen
@@ -164,17 +161,17 @@ export function FloatingContactWidget() {
           }`}
         >
           <span className="hidden sm:inline-flex items-center rounded-full bg-light-surface border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface shadow-ambient group-hover:border-light-primary transition-colors duration-state-change">
-            Call Us
+            Book a Call
           </span>
           <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface hover:bg-light-surface-container-low border border-light-outline-variant group-hover:border-light-primary text-light-primary shadow-ambient transition-colors duration-state-change group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-light-primary">
             <span
               className="material-symbols-outlined text-[20px]"
               aria-hidden="true"
             >
-              call
+              calendar_month
             </span>
           </span>
-        </a>
+        </Link>
       </div>
 
       {/* Primary Circular 3-Dot Trigger FAB */}

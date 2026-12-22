@@ -37,19 +37,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/udyog-vihar`,
+      url: `${SITE_URL}/coworking/sector-32`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/sector-44`,
+      url: `${SITE_URL}/coworking/udyog-vihar`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/residences`,
+      url: `${SITE_URL}/coliving/sushant-lok-phase1`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,

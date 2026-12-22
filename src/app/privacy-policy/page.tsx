@@ -43,7 +43,7 @@ const POLICY_SECTIONS = [
   {
     title: "6. Your Rights & Contact Details",
     body: [
-      "You may request access to, correction of, or deletion of your contact details at any time by reaching our Gurugram office desk via WhatsApp or phone at +91 98995 57876, or by writing to Gangaur Realtech and Relocations Pvt Ltd, 1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurugram, Haryana, India 122003.",
+      "You may request access to, correction of, or deletion of your contact details at any time by reaching our Gurugram office desk via our website consultation booking or WhatsApp desk, or by writing to Gangaur Realtech and Relocations Pvt Ltd, 1st Floor, Plot No 44, Sector 44, near HUDA City Centre, Gurugram, Haryana, India 122003.",
     ],
   },
 ];

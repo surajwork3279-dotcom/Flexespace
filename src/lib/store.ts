@@ -2,7 +2,12 @@ import fs from "fs/promises";
 import path from "path";
 import { Pool } from "pg";
 import { INITIAL_BLOGS, INITIAL_PROPERTIES } from "./seed-data";
-import type { BlogPost, PropertyData } from "./types";
+import type {
+  BlogPost,
+  InquirySource,
+  InquirySubmission,
+  PropertyData,
+} from "./types";
 
 const BUNDLED_DATA_DIR = path.join(process.cwd(), "data");
 const DATA_DIR = process.env.DATA_DIR || BUNDLED_DATA_DIR;
@@ -12,6 +17,8 @@ const WRITABLE_PROPERTIES_FILE = path.join(DATA_DIR, "properties.json");
 
 const BUNDLED_BLOGS_FILE = path.join(BUNDLED_DATA_DIR, "blogs.json");
 const WRITABLE_BLOGS_FILE = path.join(DATA_DIR, "blogs.json");
+
+const WRITABLE_INQUIRIES_FILE = path.join(DATA_DIR, "inquiries.json");
 
 export const BUNDLED_UPLOADS_DIR = path.join(BUNDLED_DATA_DIR, "uploads");
 export const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
@@ -105,6 +112,18 @@ async function ensurePostgresInitialized(): Promise<Pool> {
       `);
 
       await pool.query(`
+        CREATE TABLE IF NOT EXISTS flexespaces_inquiries (
+          id TEXT PRIMARY KEY,
+          source TEXT NOT NULL,
+          name TEXT NOT NULL,
+          email TEXT NOT NULL,
+          phone TEXT NOT NULL,
+          notes TEXT NOT NULL DEFAULT '',
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `);
+
+      await pool.query(`
         CREATE INDEX IF NOT EXISTS idx_flexespaces_blogs_status_created
         ON flexespaces_blogs (status, created_at DESC);
       `);
@@ -118,12 +137,8 @@ async function ensurePostgresInitialized(): Promise<Pool> {
           `SELECT COUNT(*)::text AS count FROM flexespaces_properties`,
         );
         if (Number(propCount.rows[0]?.count ?? 0) === 0) {
-          const seedProperties = await readBundledJson<PropertyData[]>(
-            BUNDLED_PROPERTIES_FILE,
-            INITIAL_PROPERTIES,
-          );
-          for (let i = 0; i < seedProperties.length; i++) {
-            const prop = seedProperties[i];
+          for (let i = 0; i < INITIAL_PROPERTIES.length; i++) {
+            const prop = INITIAL_PROPERTIES[i];
             await pool.query(
               `INSERT INTO flexespaces_properties (id, slug, sort_order, data)
                VALUES ($1, $2, $3, $4::jsonb)
@@ -135,6 +150,34 @@ async function ensurePostgresInitialized(): Promise<Pool> {
         await pool.query(
           `INSERT INTO flexespaces_meta (key, value)
            VALUES ('properties_seeded', 'true')
+           ON CONFLICT (key) DO NOTHING`,
+        );
+      }
+
+      // One-time v2 migration: Sector 44 -> Sector 32, nested routes, updated addresses & monthly coliving rates
+      const v2Meta = await pool.query<{ value: string }>(
+        `SELECT value FROM flexespaces_meta WHERE key = 'migration_v2_sector32_monthly_routes'`,
+      );
+      if (v2Meta.rowCount === 0) {
+        await pool.query(
+          `DELETE FROM flexespaces_properties WHERE id = 'sector-44'`,
+        );
+        for (let i = 0; i < INITIAL_PROPERTIES.length; i++) {
+          const prop = INITIAL_PROPERTIES[i];
+          await pool.query(
+            `INSERT INTO flexespaces_properties (id, slug, sort_order, data, updated_at)
+             VALUES ($1, $2, $3, $4::jsonb, NOW())
+             ON CONFLICT (id) DO UPDATE
+             SET slug = EXCLUDED.slug,
+                 sort_order = EXCLUDED.sort_order,
+                 data = EXCLUDED.data,
+                 updated_at = NOW()`,
+            [prop.id, prop.slug, i, JSON.stringify(prop)],
+          );
+        }
+        await pool.query(
+          `INSERT INTO flexespaces_meta (key, value)
+           VALUES ('migration_v2_sector32_monthly_routes', 'true')
            ON CONFLICT (key) DO NOTHING`,
         );
       }
@@ -232,7 +275,11 @@ export async function getProperties(): Promise<PropertyData[]> {
     WRITABLE_PROPERTIES_FILE,
     BUNDLED_PROPERTIES_FILE,
   );
-  if (Array.isArray(parsed) && parsed.length === 3) {
+  if (
+    Array.isArray(parsed) &&
+    parsed.length === 3 &&
+    parsed.some((p) => p.id === "sector-32")
+  ) {
     return parsed;
   }
 
@@ -549,4 +596,61 @@ export async function deleteBlogById(id: string): Promise<boolean> {
     "utf-8",
   );
   return true;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Partner & Careers Inquiries
+// ─────────────────────────────────────────────────────────────────────────────
+
+export async function createInquiry(input: {
+  source: InquirySource;
+  name: string;
+  email: string;
+  phone: string;
+  notes: string;
+}): Promise<InquirySubmission> {
+  const submission: InquirySubmission = {
+    id: `inq-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    source: input.source,
+    name: input.name,
+    email: input.email,
+    phone: input.phone,
+    notes: input.notes,
+    createdAt: new Date().toISOString(),
+  };
+
+  if (getDatabaseUrl()) {
+    const pool = await ensurePostgresInitialized();
+    await pool.query(
+      `INSERT INTO flexespaces_inquiries (id, source, name, email, phone, notes, created_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [
+        submission.id,
+        submission.source,
+        submission.name,
+        submission.email,
+        submission.phone,
+        submission.notes,
+        submission.createdAt,
+      ],
+    );
+    return submission;
+  }
+
+  let existing: InquirySubmission[] = [];
+  try {
+    const raw = await fs.readFile(WRITABLE_INQUIRIES_FILE, "utf-8");
+    const parsed = JSON.parse(raw) as InquirySubmission[];
+    if (Array.isArray(parsed)) existing = parsed;
+  } catch {
+    // First local inquiry
+  }
+
+  await ensureWritableDir();
+  await fs.writeFile(
+    WRITABLE_INQUIRIES_FILE,
+    JSON.stringify([submission, ...existing], null, 2),
+    "utf-8",
+  );
+  return submission;
 }

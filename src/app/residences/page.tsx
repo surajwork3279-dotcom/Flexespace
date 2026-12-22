@@ -1,23 +1,5 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { PropertyDetailView } from "@/components/PropertyDetailView";
-import { getPropertyById } from "@/lib/store";
+import { permanentRedirect } from "next/navigation";
 
-export const dynamic = "force-dynamic";
-
-export async function generateMetadata(): Promise<Metadata> {
-  const property = await getPropertyById("residences");
-  return {
-    title: property
-      ? `${property.name} | Corporate Coliving & Guest Houses`
-      : "Flexespaces Residences — Gurugram",
-    description: property?.overview,
-  };
-}
-
-export default async function ResidencesPage() {
-  const property = await getPropertyById("residences");
-  if (!property) notFound();
-
-  return <PropertyDetailView property={property} />;
+export default function LegacyResidencesRedirect() {
+  permanentRedirect("/coliving/sushant-lok-phase1");
 }

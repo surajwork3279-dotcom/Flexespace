@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Flexespaces — Coliving Residences in Gurugram",
   description:
-    "Located in a peaceful residential neighborhood separate from our coworking hubs, Flexespaces Residences delivers hotel-grade stays, private floors, and full corporate guest houses—without rigid leases or unpredictable hotel tariffs.",
+    "Located in a peaceful residential neighborhood separate from our coworking hubs, Flexespaces Residences delivers hotel-grade monthly stays, private floors, and full corporate guest houses—without rigid leases or unpredictable hotel tariffs.",
 };
 
 export default async function ColivingPage() {
@@ -28,9 +28,9 @@ export default async function ColivingPage() {
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl">
               Located in a peaceful residential neighborhood separate from our
-              coworking hubs, Flexespaces Residences delivers hotel-grade stays,
-              private floors, and full corporate guest houses—without rigid
-              leases or unpredictable hotel tariffs.
+              coworking hubs, Flexespaces Residences delivers hotel-grade
+              monthly stays, private floors, and full corporate guest
+              houses—without rigid leases or unpredictable hotel tariffs.
             </p>
           </div>
 
@@ -103,11 +103,11 @@ export default async function ColivingPage() {
               id="details-flex-rooms"
               icon="bed"
               badge="2–6 Rooms"
-              eyebrow="Individual & Short Stays · ₹3,500 / Night"
+              eyebrow="Individual & Short Stays · ₹1,05,000 / Month"
               title="Flex Rooms"
-              summary="Fully furnished, private suites booked on demand for visiting founders, consultants, and small project teams."
+              summary="Fully furnished, private suites leased on flexible monthly terms for visiting founders, consultants, and small project teams."
               detailHeading="What this means for your team:"
-              detailBody="Book 2 to 6 rooms for days, weeks, or months at a fixed nightly rate—with daily housekeeping, work-ready desks, and fast fiber Wi-Fi included, avoiding surge hotel pricing."
+              detailBody="Reserve 2 to 6 rooms on a fixed monthly rate—with daily housekeeping, work-ready desks, and fast fiber Wi-Fi included, avoiding surge hotel pricing."
               bestFor={["Startups", "Visiting Founders"]}
             />
 
@@ -115,7 +115,7 @@ export default async function ColivingPage() {
               id="details-private-floor"
               icon="apartment"
               badge="3–30 Rooms"
-              eyebrow="Team Batches · ₹3,500 / Night"
+              eyebrow="Team Batches · ₹1,05,000 / Month"
               title="Complete Private Floor"
               summary="An entire residential floor reserved exclusively for your relocating staff, onboarding cohorts, or training batches."
               detailHeading="What this means for your team:"
@@ -167,7 +167,7 @@ export default async function ColivingPage() {
                 Residential Property · Separate from Coworking
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">
-                From ₹3,500 / Night
+                From ₹1,05,000 / Month
               </span>
             </div>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
@@ -175,7 +175,7 @@ export default async function ColivingPage() {
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
               {residences?.overview ||
-                "A quiet, dedicated residential property separate from our Sector 44 and Udyog Vihar coworking hubs—offering individual Flex Rooms, 3–30 room Private Floors, and full-building Corporate Guest Houses."}
+                "A quiet, dedicated residential property separate from our Sector 32 and Udyog Vihar coworking hubs—offering individual Flex Rooms, 3–30 room Private Floors, and full-building Corporate Guest Houses."}
             </p>
             <div className="flex flex-wrap gap-2">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md tabular-nums">
@@ -190,7 +190,7 @@ export default async function ColivingPage() {
             </div>
             <div className="pt-2">
               <Link
-                href="/residences"
+                href="/coliving/sushant-lok-phase1"
                 className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
               >
                 <span>View Coliving Property</span>
@@ -241,7 +241,7 @@ export default async function ColivingPage() {
               </h3>
               <p className="font-body text-body-sm text-light-on-surface-variant">
                 Hotel-grade room sanitization, fresh linen changes, and
-                on-demand laundry support for effortless long and short stays.
+                on-demand laundry support for effortless monthly stays.
               </p>
             </div>
 

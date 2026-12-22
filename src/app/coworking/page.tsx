@@ -8,12 +8,12 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Flexespaces — Coworking Spaces in Gurugram",
   description:
-    "Backed by the Flexettle real estate ecosystem, our coworking hubs in Sector 44 & Udyog Vihar eliminate fit-out CapEx and rigid leases—giving startups, MSMEs, SMEs, and corporates move-in ready desks, private cabins, and managed offices from Day 1.",
+    "Backed by the Flexettle real estate ecosystem, our coworking hubs in Sector 32 & Udyog Vihar eliminate fit-out CapEx and rigid leases—giving startups, MSMEs, SMEs, and corporates move-in ready desks, private cabins, and managed offices from Day 1.",
 };
 
 export default async function CoworkingPage() {
-  const [sector44, udyogVihar] = await Promise.all([
-    getPropertyById("sector-44"),
+  const [sector32, udyogVihar] = await Promise.all([
+    getPropertyById("sector-32"),
     getPropertyById("udyog-vihar"),
   ]);
 
@@ -24,7 +24,7 @@ export default async function CoworkingPage() {
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
           <div className="lg:col-span-7 flex flex-col items-start gap-4">
             <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
-              Coworking Pillar · Sector 44 &amp; Udyog Vihar, Gurugram
+              Coworking Pillar · Sector 32 &amp; Udyog Vihar, Gurugram
             </span>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
               What Coworking Means at Flexespaces.
@@ -49,7 +49,7 @@ export default async function CoworkingPage() {
               </div>
               <div className="flex flex-col gap-1">
                 <span className="font-headline text-headline-sm text-light-primary tabular-nums">
-                  2–100+
+                  2–250+
                 </span>
                 <span className="font-body text-body-sm text-light-on-surface-variant">
                   Flexible Seats
@@ -72,7 +72,7 @@ export default async function CoworkingPage() {
                 <span>Explore Workspace Types</span>
               </a>
               <a
-                href="#property-sector-44"
+                href="#property-sector-32"
                 className="inline-flex items-center justify-center gap-2 rounded bg-light-surface hover:bg-light-primary-container text-light-primary border border-light-primary px-6 py-3 min-h-11 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
               >
                 <span>View Our 2 Locations</span>
@@ -117,12 +117,12 @@ export default async function CoworkingPage() {
             <ReadMoreCard
               id="details-private-cabins"
               icon="meeting_room"
-              badge="4–100+ Seats"
+              badge="4–250+ Seats"
               eyebrow="Flexible Workspaces · ₹5,500–₹6,500 / Seat"
               title="Private Cabins"
               summary="Lockable, glass-partitioned office suites reserved exclusively for your company, combining acoustic privacy with shared hub amenities."
               detailHeading="What this means for your team:"
-              detailBody="Your team gets a dedicated, secure keycard/biometric suite—from compact 4-seat rooms up to 100+ seat department wings. You keep confidential calls inside your own walls while sharing reception, pantry, and AV boardrooms on demand."
+              detailBody="Your team gets a dedicated, secure keycard/biometric suite—from compact 4-seat rooms up to 250+ seat department wings. You keep confidential calls inside your own walls while sharing reception, pantry, and AV boardrooms on demand."
               bestFor={["SMEs", "Corporates", "Startups"]}
             />
 
@@ -141,18 +141,18 @@ export default async function CoworkingPage() {
         </div>
       </section>
 
-      {/* 3. Property 1 Brief Section: Sector 44 (HUDA City Centre), Gurugram */}
+      {/* 3. Property 1 Brief Section: Sector 32, Gurugram */}
       <section
-        id="property-sector-44"
+        id="property-sector-32"
         className="bg-light-surface border-b border-light-outline-variant"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface-container-low">
             <img
-              src={sector44?.images[0]?.url || "/images/sector44-main.jpg"}
+              src={sector32?.images[0]?.url || "/images/sector44-main.jpg"}
               alt={
-                sector44?.images[0]?.alt ||
-                "Flexespaces Sector 44 Gurugram coworking hub near HUDA City Centre Metro"
+                sector32?.images[0]?.alt ||
+                "Flexespaces Sector 32 Gurugram coworking hub near Rajiv Chowk & HUDA Metro"
               }
               width={1344}
               height={756}
@@ -165,36 +165,39 @@ export default async function CoworkingPage() {
           <div className="lg:col-span-6 flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
-                Coworking Location 01 · HUDA City Centre Corridor
+                Coworking Location 01 · Institutional Area, Sector 32
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">
                 From ₹5,500 / Seat
               </span>
             </div>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
-              {sector44?.name || "Flexespaces — Sector 44"}
+              {sector32?.name || "Flexespaces — Sector 32"}
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              {sector44?.overview ||
-                "Situated in the heart of Gurugram's prime institutional and corporate hub near HUDA City Centre Metro & Sector 32—offering flexible desk zones, private cabins, and managed enterprise suites."}
+              {sector32?.overview ||
+                "Situated in the heart of Gurugram's prime institutional and corporate hub, Flexespaces Sector 32 offers a sleek, enterprise-ready workspace just minutes from the Yellow Line Metro and NH-48. Designed for corporates, consulting firms, and scaling startups that value prestige and connectivity."}
             </p>
             <div className="flex flex-wrap gap-2">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md tabular-nums">
                 250+ Seats
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md tabular-nums">
-                12 Private Cabins
+                15+ Private Cabins
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
                 5 Mins to HUDA Metro
               </span>
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md tabular-nums">
+                2,000–4,000 sq. ft. Managed
+              </span>
             </div>
             <div className="pt-2">
               <Link
-                href="/sector-44"
+                href="/coworking/sector-32"
                 className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
               >
-                <span>View Sector 44 Property</span>
+                <span>View Sector 32 Property</span>
                 <span
                   className="material-symbols-outlined text-[18px]"
                   aria-hidden="true"
@@ -227,11 +230,14 @@ export default async function CoworkingPage() {
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
               {udyogVihar?.overview ||
-                "Positioned in Gurugram's prime enterprise district near Cyber City—designed for corporates, MNCs, and scaling SMEs needing large private cabins and custom-built managed office floors."}
+                "Positioned in Gurugram's prime enterprise district just minutes from Cyber City and the Delhi border, Flexespaces Udyog Vihar is built for corporates, MNCs, and scaling SMEs requiring large private cabins and custom-built 2,000–4,000 sq. ft. managed office floors."}
             </p>
             <div className="flex flex-wrap gap-2">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md tabular-nums">
-                Up to 100+ Seat Cabins
+                Up to 250+ Seat Cabins
+              </span>
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md tabular-nums">
+                5+ Private Cabins
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md tabular-nums">
                 2,000–4,000 sq. ft. Managed
@@ -242,7 +248,7 @@ export default async function CoworkingPage() {
             </div>
             <div className="pt-2">
               <Link
-                href="/udyog-vihar"
+                href="/coworking/udyog-vihar"
                 className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-6 py-3 min-h-11 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
               >
                 <span>View Udyog Vihar Property</span>
@@ -422,9 +428,8 @@ export default async function CoworkingPage() {
               Find the Right Desk, Cabin, or Managed Floor in Gurugram.
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Tell us your team size and preferred hub—Sector 44, Sector 32, or
-              Udyog Vihar—and we will arrange a guided walkthrough within 24
-              hours.
+              Tell us your team size and preferred hub—Sector 32 or Udyog
+              Vihar—and we will arrange a guided walkthrough within 24 hours.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">

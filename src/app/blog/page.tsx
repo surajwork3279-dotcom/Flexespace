@@ -76,7 +76,7 @@ export default async function BlogIndexPage() {
               Planning Your Next Gurugram Office or Corporate Stay?
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Schedule a guided tour across Sector 44, Udyog Vihar, or
+              Schedule a guided tour across Sector 32, Udyog Vihar, or
               Flexespaces Residences with zero obligation.
             </p>
           </div>

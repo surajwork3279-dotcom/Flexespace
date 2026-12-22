@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BlogCarousel } from "@/components/BlogCarousel";
 import { FounderCallBooking } from "@/components/FounderCallBooking";
+import { HomeFaqSection } from "@/components/HomeFaqSection";
 import { getBlogs } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Flexespaces — Smart Coworking & Coliving Spaces in Gurugram",
   description:
-    "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 44, Sector 32 & Udyog Vihar, and a dedicated Coliving residence for corporate teams and professionals in Gurugram.",
+    "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32 & Udyog Vihar, and a dedicated Coliving residence for corporate teams and professionals in Gurugram.",
 };
 
 const TESTIMONIALS = [
@@ -35,9 +36,9 @@ const TESTIMONIALS = [
     role: "Managing Director, Aurelia Supply Chain",
   },
   {
-    tag: "SECTOR 44 · 40 SEATS",
+    tag: "SECTOR 32 · 40 SEATS",
     quote:
-      "“Being 5 minutes from HUDA City Centre Metro made daily commutes effortless for our advisory partners, and the 16-seater AV boardroom is always client-ready.”",
+      "“Being minutes from Rajiv Chowk, NH-48, and HUDA City Centre Metro made daily commutes effortless for our advisory partners, and the 16-seater AV boardroom is always client-ready.”",
     author: "Meenakshi Kulkarni",
     role: "Partner, Meridian Strategy Group",
   },
@@ -60,7 +61,7 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin pt-section-sm pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
           <div className="lg:col-span-7 flex flex-col items-start gap-4">
             <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
-              Gurugram · Sector 44, Udyog Vihar &amp; Coliving
+              Gurugram · Sector 32, Udyog Vihar &amp; Coliving
             </span>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
               Smart Coworking &amp; Curated Coliving in Gurugram.
@@ -73,7 +74,7 @@ export default async function HomePage() {
               <strong className="font-semibold text-light-on-surface">
                 Coworking
               </strong>{" "}
-              across Sector 44 &amp; Udyog Vihar, and a dedicated{" "}
+              across Sector 32 &amp; Udyog Vihar, and a dedicated{" "}
               <strong className="font-semibold text-light-on-surface">
                 Coliving
               </strong>{" "}
@@ -119,7 +120,7 @@ export default async function HomePage() {
                 2
               </span>
               <span className="font-body text-body-md text-light-on-surface">
-                Coworking Hubs (Sector 44 &amp; Udyog Vihar)
+                Coworking Hubs (Sector 32 &amp; Udyog Vihar)
               </span>
             </div>
             <div className="border border-light-outline-variant rounded-lg p-6 bg-light-surface-container-low flex flex-col gap-1.5">
@@ -132,7 +133,7 @@ export default async function HomePage() {
             </div>
             <div className="border border-light-outline-variant rounded-lg p-6 bg-light-surface-container-low flex flex-col gap-1.5">
               <span className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">
-                2–100+
+                2–250+
               </span>
               <span className="font-body text-body-md text-light-on-surface">
                 Seats &amp; 2,000–4,000 sq. ft. Managed Offices
@@ -159,7 +160,7 @@ export default async function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex flex-col gap-2 max-w-2xl">
               <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
-                Coworking · Sector 44 &amp; Udyog Vihar
+                Coworking · Sector 32 &amp; Udyog Vihar
               </span>
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
                 Plug-and-Play Coworking &amp; Managed Offices
@@ -263,13 +264,13 @@ export default async function HomePage() {
                           Private Cabins
                         </span>
                         <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">
-                          4–100+ Seats
+                          4–250+ Seats
                         </span>
                       </div>
                       <p className="font-body text-body-sm text-light-on-surface-variant">
                         Enclosed, lockable office suites reserved solely for
                         your team. Available from compact 4-seat rooms up to
-                        100+ seat department wings.
+                        250+ seat department wings.
                       </p>
                     </div>
                     <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
@@ -389,7 +390,7 @@ export default async function HomePage() {
               <div>
                 <img
                   src="/images/hub-sector-32.jpg"
-                  alt="Flexespaces Coworking hubs across Sector 44 and Udyog Vihar, Gurugram"
+                  alt="Flexespaces Coworking hubs across Sector 32 and Udyog Vihar, Gurugram"
                   width={1344}
                   height={756}
                   loading="lazy"
@@ -401,7 +402,7 @@ export default async function HomePage() {
                     2 Gurugram Hubs
                   </span>
                   <h4 className="font-title text-title-md text-light-on-surface">
-                    Sector 44 &amp; Udyog Vihar
+                    Sector 32 &amp; Udyog Vihar
                   </h4>
                   <span className="font-body text-body-sm text-light-on-surface-variant">
                     Move-in ready desks, private suites, and managed floors
@@ -431,7 +432,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. Dedicated Section: Coliving Spaces (Separate Residential Property) */}
+      {/* 4. Dedicated Section: Coliving Spaces (1:1 Mirror of Coworking Layout) */}
       <section
         id="coliving"
         className="bg-light-surface border-b border-light-outline-variant"
@@ -460,33 +461,12 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          {/* Split Architectural Showcase: Photo Left + 3 Coliving Tiers Right */}
+          {/* 1:1 Offerings-First Showcase: 8-col Stay Formats Left + 4-col Supporting Residence Visual & Tour CTA Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Left: Residential Property Visual */}
-            <div className="lg:col-span-6 border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface-container-low flex flex-col justify-between">
-              <img
-                src="/images/coliving-residence.jpg"
-                alt="Flexespaces Residences sunlit modern residential coliving suite in Gurugram"
-                width={1152}
-                height={864}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-72 md:h-96 lg:h-full min-h-[320px] object-cover block"
-              />
-              <div className="px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
-                <span className="font-label text-label-md text-light-on-surface-variant">
-                  Gurugram · Separate from Coworking
-                </span>
-                <span className="font-mono text-label-sm font-semibold text-light-primary tabular-nums">
-                  STARTING AT ₹3,500 / NIGHT
-                </span>
-              </div>
-            </div>
-
-            {/* Right: 3 Coliving Tiers */}
-            <div className="lg:col-span-6 flex flex-col gap-4 justify-between">
-              {/* Tier 1: Flex Rooms */}
-              <div className="border border-light-outline-variant rounded-lg p-6 bg-light-surface-container-low flex flex-col gap-3">
+            {/* Left (Primary Focus): Coliving Offerings */}
+            <div className="lg:col-span-8 flex flex-col gap-4 justify-between">
+              {/* Offering 1: Flexible Corporate Stays (Flex Rooms + Complete Private Floor) */}
+              <div className="border border-light-outline-variant rounded-lg p-6 bg-light-surface flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
@@ -497,58 +477,113 @@ export default async function HomePage() {
                         bed
                       </span>
                     </div>
-                    <h3 className="font-title text-title-lg text-light-on-surface">
-                      Flex Rooms
-                    </h3>
-                  </div>
-                  <span className="font-mono text-label-sm font-semibold text-light-primary tabular-nums">
-                    ₹3,500 / NIGHT
-                  </span>
-                </div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface-variant tabular-nums">
-                    2–6 Rooms
-                  </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Individual executives, visiting founders &amp; small project
-                    teams
-                  </span>
-                </div>
-              </div>
-
-              {/* Tier 2: Complete Private Floor */}
-              <div className="border border-light-outline-variant rounded-lg p-6 bg-light-surface-container-low flex flex-col gap-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
-                      <span
-                        className="material-symbols-outlined text-[20px]"
-                        aria-hidden="true"
-                      >
-                        apartment
+                    <div>
+                      <h3 className="font-title text-title-lg text-light-on-surface">
+                        Flexible Corporate Stays
+                      </h3>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">
+                        Furnished executive suites &amp; exclusive team floors
                       </span>
                     </div>
-                    <h3 className="font-title text-title-lg text-light-on-surface">
-                      Complete Private Floor
-                    </h3>
                   </div>
                   <span className="font-mono text-label-sm font-semibold text-light-primary tabular-nums">
-                    ₹3,500 / NIGHT
+                    ₹1,05,000 / ROOM / MO
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface-variant tabular-nums">
-                    3–30 Rooms
-                  </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Corporate training batches, relocating teams &amp; SME
-                    project groups
-                  </span>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-light-outline-variant">
+                  {/* Sub-option A: Flex Rooms */}
+                  <div className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col justify-between gap-4">
+                    <div className="flex flex-col gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-title text-title-md text-light-on-surface">
+                          Flex Rooms
+                        </span>
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">
+                          2–6 Rooms
+                        </span>
+                      </div>
+                      <p className="font-body text-body-sm text-light-on-surface-variant">
+                        Move-in ready furnished suites in a calm residential
+                        enclave—ideal for visiting founders, consultants, and
+                        small project teams with monthly flexibility.
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+                      <span className="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+                        Best Suited For
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-md text-light-on-surface-variant">
+                          <span
+                            className="material-symbols-outlined text-[15px] text-light-primary"
+                            aria-hidden="true"
+                          >
+                            rocket_launch
+                          </span>
+                          Startups
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-md text-light-on-surface-variant">
+                          <span
+                            className="material-symbols-outlined text-[15px] text-light-primary"
+                            aria-hidden="true"
+                          >
+                            person
+                          </span>
+                          Visiting Founders
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Sub-option B: Complete Private Floor */}
+                  <div className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col justify-between gap-4">
+                    <div className="flex flex-col gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-title text-title-md text-light-on-surface">
+                          Complete Private Floor
+                        </span>
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">
+                          3–30 Rooms
+                        </span>
+                      </div>
+                      <p className="font-body text-body-sm text-light-on-surface-variant">
+                        An entire keycard-secured residential floor reserved
+                        solely for your relocating staff, onboarding cohorts, or
+                        corporate training batches.
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+                      <span className="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+                        Best Suited For
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-md text-light-on-surface-variant">
+                          <span
+                            className="material-symbols-outlined text-[15px] text-light-primary"
+                            aria-hidden="true"
+                          >
+                            business_center
+                          </span>
+                          SMEs
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-variant px-3 py-1 font-label text-label-md text-light-on-surface-variant">
+                          <span
+                            className="material-symbols-outlined text-[15px] text-light-primary"
+                            aria-hidden="true"
+                          >
+                            domain
+                          </span>
+                          Corporates
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* Tier 3: Guest House */}
-              <div className="border border-light-outline-variant rounded-lg p-6 bg-light-surface-container-low flex flex-col gap-3">
+              {/* Offering 2: Corporate Guest Houses */}
+              <div className="border border-light-outline-variant rounded-lg p-6 bg-light-surface flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
@@ -559,23 +594,109 @@ export default async function HomePage() {
                         home_work
                       </span>
                     </div>
-                    <h3 className="font-title text-title-lg text-light-on-surface">
-                      Guest House
-                    </h3>
+                    <div>
+                      <h3 className="font-title text-title-lg text-light-on-surface">
+                        Corporate Guest Houses
+                      </h3>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">
+                        Exclusive full-building managed residences for MNC
+                        leadership
+                      </span>
+                    </div>
                   </div>
                   <span className="font-mono text-label-sm uppercase tracking-wider text-light-on-surface-variant tabular-nums">
-                    AVAILABLE ON REQUEST
+                    PRICE ON REQUEST
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface-variant tabular-nums">
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-light-outline-variant">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">
                     160–540 sq. yards
                   </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Exclusive full-building corporate guest houses for MNC
-                    leadership
+                  <span className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant">
+                    <span
+                      className="material-symbols-outlined text-[16px] text-light-primary"
+                      aria-hidden="true"
+                    >
+                      cleaning_services
+                    </span>
+                    Daily Housekeeping &amp; Dining
+                  </span>
+                  <span
+                    className="text-light-outline-variant"
+                    aria-hidden="true"
+                  >
+                    ·
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant">
+                    <span
+                      className="material-symbols-outlined text-[16px] text-light-primary"
+                      aria-hidden="true"
+                    >
+                      fingerprint
+                    </span>
+                    24/7 Caretaker &amp; Security
+                  </span>
+                  <span
+                    className="text-light-outline-variant"
+                    aria-hidden="true"
+                  >
+                    ·
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant">
+                    <span
+                      className="material-symbols-outlined text-[16px] text-light-primary"
+                      aria-hidden="true"
+                    >
+                      receipt_long
+                    </span>
+                    Single GST Invoice
                   </span>
                 </div>
+              </div>
+            </div>
+
+            {/* Right (Supporting): Compact Residence Visual + Book a Tour CTA */}
+            <div className="lg:col-span-4 border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface flex flex-col justify-between">
+              <div>
+                <img
+                  src="/images/coliving-residence.jpg"
+                  alt="Flexespaces Residences sunlit modern residential coliving suite in Sushant Lok Phase I, Gurugram"
+                  width={1152}
+                  height={864}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-48 lg:h-52 object-cover block border-b border-light-outline-variant"
+                />
+                <div className="p-6 flex flex-col gap-1.5">
+                  <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
+                    1 Dedicated Residence
+                  </span>
+                  <h4 className="font-title text-title-md text-light-on-surface">
+                    Sushant Lok Phase I, Gurugram
+                  </h4>
+                  <span className="font-body text-body-sm text-light-on-surface-variant">
+                    Separate residential enclave near IFFCO Chowk Metro &amp;
+                    Sector 44 starting at ₹1,05,000/room/mo.
+                  </span>
+                </div>
+              </div>
+              <div className="px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                  MON–SAT · 9AM–7PM
+                </span>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-1.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-4 py-2 min-h-10 font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0"
+                >
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
+                    calendar_month
+                  </span>
+                  <span>Book a Tour</span>
+                </a>
               </div>
             </div>
           </div>
@@ -635,7 +756,7 @@ export default async function HomePage() {
                       </span>
                     </div>
                     <span className="font-mono text-label-sm font-semibold text-light-primary tabular-nums">
-                      UP TO 100 SEATS
+                      UP TO 250+ SEATS
                     </span>
                   </div>
 
@@ -665,7 +786,7 @@ export default async function HomePage() {
                       >
                         meeting_room
                       </span>
-                      <span>Private Cabins up to 100 seats</span>
+                      <span>Private Cabins up to 250+ seats</span>
                     </li>
                     <li className="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
                       <span
@@ -767,7 +888,7 @@ export default async function HomePage() {
               </div>
               <div className="px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-2">
                 <span className="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
-                  Sector 44
+                  Sector 32
                 </span>
                 <a
                   href="#contact"
@@ -914,7 +1035,7 @@ export default async function HomePage() {
                       >
                         location_on
                       </span>
-                      <span>Sector 44 &amp; Udyog Vihar</span>
+                      <span>Sector 32 &amp; Udyog Vihar</span>
                     </li>
                     <li className="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
                       <span
@@ -1019,7 +1140,7 @@ export default async function HomePage() {
                     Inability to Scale
                   </span>
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    Growing from 4 to 100 seats—or accommodating a visiting
+                    Growing from 4 to 250+ seats—or accommodating a visiting
                     20-person project team—is slow and expensive in conventional
                     setups.
                   </p>
@@ -1091,7 +1212,7 @@ export default async function HomePage() {
                   Flexible Desks
                 </h4>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  2–20 seats in Sector 44 &amp; Udyog Vihar starting at
+                  2–20 seats in Sector 32 &amp; Udyog Vihar starting at
                   ₹5,500/seat.
                 </p>
               </div>
@@ -1108,7 +1229,7 @@ export default async function HomePage() {
                   Private Cabins
                 </h4>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  4–100+ seats with acoustic privacy and boardroom access.
+                  4–250+ seats with acoustic privacy and boardroom access.
                 </p>
               </div>
               <div className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-5 flex flex-col gap-3 h-full">
@@ -1141,7 +1262,7 @@ export default async function HomePage() {
                 </h4>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
                   Flex Rooms (2–6) &amp; Private Floors (3–30) from
-                  ₹3,500/night.
+                  ₹1,05,000/month.
                 </p>
               </div>
               <div className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-5 flex flex-col gap-3 h-full">
@@ -1255,16 +1376,16 @@ export default async function HomePage() {
           <FounderCallBooking
             eyebrow="Contact Us · 15-Minute Advisory Call"
             heading="Book a 15-Minute Video Call"
-            description="Whether you need 2 flex desks, a 50-seat private cabin in Udyog Vihar, a 3,000 sq. ft. managed office, or a private coliving floor in Gurugram—reserve a morning slot between 9:00 AM and 10:00 AM IST."
+            description="Whether you need 2 flex desks in Sector 32, a 50-seat private cabin in Udyog Vihar, a 3,000 sq. ft. managed office, or a private coliving floor in Gurugram—reserve a morning slot between 9:00 AM and 10:00 AM IST."
             showWhatsAppDirect
           />
         </div>
       </section>
 
-      {/* 9. Blog Section — Contained Carousel with Left & Right Arrows (Just Above Footer) */}
+      {/* 9. Blog Section — Contained Carousel with Left & Right Arrows */}
       <section
         id="blogs"
-        className="bg-light-surface-container-low border-b border-light-outline-variant"
+        className="bg-light-surface border-b border-light-outline-variant"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -1293,6 +1414,9 @@ export default async function HomePage() {
           <BlogCarousel posts={publishedBlogs} />
         </div>
       </section>
+
+      {/* 10. Frequently Asked Questions (Bottom of Home Screen) */}
+      <HomeFaqSection />
     </main>
   );
 }

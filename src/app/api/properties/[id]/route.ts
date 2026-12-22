@@ -6,17 +6,24 @@ import type { PropertyData } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED_IDS = new Set(["sector-44", "udyog-vihar", "residences"]);
+const ALLOWED_IDS = new Set(["sector-32", "udyog-vihar", "residences"]);
+
+function normalizePropertyId(rawId: string): PropertyData["id"] | null {
+  if (rawId === "sector-44") return "sector-32";
+  if (ALLOWED_IDS.has(rawId)) return rawId as PropertyData["id"];
+  return null;
+}
 
 export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
   const { id } = await context.params;
-  if (!ALLOWED_IDS.has(id)) {
+  const normalized = normalizePropertyId(id);
+  if (!normalized) {
     return NextResponse.json({ error: "Property not found." }, { status: 404 });
   }
-  const property = await getPropertyById(id as PropertyData["id"]);
+  const property = await getPropertyById(normalized);
   if (!property) {
     return NextResponse.json({ error: "Property not found." }, { status: 404 });
   }
@@ -33,7 +40,8 @@ export async function PUT(
   }
 
   const { id } = await context.params;
-  if (!ALLOWED_IDS.has(id)) {
+  const normalized = normalizePropertyId(id);
+  if (!normalized) {
     return NextResponse.json(
       { error: "Only the 3 existing properties can be edited." },
       { status: 404 },
@@ -42,7 +50,7 @@ export async function PUT(
 
   try {
     const payload = (await request.json()) as PropertyData;
-    const saved = await updateProperty(id as PropertyData["id"], payload);
+    const saved = await updateProperty(normalized, payload);
     if (!saved) {
       return NextResponse.json(
         { error: "Property not found." },
@@ -52,10 +60,10 @@ export async function PUT(
 
     revalidatePath("/");
     revalidatePath("/coworking");
+    revalidatePath("/coworking/sector-32");
+    revalidatePath("/coworking/udyog-vihar");
     revalidatePath("/coliving");
-    revalidatePath("/sector-44");
-    revalidatePath("/udyog-vihar");
-    revalidatePath("/residences");
+    revalidatePath("/coliving/sushant-lok-phase1");
     revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ ok: true, property: saved });

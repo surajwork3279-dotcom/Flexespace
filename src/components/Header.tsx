@@ -14,10 +14,11 @@ export function Header() {
   const isHome = pathname === "/";
   const isAbout = pathname === "/about";
   const isCoworking =
-    pathname === "/coworking" ||
+    pathname.startsWith("/coworking") ||
     pathname === "/sector-44" ||
     pathname === "/udyog-vihar";
-  const isColiving = pathname === "/coliving" || pathname === "/residences";
+  const isColiving =
+    pathname.startsWith("/coliving") || pathname === "/residences";
   const isOfferingsActive = isCoworking || isColiving;
   const isBlog = pathname.startsWith("/blog");
 
@@ -75,7 +76,7 @@ export function Header() {
           </div>
         </Link>
 
-        {/* Desktop Primary Navigation */}
+        {/* Desktop Primary Navigation (About Us last) */}
         <nav
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-7 shrink-0"
@@ -89,16 +90,6 @@ export function Header() {
             }
           >
             Home
-          </Link>
-          <Link
-            href="/about"
-            className={
-              isAbout
-                ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1"
-                : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change ease-state-change"
-            }
-          >
-            About
           </Link>
 
           {/* Offerings Full-Width Mega Menu Trigger */}
@@ -132,6 +123,7 @@ export function Header() {
           >
             Media Gallery
           </Link>
+
           <Link
             href="/blogs"
             className={
@@ -141,6 +133,17 @@ export function Header() {
             }
           >
             Blog
+          </Link>
+
+          <Link
+            href="/about"
+            className={
+              isAbout
+                ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1"
+                : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change ease-state-change"
+            }
+          >
+            About Us
           </Link>
         </nav>
 
@@ -172,13 +175,14 @@ export function Header() {
         </div>
       </div>
 
-      {/* Full-Width Offerings Mega Menu */}
+      {/* Full-Width Desktop Mega Menu for Offerings */}
       <div
         id="offerings-mega-menu"
         hidden={!offeringsOpen}
-        className="hidden lg:block absolute left-0 right-0 top-full w-full bg-light-surface border-b border-light-outline-variant shadow-ambient z-40"
+        aria-label="Offerings Menu"
+        className="hidden lg:block absolute left-0 right-0 top-full w-full bg-light-surface border-t border-b border-light-outline-variant shadow-ambient z-50"
       >
-        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+        <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl items-stretch">
           {/* Column 1: Coworking (5 cols) */}
           <div className="col-span-5 flex flex-col justify-between gap-gutter-md pr-gutter-xl border-r border-light-outline-variant">
             <div className="flex flex-col gap-gutter-md">
@@ -188,7 +192,7 @@ export function Header() {
                     className="material-symbols-outlined text-body-md text-light-primary"
                     aria-hidden="true"
                   >
-                    domain
+                    work
                   </span>
                   <span className="font-label text-label-md tracking-wider uppercase text-light-primary">
                     COWORKING
@@ -209,15 +213,15 @@ export function Header() {
                 </Link>
               </div>
 
-              <div className="flex flex-col gap-gutter-sm">
+              <div className="flex flex-col gap-gutter-xs">
                 <Link
-                  href="/coworking#workspace-types"
+                  href="/coworking"
                   onClick={() => setOfferingsOpen(false)}
-                  className={
+                  className={`flex items-start gap-gutter-md p-gutter-md rounded border transition-colors duration-state-change ${
                     isCoworking
-                      ? "flex items-start gap-gutter-md p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant transition-colors duration-state-change"
-                      : "flex items-start gap-gutter-md p-gutter-md rounded border border-transparent hover:bg-light-surface-container-low hover:border-light-outline-variant transition-colors duration-state-change"
-                  }
+                      ? "bg-light-primary-container border-light-primary/30"
+                      : "border-transparent hover:bg-light-surface-container-low hover:border-light-outline-variant"
+                  }`}
                 >
                   <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
                     <span
@@ -285,14 +289,14 @@ export function Header() {
                 GURUGRAM HUBS:
               </span>
               <Link
-                href="/sector-44"
+                href="/coworking/sector-32"
                 onClick={() => setOfferingsOpen(false)}
                 className="inline-flex items-center rounded-full bg-light-surface-container-low hover:bg-light-primary-container border border-light-outline-variant px-3 py-1 font-label text-label-md text-light-on-surface hover:text-light-on-primary-container transition-colors duration-state-change"
               >
-                Sector 44
+                Sector 32
               </Link>
               <Link
-                href="/udyog-vihar"
+                href="/coworking/udyog-vihar"
                 onClick={() => setOfferingsOpen(false)}
                 className="inline-flex items-center rounded-full bg-light-surface-container-low hover:bg-light-primary-container border border-light-outline-variant px-3 py-1 font-label text-label-md text-light-on-surface hover:text-light-on-primary-container transition-colors duration-state-change"
               >
@@ -333,13 +337,13 @@ export function Header() {
 
               <div className="flex flex-col gap-gutter-xs">
                 <Link
-                  href="/coliving#stay-formats"
+                  href="/coliving"
                   onClick={() => setOfferingsOpen(false)}
-                  className={
+                  className={`flex items-start gap-gutter-md p-gutter-md rounded border transition-colors duration-state-change ${
                     isColiving
-                      ? "flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant transition-colors duration-state-change"
-                      : "flex items-start gap-gutter-sm p-gutter-sm rounded border border-transparent hover:bg-light-surface-container-low hover:border-light-outline-variant transition-colors duration-state-change"
-                  }
+                      ? "bg-light-primary-container border-light-primary/30"
+                      : "border-transparent hover:bg-light-surface-container-low hover:border-light-outline-variant"
+                  }`}
                 >
                   <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
                     <span
@@ -349,7 +353,7 @@ export function Header() {
                       bed
                     </span>
                   </div>
-                  <div className="flex flex-col gap-0.5">
+                  <div className="flex flex-col gap-gutter-xs flex-1">
                     <span
                       className={
                         isColiving
@@ -357,10 +361,10 @@ export function Header() {
                           : "font-title text-title-md text-light-on-surface"
                       }
                     >
-                      Flex Room
+                      Flex Rooms
                     </span>
                     <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                      2–6 Rooms · ₹3,500 / night
+                      2–6 Rooms · ₹1,05,000 / month
                     </span>
                   </div>
                 </Link>
@@ -368,30 +372,7 @@ export function Header() {
                 <Link
                   href="/coliving#stay-formats"
                   onClick={() => setOfferingsOpen(false)}
-                  className="flex items-start gap-gutter-sm p-gutter-sm rounded border border-transparent hover:bg-light-surface-container-low hover:border-light-outline-variant transition-colors duration-state-change"
-                >
-                  <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
-                    <span
-                      className="material-symbols-outlined text-[20px]"
-                      aria-hidden="true"
-                    >
-                      apartment
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-0.5">
-                    <span className="font-title text-title-md text-light-on-surface">
-                      Private Floor
-                    </span>
-                    <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                      3–30 Rooms · Corporate batches
-                    </span>
-                  </div>
-                </Link>
-
-                <Link
-                  href="/coliving#stay-formats"
-                  onClick={() => setOfferingsOpen(false)}
-                  className="flex items-start gap-gutter-sm p-gutter-sm rounded border border-transparent hover:bg-light-surface-container-low hover:border-light-outline-variant transition-colors duration-state-change"
+                  className="flex items-start gap-gutter-md p-gutter-md rounded border border-transparent hover:bg-light-surface-container-low hover:border-light-outline-variant transition-colors duration-state-change"
                 >
                   <div className="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
                     <span
@@ -401,12 +382,12 @@ export function Header() {
                       home_work
                     </span>
                   </div>
-                  <div className="flex flex-col gap-0.5">
+                  <div className="flex flex-col gap-gutter-xs flex-1">
                     <span className="font-title text-title-md text-light-on-surface">
-                      Guest House
+                      Private Floors &amp; Guest Houses
                     </span>
-                    <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                      160–540 sq. yards · Full building
+                    <span className="font-body text-body-sm text-light-on-surface-variant">
+                      3–30 Room Floors &amp; 160–540 sq. yd. Residences
                     </span>
                   </div>
                 </Link>
@@ -418,7 +399,7 @@ export function Header() {
                 PROPERTY:
               </span>
               <Link
-                href="/residences"
+                href="/coliving/sushant-lok-phase1"
                 onClick={() => setOfferingsOpen(false)}
                 className="inline-flex items-center rounded-full bg-light-surface-container-low hover:bg-light-primary-container border border-light-outline-variant px-3 py-1 font-label text-label-md text-light-on-surface hover:text-light-on-primary-container transition-colors duration-state-change"
               >
@@ -453,22 +434,22 @@ export function Header() {
                 href="https://wa.me/919899557876?text=Hi%20there%2C%20I%20want%20to%20know%20about%20Flexespaces%20coworking%20%26%20coliving%20spaces%20in%20Gurugram!"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-label-sm font-semibold text-light-primary hover:text-light-primary-hover tabular-nums inline-flex items-center justify-center gap-1.5 py-1"
+                className="font-label text-label-md text-light-primary hover:text-light-primary-hover inline-flex items-center justify-center gap-1.5 py-1"
               >
                 <span
-                  className="material-symbols-outlined text-[14px]"
+                  className="material-symbols-outlined text-[15px]"
                   aria-hidden="true"
                 >
                   chat
                 </span>
-                <span>+91 98995 57876</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (About Us last) */}
       <div
         id="mobile-menu"
         hidden={!mobileMenuOpen}
@@ -485,17 +466,6 @@ export function Header() {
             }
           >
             Home
-          </Link>
-          <Link
-            href="/about"
-            onClick={() => setMobileMenuOpen(false)}
-            className={
-              isAbout
-                ? "px-3 py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
-                : "px-3 py-2 rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-lg"
-            }
-          >
-            About
           </Link>
           <Link
             href="/coworking"
@@ -537,6 +507,17 @@ export function Header() {
           >
             Blog
           </Link>
+          <Link
+            href="/about"
+            onClick={() => setMobileMenuOpen(false)}
+            className={
+              isAbout
+                ? "px-3 py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg"
+                : "px-3 py-2 rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-lg"
+            }
+          >
+            About Us
+          </Link>
 
           <div className="pt-3 mt-2 border-t border-light-outline-variant">
             <a
@@ -551,7 +532,7 @@ export function Header() {
               >
                 chat
               </span>
-              <span>WhatsApp Direct (+91 98995 57876)</span>
+              <span>Chat on WhatsApp</span>
             </a>
           </div>
         </nav>

@@ -69,7 +69,7 @@ export function FounderCallBooking({
                 >
                   chat
                 </span>
-                <span>WhatsApp +91 98995 57876</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>

@@ -17,7 +17,7 @@ const TERMS_SECTIONS = [
   {
     title: "2. Workspace & Coliving Information",
     body: [
-      "All seat capacities, floorplate ranges (2,000–4,000 sq. ft.), starting seat rates, nightly coliving tariffs, and photographs presented on this website are provided for general informational purposes and remain subject to real-time availability.",
+      "All seat capacities, floorplate ranges (2,000–4,000 sq. ft.), starting seat rates, monthly coliving tariffs, and photographs presented on this website are provided for general informational purposes and remain subject to real-time availability.",
       "Final pricing, service-level agreements, security deposits, lock-in periods, and GST billing terms are governed exclusively by the written membership, managed office, or corporate accommodation agreement executed between your organization and Gangaur Realtech and Relocations Pvt Ltd.",
     ],
   },
@@ -43,7 +43,7 @@ const TERMS_SECTIONS = [
     title: "6. Governing Law & Jurisdiction",
     body: [
       "These Terms & Conditions are governed by the laws of India. Any disputes arising from use of this website shall be subject to the exclusive jurisdiction of the competent courts in Gurugram, Haryana.",
-      "Registered Office: 505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurugram, Haryana, India 122018. Contact: +91 98995 57876.",
+      "Registered Office: 505, 5th Floor, Eros City Square, Sector 49, Rosewood City, Gurugram, Haryana, India 122018.",
     ],
   },
 ];

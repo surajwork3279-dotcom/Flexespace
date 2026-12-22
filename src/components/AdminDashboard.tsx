@@ -75,7 +75,7 @@ export function AdminDashboard({
     useState<PropertyData[]>(initialProperties);
   const [selectedPropertyId, setSelectedPropertyId] = useState<
     PropertyData["id"]
-  >(initialProperties[0]?.id || "sector-44");
+  >(initialProperties[0]?.id || "sector-32");
   const [propertyDraft, setPropertyDraft] = useState<PropertyData | null>(
     initialProperties[0] ? structuredClone(initialProperties[0]) : null,
   );

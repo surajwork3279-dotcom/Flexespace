@@ -44,11 +44,11 @@ export interface PropertySimilarCard {
 }
 
 export interface PropertyData {
-  id: "sector-44" | "udyog-vihar" | "residences";
+  id: "sector-32" | "udyog-vihar" | "residences";
   slug: string;
   publicRoute: string;
   type: PropertyType;
-  headerVariant: "sector-44" | "coworking" | "coliving";
+  headerVariant: "coworking" | "coliving";
   breadcrumbCategory: string;
   breadcrumbCategoryHref: string;
   breadcrumbCurrent: string;
@@ -135,4 +135,16 @@ export interface BlogPost {
   image: string;
   imageAlt: string;
   blocks: BlogBlock[];
+}
+
+export type InquirySource = "partner" | "careers";
+
+export interface InquirySubmission {
+  id: string;
+  source: InquirySource;
+  name: string;
+  email: string;
+  phone: string;
+  notes: string;
+  createdAt: string;
 }

@@ -33,11 +33,11 @@ export const metadata: Metadata = {
   },
   title: "Flexespaces — Smart Coworking & Coliving Spaces in Gurugram",
   description:
-    "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32, Sector 44 & Udyog Vihar, and a dedicated Coliving residence in Gurugram.",
+    "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32 & Udyog Vihar, and a dedicated Coliving residence in Sushant Lok Phase I, Gurugram.",
   openGraph: {
     title: "Flexespaces — Smart Coworking & Coliving Spaces in Gurugram",
     description:
-      "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32, Sector 44 & Udyog Vihar, and a dedicated Coliving residence in Gurugram.",
+      "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32 & Udyog Vihar, and a dedicated Coliving residence in Sushant Lok Phase I, Gurugram.",
     siteName: "Flexespaces",
     type: "website",
     images: ["/images/hero-coworking.jpg"],

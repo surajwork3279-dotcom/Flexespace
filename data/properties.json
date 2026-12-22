@@ -1,19 +1,19 @@
 [
   {
-    "id": "sector-44",
-    "slug": "sector-44",
-    "publicRoute": "/sector-44",
+    "id": "sector-32",
+    "slug": "sector-32",
+    "publicRoute": "/coworking/sector-32",
     "type": "coworking",
-    "headerVariant": "sector-44",
-    "breadcrumbCategory": "Gurugram Locations",
+    "headerVariant": "coworking",
+    "breadcrumbCategory": "Coworking",
     "breadcrumbCategoryHref": "/coworking",
-    "breadcrumbCurrent": "Flexespaces — Sector 44",
+    "breadcrumbCurrent": "Flexespaces — Sector 32",
     "primaryBadge": "250+ SEATS",
-    "secondaryBadge": "5 MINS FROM HUDA CITY CENTRE METRO",
-    "name": "Flexespaces — Sector 44",
+    "secondaryBadge": "NEAR RAJIV CHOWK & NH-48",
+    "name": "Flexespaces — Sector 32",
     "tagline": "Enterprise-ready coworking near HUDA City Centre Metro",
-    "address": "Plot No. 44, Institutional Area, Sector 44, Near HUDA City Centre Metro Station, Gurugram, Haryana 122003",
-    "overview": "Situated in the heart of Gurugram's prime institutional and corporate hub, Flexespaces Sector 44 offers a sleek, enterprise-ready workspace just minutes from the Yellow Line Metro. Designed for corporates, consulting firms, and scaling startups that value prestige and connectivity.",
+    "address": "Institutional Area, Sector 32, Near Rajiv Chowk & NH-48, Gurugram, Haryana 122001",
+    "overview": "Situated in the heart of Gurugram's prime institutional and corporate hub, Flexespaces Sector 32 offers a sleek, enterprise-ready workspace just minutes from the Yellow Line Metro and NH-48. Designed for corporates, consulting firms, and scaling startups that value prestige and connectivity.",
     "highlightsTitle": "Workspace Highlights",
     "highlightsBadge": "ENTERPRISE READY",
     "highlights": [
@@ -22,12 +22,12 @@
         "value": "250+ SEATS"
       },
       {
-        "label": "Managed Suites",
-        "value": "2 SUITES (30–50 SEATS)"
+        "label": "Managed Floors",
+        "value": "2,000–4,000 SQ. FT."
       },
       {
         "label": "Private Cabins",
-        "value": "12 CABINS (4–25 SEATS)"
+        "value": "15+ CABINS (4–25 SEATS)"
       },
       {
         "label": "Starting Price",
@@ -36,69 +36,69 @@
       },
       {
         "label": "Best For",
-        "value": "Corporates & Consultants",
+        "value": "Corporates & Startups",
         "accent": true
       }
     ],
     "primaryCtaLabel": "Book a Free Tour",
     "whatsappCtaLabel": "WhatsApp Us",
-    "whatsappText": "Hi there, I want to know about Flexespaces Sector 44!",
+    "whatsappText": "Hi there, I want to know about Flexespaces Sector 32!",
     "images": [
       {
-        "id": "s44-1",
+        "id": "s32-1",
         "url": "/images/sector44-main.jpg",
-        "alt": "Flexespaces Sector 44 main executive coworking floor and workstations"
+        "alt": "Flexespaces Sector 32 main executive coworking floor and workstations"
       },
       {
-        "id": "s44-2",
+        "id": "s32-2",
         "url": "/images/sector44-boardroom.jpg",
-        "alt": "16-seater glass-walled AV boardroom at Flexespaces Sector 44"
+        "alt": "16-seater glass-walled AV boardroom at Flexespaces Sector 32"
       },
       {
-        "id": "s44-3",
+        "id": "s32-3",
         "url": "/images/sector44-cabins.jpg",
-        "alt": "Sound-insulated private office cabins and phone booths at Sector 44"
+        "alt": "Sound-insulated private office cabins and phone booths at Sector 32"
       }
     ],
     "capacityEyebrow": "FLOOR CONFIGURATION",
     "capacityHeading": "Capacity & Seating Breakdown",
-    "capacityDescription": "Flexible floorplate options in Sector 44 designed to accommodate individual consultants, growing teams, and custom 50-seat corporate hubs.",
+    "capacityDescription": "Flexible floorplate options in Sector 32 designed to accommodate individual consultants, growing teams, and custom 2,000–4,000 sq. ft. managed corporate hubs.",
     "capacityCol1Header": "Workspace Format",
     "capacityCol2Header": "Inventory",
     "capacityCol3Header": "Configuration & Ideal Use",
     "capacityRows": [
       {
-        "id": "s44-r1",
+        "id": "s32-r1",
         "format": "Total Hub Capacity",
         "inventory": "250+ Seats",
-        "configuration": "Full-floor enterprise-grade workspace near HUDA City Centre"
+        "configuration": "Full-floor enterprise-grade workspace near Rajiv Chowk, NH-48 & HUDA Metro"
       },
       {
-        "id": "s44-r2",
-        "format": "Enterprise Managed Suites",
-        "inventory": "2 Custom Suites",
-        "configuration": "30–50 seats each with dedicated VLAN, branding, and private access"
+        "id": "s32-r2",
+        "format": "Managed Office Floors",
+        "inventory": "2,000–4,000 sq. ft.",
+        "configuration": "Custom turnkey suites with dedicated VLAN, branding, and private access"
       },
       {
-        "id": "s44-r3",
+        "id": "s32-r3",
         "format": "Private Cabins",
-        "inventory": "12 Cabins",
+        "inventory": "15+ Cabins",
         "configuration": "Ranging from 4-seaters to 25-seaters with acoustic glass partitions"
       },
       {
-        "id": "s44-r4",
+        "id": "s32-r4",
         "format": "Dedicated Desks",
         "inventory": "60 Workstations",
         "configuration": "Ergonomic fixed workstations with lockable pedestals"
       },
       {
-        "id": "s44-r5",
+        "id": "s32-r5",
         "format": "Hot / Flexi Desks",
         "inventory": "25 Open-Zone Seats",
         "configuration": "Flexible drop-in seating for hybrid teams and visiting consultants"
       },
       {
-        "id": "s44-r6",
+        "id": "s32-r6",
         "format": "Meeting & Conference Rooms",
         "inventory": "3 AV Rooms",
         "configuration": "6-seater huddle, 10-seater meeting room, and 16-seater AV boardroom"
@@ -106,52 +106,52 @@
     ],
     "amenitiesEyebrow": "ALL-INCLUSIVE INFRASTRUCTURE",
     "amenitiesHeading": "Key Amenities Included",
-    "amenitiesDescription": "Every workstation and suite at Sector 44 is backed by enterprise-grade connectivity, security, and on-site hospitality.",
+    "amenitiesDescription": "Every workstation and suite at Sector 32 is backed by enterprise-grade connectivity, security, and on-site hospitality.",
     "amenities": [
       {
-        "id": "s44-a1",
+        "id": "s32-a1",
         "icon": "wifi",
         "title": "Dual-ISP Fiber Wi-Fi & LAN",
         "description": "Redundant high-speed internet with dedicated VLAN options for enterprise security."
       },
       {
-        "id": "s44-a2",
+        "id": "s32-a2",
         "icon": "bolt",
         "title": "100% Power & Central HVAC",
         "description": "Uninterrupted DG power backup and climate-controlled work zones."
       },
       {
-        "id": "s44-a3",
+        "id": "s32-a3",
         "icon": "fingerprint",
         "title": "Biometric & RFID Security",
         "description": "Controlled floor access paired with 24/7 CCTV surveillance across common areas."
       },
       {
-        "id": "s44-a4",
+        "id": "s32-a4",
         "icon": "local_cafe",
         "title": "Artisanal Tea & Coffee",
         "description": "Unlimited freshly brewed tea, coffee, and infused water throughout the day."
       },
       {
-        "id": "s44-a5",
+        "id": "s32-a5",
         "icon": "support_agent",
         "title": "Reception & Mail Handling",
         "description": "Trained front-desk hospitality for guest check-in, couriers, and client visits."
       },
       {
-        "id": "s44-a6",
+        "id": "s32-a6",
         "icon": "call",
         "title": "Phone Booths & Lounge",
         "description": "Soundproof call booths for confidential calls and relaxed breakout lounges."
       },
       {
-        "id": "s44-a7",
+        "id": "s32-a7",
         "icon": "print",
         "title": "Print, Scan & Copy Hub",
         "description": "High-speed multifunction printing and scanning station ready on demand."
       },
       {
-        "id": "s44-a8",
+        "id": "s32-a8",
         "icon": "local_parking",
         "title": "Basement & Surface Parking",
         "description": "Ample dedicated parking for team members and visiting clients."
@@ -161,46 +161,46 @@
     "locationHeading": "Location Highlights",
     "locationHighlights": [
       {
-        "id": "s44-l1",
+        "id": "s32-l1",
         "metric": "5 mins",
         "description": "From HUDA City Centre Metro Station (Yellow Line)"
       },
       {
-        "id": "s44-l2",
-        "metric": "10 mins",
-        "description": "From Cyber City & MG Road commercial corridors"
+        "id": "s32-l2",
+        "metric": "2 mins",
+        "description": "Direct connectivity to Rajiv Chowk & NH-48 Expressway"
       },
       {
-        "id": "s44-l3",
+        "id": "s32-l3",
         "metric": "25 mins",
         "description": "From Indira Gandhi International Airport (T3)"
       },
       {
-        "id": "s44-l4",
+        "id": "s32-l4",
         "metric": "Prime Hub",
         "description": "Surrounded by cafés, business hotels, and corporate HQs"
       }
     ],
     "similarSpace": {
       "sectionEyebrow": "SIMILAR SPACE IN GURUGRAM",
-      "badge": "180+ SEATS",
-      "title": "Flexespaces — Sector 49",
-      "description": "5th Floor, Eros City Square, Sohna Road. Ideal for Startups, SMEs, MSMEs, and hybrid teams in South Gurugram.",
-      "image": "/images/sector49-similar.jpg",
-      "imageAlt": "Flexespaces Sector 49 workspace on Sohna Road",
-      "ctaLabel": "Explore Sector 49",
-      "ctaHref": "/coworking"
+      "badge": "400+ SEATS",
+      "title": "Flexespaces — Udyog Vihar, Gurugram",
+      "description": "Phase IV, Udyog Vihar near DLF Cyber City & NH-48. Ideal for Corporates, MNCs, and large SMEs needing custom managed floors.",
+      "image": "/images/hub-udyog-vihar.jpg",
+      "imageAlt": "Flexespaces Udyog Vihar workspace near DLF Cyber City",
+      "ctaLabel": "Explore Udyog Vihar",
+      "ctaHref": "/coworking/udyog-vihar"
     },
     "tourEyebrow": "SCHEDULE A VISIT",
-    "tourHeading": "Tour Flexespaces Sector 44 This Week",
+    "tourHeading": "Tour Flexespaces Sector 32 This Week",
     "tourDescription": "Walk the floorplate, test the acoustic cabins, and discuss custom managed-suite layouts with our workspace team—zero obligation.",
     "tourCtaLabel": "Request a Callback / Book a Tour",
-    "tourWhatsappText": "Hi there, I want to book a tour for Sector 44!"
+    "tourWhatsappText": "Hi there, I want to book a tour for Sector 32!"
   },
   {
     "id": "udyog-vihar",
     "slug": "udyog-vihar",
-    "publicRoute": "/udyog-vihar",
+    "publicRoute": "/coworking/udyog-vihar",
     "type": "coworking",
     "headerVariant": "coworking",
     "breadcrumbCategory": "Coworking",
@@ -210,7 +210,7 @@
     "secondaryBadge": "5 MINS FROM DLF CYBER CITY & NH-48",
     "name": "Flexespaces — Udyog Vihar, Gurugram",
     "tagline": "Corporate coworking and turnkey managed office floors near Cyber City",
-    "address": "Plot No. 218, Phase IV, Udyog Vihar, Near DLF Cyber City & NH-48, Gurugram, Haryana 122015",
+    "address": "Phase IV, Udyog Vihar, Near DLF Cyber City & NH-48, Gurugram, Haryana 122015",
     "overview": "Positioned in Gurugram's prime enterprise district just minutes from Cyber City and the Delhi border, Flexespaces Udyog Vihar is built for corporates, MNCs, and scaling SMEs requiring large private cabins and custom-built 2,000–4,000 sq. ft. managed office floors.",
     "highlightsTitle": "Workspace Highlights",
     "highlightsBadge": "CORPORATE CORRIDOR",
@@ -225,7 +225,7 @@
       },
       {
         "label": "Private Cabins",
-        "value": "18 CABINS (10–100+ SEATS)"
+        "value": "5+ CABINS (UP TO 250+ SEATS)"
       },
       {
         "label": "Starting Price",
@@ -280,8 +280,8 @@
       {
         "id": "uv-r3",
         "format": "Enterprise Private Cabins",
-        "inventory": "18 Cabins",
-        "configuration": "10-seater suites up to 100+ seat department wings with biometric access"
+        "inventory": "5+ Cabins",
+        "configuration": "Scalable private suites up to 250+ seat department wings with biometric access"
       },
       {
         "id": "uv-r4",
@@ -382,12 +382,12 @@
     "similarSpace": {
       "sectionEyebrow": "SIMILAR SPACE IN GURUGRAM",
       "badge": "250+ SEATS",
-      "title": "Flexespaces — Sector 44",
-      "description": "Plot No. 44, Institutional Area near HUDA City Centre Metro. Ideal for Corporates, Consulting Firms, and scaling teams.",
+      "title": "Flexespaces — Sector 32",
+      "description": "Institutional Area, Sector 32 near Rajiv Chowk, NH-48 & HUDA City Centre Metro. Ideal for Corporates, Consulting Firms, and scaling startups.",
       "image": "/images/sector44-main.jpg",
-      "imageAlt": "Flexespaces Sector 44 workspace near HUDA City Centre Metro",
-      "ctaLabel": "Explore Sector 44",
-      "ctaHref": "/sector-44"
+      "imageAlt": "Flexespaces Sector 32 workspace near Rajiv Chowk and HUDA Metro",
+      "ctaLabel": "Explore Sector 32",
+      "ctaHref": "/coworking/sector-32"
     },
     "tourEyebrow": "SCHEDULE A VISIT",
     "tourHeading": "Tour Flexespaces Udyog Vihar This Week",
@@ -397,29 +397,29 @@
   },
   {
     "id": "residences",
-    "slug": "residences",
-    "publicRoute": "/residences",
+    "slug": "sushant-lok-phase1",
+    "publicRoute": "/coliving/sushant-lok-phase1",
     "type": "coliving",
     "headerVariant": "coliving",
     "breadcrumbCategory": "Coliving",
     "breadcrumbCategoryHref": "/coliving",
     "breadcrumbCurrent": "Flexespaces Residences — Gurugram",
     "primaryBadge": "60+ EXECUTIVE SUITES",
-    "secondaryBadge": "SEPARATE RESIDENTIAL PROPERTY · FROM ₹3,500 / NIGHT",
+    "secondaryBadge": "SEPARATE RESIDENTIAL PROPERTY · FROM ₹1,05,000 / MONTH",
     "name": "Flexespaces Residences — Gurugram",
     "tagline": "Dedicated corporate coliving suites, private floors & guest houses",
-    "address": "Block C, Sushant Lok Phase I, Peaceful Residential Enclave (Near Galleria Market & Sector 44), Gurugram, Haryana 122002",
+    "address": "Block C, Sushant Lok Phase I, Peaceful Residential Enclave (Near IFFCO Chowk Metro Station & Sector 44), Gurugram, Haryana 122002",
     "overview": "Located in a calm, tree-lined residential enclave completely separate from our commercial coworking hubs, Flexespaces Residences delivers hotel-grade private suites, dedicated 3–30 room corporate floors, and full-building guest houses under consolidated GST billing.",
     "highlightsTitle": "Residence Highlights",
     "highlightsBadge": "CORPORATE STAYS",
     "highlights": [
       {
         "label": "Flex Rooms",
-        "value": "2–6 ROOMS · ₹3,500 / NIGHT"
+        "value": "2–6 ROOMS · ₹1,05,000 / MO"
       },
       {
         "label": "Complete Private Floors",
-        "value": "3–30 ROOMS · TEAM BATCHES"
+        "value": "3–30 ROOMS · ₹1,05,000 / MO"
       },
       {
         "label": "Corporate Guest Houses",
@@ -453,7 +453,7 @@
     ],
     "capacityEyebrow": "ACCOMMODATION INVENTORY",
     "capacityHeading": "Stay Formats & Room Breakdown",
-    "capacityDescription": "Flexible corporate residential configurations—from individual executive suites booked nightly to private floors and managed standalone guest houses.",
+    "capacityDescription": "Flexible corporate residential configurations—from individual executive suites leased monthly to private floors and managed standalone guest houses.",
     "capacityCol1Header": "Stay Format",
     "capacityCol2Header": "Inventory / Scale",
     "capacityCol3Header": "Configuration & Ideal Use",
@@ -461,13 +461,13 @@
       {
         "id": "res-r1",
         "format": "Flex Rooms (Executive Suites)",
-        "inventory": "2–6 Rooms · ₹3,500/nt",
+        "inventory": "2–6 Rooms · ₹1,05,000/mo",
         "configuration": "Private furnished rooms with ergonomic desk, fiber Wi-Fi & daily housekeeping"
       },
       {
         "id": "res-r2",
         "format": "Complete Private Floors",
-        "inventory": "3–30 Rooms · ₹3,500/nt",
+        "inventory": "3–30 Rooms · ₹1,05,000/mo",
         "configuration": "Keycard-secured exclusive floor with shared lounge for onboarding & training batches"
       },
       {
@@ -492,7 +492,7 @@
         "id": "res-r6",
         "format": "Billing & Lock-In Terms",
         "inventory": "Single GST Invoice",
-        "configuration": "Flexible nightly, weekly, or monthly corporate terms with zero brokerage or hidden utilities"
+        "configuration": "Flexible monthly and multi-month corporate terms with zero brokerage or hidden utilities"
       }
     ],
     "amenitiesEyebrow": "ALL-INCLUSIVE HOSPITALITY",
@@ -553,8 +553,8 @@
     "locationHighlights": [
       {
         "id": "res-l1",
-        "metric": "8 mins",
-        "description": "From HUDA City Centre Metro & Sector 44 Corporate Hub"
+        "metric": "5 mins",
+        "description": "From IFFCO Chowk Metro Station & Sector 44 Corporate Hub"
       },
       {
         "id": "res-l2",
@@ -580,7 +580,7 @@
       "image": "/images/hub-udyog-vihar.jpg",
       "imageAlt": "Flexespaces Udyog Vihar corporate coworking hub",
       "ctaLabel": "Explore Udyog Vihar",
-      "ctaHref": "/udyog-vihar"
+      "ctaHref": "/coworking/udyog-vihar"
     },
     "tourEyebrow": "SCHEDULE A RESIDENCE VISIT",
     "tourHeading": "Tour Flexespaces Residences This Week",
