@@ -1,8 +1,17 @@
 import { NextResponse } from "next/server";
-import { createInquiry } from "@/lib/store";
+import { requirePermission } from "@/lib/auth";
+import { createInquiry, listInquiries } from "@/lib/store";
 import type { InquirySource } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const auth = await requirePermission("inquiries:read");
+  if (auth.errorResponse) return auth.errorResponse;
+
+  const inquiries = await listInquiries();
+  return NextResponse.json({ ok: true, inquiries });
+}
 
 export async function POST(request: Request) {
   try {

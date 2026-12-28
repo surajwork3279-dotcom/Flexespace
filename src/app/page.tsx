@@ -3,15 +3,24 @@ import Link from "next/link";
 import { BlogCarousel } from "@/components/BlogCarousel";
 import { FounderCallBooking } from "@/components/FounderCallBooking";
 import { HomeFaqSection } from "@/components/HomeFaqSection";
-import { getBlogs } from "@/lib/store";
+import { PageBuilderRenderer } from "@/components/sections/PageBuilderRenderer";
+import { CustomCodeInjector } from "@/components/seo/CustomCodeInjector";
+import { JsonLdRenderer } from "@/components/seo/JsonLdRenderer";
+import {
+  generateCmsRouteMetadata,
+  resolvePageSchemas,
+} from "@/lib/seo/page-loader";
+import { getAllSettings, getBlogs, getPageBySlug } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Flexespaces — Smart Coworking & Coliving Spaces in Gurugram",
-  description:
-    "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32 & Udyog Vihar, and a dedicated Coliving residence for corporate teams and professionals in Gurugram.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return generateCmsRouteMetadata("/", {
+    title: "Flexespaces — Smart Coworking & Coliving Spaces in Gurugram",
+    description:
+      "Two distinct ecosystems under one trusted roof—plug-and-play Coworking across Sector 32 & Udyog Vihar, and a dedicated Coliving residence for corporate teams and professionals in Gurugram.",
+  });
+}
 
 const TESTIMONIALS = [
   {
@@ -52,19 +61,51 @@ const TESTIMONIALS = [
 ];
 
 export default async function HomePage() {
-  const publishedBlogs = await getBlogs({ publishedOnly: true });
+  const [publishedBlogs, cmsPage, settings] = await Promise.all([
+    getBlogs({ publishedOnly: true }),
+    getPageBySlug("/"),
+    getAllSettings(),
+  ]);
+
+  const testimonialsList =
+    settings.global_testimonials.length > 0
+      ? settings.global_testimonials
+      : TESTIMONIALS.map((t, i) => ({ id: `t-${i}`, ...t }));
+  const schemas = resolvePageSchemas(cmsPage, settings.global_faqs, true);
+
+  if (
+    cmsPage?.content.renderMode === "builder" &&
+    (cmsPage.content.sections?.length ?? 0) > 0
+  ) {
+    return (
+      <main id="top" className="flex-1">
+        <JsonLdRenderer entities={schemas} />
+        <CustomCodeInjector customHead={cmsPage.customHead} slot="head" />
+        <PageBuilderRenderer
+          sections={cmsPage.content.sections}
+          globalTestimonials={testimonialsList}
+          globalFaqs={settings.global_faqs}
+        />
+        <CustomCodeInjector customFooter={cmsPage.customFooter} slot="footer" />
+      </main>
+    );
+  }
 
   return (
     <main id="top" className="flex-1">
+      <JsonLdRenderer entities={schemas} />
+      <CustomCodeInjector customHead={cmsPage?.customHead} slot="head" />
       {/* 1. Banner (Hero Section) */}
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin pt-section-sm pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
           <div className="lg:col-span-7 flex flex-col items-start gap-4">
             <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
-              Gurugram · Sector 32, Udyog Vihar &amp; Coliving
+              {cmsPage?.content.heroEyebrow ||
+                "Gurugram · Sector 32, Udyog Vihar & Coliving"}
             </span>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              Smart Coworking &amp; Curated Coliving in Gurugram.
+              {cmsPage?.content.h1 ||
+                "Smart Coworking & Curated Coliving in Gurugram."}
             </h1>
           </div>
 
@@ -1329,7 +1370,7 @@ export default async function HomePage() {
                   aria-hidden={trackIndex === 1}
                   className="flex items-stretch gap-6 pr-6 shrink-0"
                 >
-                  {TESTIMONIALS.map((item) => (
+                  {testimonialsList.map((item) => (
                     <article
                       key={`${trackIndex}-${item.author}`}
                       className="w-[320px] sm:w-[360px] lg:w-[400px] shrink-0 bg-light-surface border border-light-outline-variant rounded-lg p-6 flex flex-col justify-between gap-6"
@@ -1415,8 +1456,17 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {(cmsPage?.content.sections?.length ?? 0) > 0 && (
+        <PageBuilderRenderer
+          sections={cmsPage!.content.sections}
+          globalTestimonials={testimonialsList}
+          globalFaqs={settings.global_faqs}
+        />
+      )}
+
       {/* 10. Frequently Asked Questions (Bottom of Home Screen) */}
-      <HomeFaqSection />
+      <HomeFaqSection items={settings.global_faqs} />
+      <CustomCodeInjector customFooter={cmsPage?.customFooter} slot="footer" />
     </main>
   );
 }

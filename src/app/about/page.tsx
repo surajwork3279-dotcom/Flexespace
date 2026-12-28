@@ -1,15 +1,53 @@
 import type { Metadata } from "next";
 import { FounderCallBooking } from "@/components/FounderCallBooking";
+import { PageBuilderRenderer } from "@/components/sections/PageBuilderRenderer";
+import { CustomCodeInjector } from "@/components/seo/CustomCodeInjector";
+import { JsonLdRenderer } from "@/components/seo/JsonLdRenderer";
+import {
+  generateCmsRouteMetadata,
+  resolvePageSchemas,
+} from "@/lib/seo/page-loader";
+import { getAllSettings, getPageBySlug } from "@/lib/store";
 
-export const metadata: Metadata = {
-  title: "Flexespaces — About Us & Founder's Note",
-  description:
-    "Meet Suraj Sharma, Founder & Managing Director of Flexespaces, explore our vision and mission, discover our Corporate Real Estate Advisory (Flexettle) and Portfolio Management (Flexewealth) verticals, and book a 15-minute morning video call.",
-};
+export const dynamic = "force-dynamic";
 
-export default function AboutPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  return generateCmsRouteMetadata("/about", {
+    title: "Flexespaces — About Us & Founder's Note",
+    description:
+      "Meet Suraj Sharma, Founder & Managing Director of Flexespaces, explore our vision and mission, discover our Corporate Real Estate Advisory (Flexettle) and Portfolio Management (Flexewealth) verticals, and book a 15-minute morning video call.",
+  });
+}
+
+export default async function AboutPage() {
+  const [cmsPage, settings] = await Promise.all([
+    getPageBySlug("/about"),
+    getAllSettings(),
+  ]);
+  const schemas = resolvePageSchemas(cmsPage, settings.global_faqs);
+
+  if (
+    cmsPage?.content.renderMode === "builder" &&
+    (cmsPage.content.sections?.length ?? 0) > 0
+  ) {
+    return (
+      <main id="top" className="flex-1">
+        <JsonLdRenderer entities={schemas} />
+        <CustomCodeInjector customHead={cmsPage.customHead} slot="head" />
+        <PageBuilderRenderer
+          sections={cmsPage.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+        />
+        <CustomCodeInjector customFooter={cmsPage.customFooter} slot="footer" />
+      </main>
+    );
+  }
+
   return (
     <main id="top" className="flex-1">
+      <JsonLdRenderer entities={schemas} />
+      <CustomCodeInjector customHead={cmsPage?.customHead} slot="head" />
       {/* 1. Founder Portrait & Message */}
       <section
         id="founder"
@@ -322,6 +360,14 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {(cmsPage?.content.sections?.length ?? 0) > 0 && (
+        <PageBuilderRenderer
+          sections={cmsPage!.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+        />
+      )}
+
       {/* 4. Bottom CTA: Book a 15-Minute Video Call with the Founder (9:00–10:00 AM Slots) */}
       <section
         id="book-call"
@@ -334,6 +380,7 @@ export default function AboutPage() {
           <FounderCallBooking />
         </div>
       </section>
+      <CustomCodeInjector customFooter={cmsPage?.customFooter} slot="footer" />
     </main>
   );
 }

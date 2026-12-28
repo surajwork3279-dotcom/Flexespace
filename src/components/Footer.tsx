@@ -3,20 +3,23 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import type { InquirySource } from "@/lib/types";
+import { DEFAULT_NAVIGATION, DEFAULT_SITE_GLOBAL } from "@/lib/db/cms-seed";
+import type {
+  InquirySource,
+  NavigationSettings,
+  SiteGlobalSettings,
+} from "@/lib/types";
 import { InquiryModal } from "./InquiryModal";
 
-export function Footer() {
+export function Footer({
+  navigation = DEFAULT_NAVIGATION,
+  siteGlobal = DEFAULT_SITE_GLOBAL,
+}: {
+  navigation?: NavigationSettings;
+  siteGlobal?: SiteGlobalSettings;
+}) {
   const pathname = usePathname() || "/";
   const isHome = pathname === "/";
-  const isAbout = pathname === "/about";
-  const isCoworking =
-    pathname.startsWith("/coworking") ||
-    pathname === "/sector-44" ||
-    pathname === "/udyog-vihar";
-  const isColiving =
-    pathname.startsWith("/coliving") || pathname === "/residences";
-  const isBlog = pathname.startsWith("/blog");
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalSource, setModalSource] = useState<InquirySource>("partner");
@@ -24,6 +27,31 @@ export function Footer() {
   function openInquiryModal(source: InquirySource) {
     setModalSource(source);
     setModalOpen(true);
+  }
+
+  const associateLinks = (navigation.footerAssociateLinks || []).filter(
+    (l) => l.enabled,
+  );
+  const relevantLinks = (navigation.footerRelevantLinks || []).filter(
+    (l) => l.enabled,
+  );
+  const verticalLinks = (navigation.footerVerticalLinks || []).filter(
+    (l) => l.enabled,
+  );
+  const socialLinks = (siteGlobal.socialLinks || []).filter((s) => s.enabled);
+
+  const waNumber =
+    (siteGlobal.whatsappTargetNumber || "919899557876").replace(/\D/g, "") ||
+    "919899557876";
+  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+    siteGlobal.whatsappDefaultMessage ||
+      "Hi there, I want to know about Flexespaces coworking & coliving spaces in Gurugram!",
+  )}`;
+
+  function isLinkActive(href: string): boolean {
+    if (href === "/") return isHome;
+    if (href.startsWith("/#") || href.startsWith("#")) return false;
+    return pathname === href || pathname.startsWith(`${href}/`);
   }
 
   return (
@@ -37,40 +65,34 @@ export function Footer() {
                 ASSOCIATE WITH US
               </h3>
               <ul className="flex flex-col gap-2.5">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => openInquiryModal("partner")}
-                    className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    Partner With Us (Landlords &amp; Property Owners)
-                  </button>
-                </li>
-                <li>
-                  <Link
-                    href="/#contact"
-                    className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    Channel Partners &amp; Brokers
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/#contact"
-                    className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    Enterprise &amp; Bulk Inquiries
-                  </Link>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => openInquiryModal("careers")}
-                    className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    Careers
-                  </button>
-                </li>
+                {associateLinks.map((item) => (
+                  <li key={item.id}>
+                    {item.action === "modal_partner" ? (
+                      <button
+                        type="button"
+                        onClick={() => openInquiryModal("partner")}
+                        className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                      >
+                        {item.label}
+                      </button>
+                    ) : item.action === "modal_careers" ? (
+                      <button
+                        type="button"
+                        onClick={() => openInquiryModal("careers")}
+                        className="text-left font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                      >
+                        {item.label}
+                      </button>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -80,82 +102,27 @@ export function Footer() {
                 RELEVANT LINKS
               </h3>
               <ul className="flex flex-col gap-2.5">
-                <li>
-                  <Link
-                    href="/"
-                    className={
-                      isHome
-                        ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
-                        : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                    }
-                  >
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/coworking"
-                    className={
-                      isCoworking
-                        ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
-                        : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                    }
-                  >
-                    Coworking (Sector 32 &amp; Udyog Vihar)
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/coliving"
-                    className={
-                      isColiving
-                        ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
-                        : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                    }
-                  >
-                    Coliving
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href={isHome ? "#testimonials" : "/#testimonials"}
-                    className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    Media Gallery
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/blogs"
-                    className={
-                      isBlog
-                        ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
-                        : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                    }
-                  >
-                    Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/about"
-                    className={
-                      isAbout
-                        ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
-                        : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                    }
-                  >
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href={isHome ? "#contact" : "/#contact"}
-                    className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
-                  >
-                    Contact Us
-                  </Link>
-                </li>
+                {relevantLinks.map((item) => {
+                  const href =
+                    isHome && item.href.startsWith("/#")
+                      ? item.href.slice(1)
+                      : item.href;
+                  const active = isLinkActive(item.href);
+                  return (
+                    <li key={item.id}>
+                      <Link
+                        href={href}
+                        className={
+                          active
+                            ? "font-body text-body-sm text-light-primary transition-colors duration-state-change"
+                            : "font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+                        }
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -165,65 +132,40 @@ export function Footer() {
                 OTHER VERTICALS
               </h3>
               <ul className="flex flex-col gap-2.5">
-                <li>
-                  <a
-                    href="https://flexettle.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary inline-flex items-center gap-1 transition-colors duration-state-change"
-                  >
-                    <span>Corporate Real Estate Advisory — Flexettle</span>
-                    <span
-                      className="material-symbols-outlined text-[14px]"
-                      aria-hidden="true"
+                {verticalLinks.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary inline-flex items-center gap-1 transition-colors duration-state-change"
                     >
-                      open_in_new
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://flexewealth.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary inline-flex items-center gap-1 transition-colors duration-state-change"
-                  >
-                    <span>Portfolio Management — Flexewealth</span>
-                    <span
-                      className="material-symbols-outlined text-[14px]"
-                      aria-hidden="true"
-                    >
-                      open_in_new
-                    </span>
-                  </a>
-                </li>
+                      <span>{item.label}</span>
+                      <span
+                        className="material-symbols-outlined text-[14px]"
+                        aria-hidden="true"
+                      >
+                        open_in_new
+                      </span>
+                    </a>
+                  </li>
+                ))}
               </ul>
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <a
-                  href="https://www.linkedin.com/company/flexettle"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href="https://www.facebook.com/flexettle"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-                >
-                  Facebook
-                </a>
-                <a
-                  href="https://www.instagram.com/flexettle"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
-                >
-                  Instagram
-                </a>
-              </div>
+              {socialLinks.length > 0 && (
+                <div className="pt-2 flex flex-wrap items-center gap-4">
+                  {socialLinks.map((s) => (
+                    <a
+                      key={s.id}
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+                    >
+                      {s.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Office Addresses */}
@@ -236,18 +178,16 @@ export function Footer() {
                   <strong className="font-semibold text-light-on-surface">
                     Corporate Office:
                   </strong>{" "}
-                  1st Floor, Plot No 44, Sector 44, near HUDA City Centre,
-                  Gurugram, Haryana, India 122003
+                  {siteGlobal.corporateOfficeAddress}
                 </p>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
                   <strong className="font-semibold text-light-on-surface">
                     Registered Office:
                   </strong>{" "}
-                  505, 5th Floor, Eros City Square, Sector 49, Rosewood City,
-                  Gurugram, Haryana, India 122018
+                  {siteGlobal.registeredOfficeAddress}
                 </p>
                 <a
-                  href="https://wa.me/919899557876?text=Hi%20there%2C%20I%20want%20to%20know%20about%20Flexespaces%20coworking%20%26%20coliving%20spaces%20in%20Gurugram!"
+                  href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-label text-label-md text-light-primary hover:text-light-primary-hover hover:underline w-fit"
@@ -260,10 +200,7 @@ export function Footer() {
 
           {/* Bottom Legal Bar */}
           <div className="pt-8 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-body text-body-sm text-light-on-surface-variant">
-            <span>
-              © 2026 Flexespaces (A Flexettle Initiative · Gangaur Realtech and
-              Relocations Pvt Ltd). All rights reserved.
-            </span>
+            <span>{siteGlobal.copyrightText}</span>
             <div className="flex items-center gap-6 shrink-0">
               <Link
                 href="/privacy-policy"

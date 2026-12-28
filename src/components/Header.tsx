@@ -3,9 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { DEFAULT_NAVIGATION, DEFAULT_SITE_GLOBAL } from "@/lib/db/cms-seed";
+import type { NavigationSettings, SiteGlobalSettings } from "@/lib/types";
 import { BrandLogoMark } from "./BrandLogoMark";
 
-export function Header() {
+export function Header({
+  navigation = DEFAULT_NAVIGATION,
+  siteGlobal = DEFAULT_SITE_GLOBAL,
+}: {
+  navigation?: NavigationSettings;
+  siteGlobal?: SiteGlobalSettings;
+}) {
   const pathname = usePathname() || "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [offeringsOpen, setOfferingsOpen] = useState(false);
@@ -52,7 +60,21 @@ export function Header() {
     };
   }, []);
 
-  const contactHref = isHome ? "#contact" : "/#contact";
+  const contactHref =
+    navigation.headerCtaHref === "/#contact" && isHome
+      ? "#contact"
+      : navigation.headerCtaHref || (isHome ? "#contact" : "/#contact");
+  const visibleHeaderLinks = (navigation.headerLinks || []).filter(
+    (item) => item.enabled,
+  );
+
+  function isNavItemActive(href: string): boolean {
+    if (href === "/") return isHome;
+    if (href === "/blogs" || href === "/blog") return isBlog;
+    if (href === "/about") return isAbout;
+    if (href.startsWith("/#") || href.startsWith("#")) return false;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
 
   return (
     <header
@@ -68,83 +90,80 @@ export function Header() {
           <BrandLogoMark className="h-9 sm:h-10 w-auto shrink-0" />
           <div className="flex flex-col">
             <span className="font-headline text-title-lg font-semibold tracking-tight leading-none text-light-on-surface">
-              FLEXESPACES
+              {siteGlobal.brandName || "FLEXESPACES"}
             </span>
             <span className="hidden sm:block font-label text-label-sm text-light-on-surface-variant tracking-wider uppercase leading-tight mt-0.5">
-              COWORKING &amp; COLIVING
+              {siteGlobal.brandSubtitle || "COWORKING & COLIVING"}
             </span>
           </div>
         </Link>
 
-        {/* Desktop Primary Navigation (About Us last) */}
+        {/* Desktop Primary Navigation (CMS-Managed) */}
         <nav
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-7 shrink-0"
         >
-          <Link
-            href="/"
-            className={
-              isHome
-                ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1"
-                : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change ease-state-change"
+          {visibleHeaderLinks.map((item) => {
+            if (item.kind === "offerings_dropdown") {
+              return (
+                <button
+                  key={item.id}
+                  id="offerings-menu-btn"
+                  type="button"
+                  aria-expanded={offeringsOpen}
+                  aria-controls="offerings-mega-menu"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOfferingsOpen((prev) => !prev);
+                  }}
+                  className={
+                    isOfferingsActive || offeringsOpen
+                      ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1 inline-flex items-center gap-1 transition-colors duration-state-change ease-state-change"
+                      : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 inline-flex items-center gap-1 transition-colors duration-state-change ease-state-change"
+                  }
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className="material-symbols-outlined text-body-md"
+                    aria-hidden="true"
+                  >
+                    {offeringsOpen ? "expand_less" : "expand_more"}
+                  </span>
+                </button>
+              );
             }
-          >
-            Home
-          </Link>
-
-          {/* Offerings Full-Width Mega Menu Trigger */}
-          <button
-            id="offerings-menu-btn"
-            type="button"
-            aria-expanded={offeringsOpen}
-            aria-controls="offerings-mega-menu"
-            onClick={(e) => {
-              e.stopPropagation();
-              setOfferingsOpen((prev) => !prev);
-            }}
-            className={
-              isOfferingsActive || offeringsOpen
-                ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1 inline-flex items-center gap-1 transition-colors duration-state-change ease-state-change"
-                : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 inline-flex items-center gap-1 transition-colors duration-state-change ease-state-change"
+            const resolvedHref =
+              item.href === "/#testimonials" && isHome
+                ? "#testimonials"
+                : item.href;
+            const active = isNavItemActive(item.href);
+            if (item.openInNewTab || /^https?:\/\//i.test(resolvedHref)) {
+              return (
+                <a
+                  key={item.id}
+                  href={resolvedHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change ease-state-change"
+                >
+                  {item.label}
+                </a>
+              );
             }
-          >
-            <span>Offerings</span>
-            <span
-              className="material-symbols-outlined text-body-md"
-              aria-hidden="true"
-            >
-              {offeringsOpen ? "expand_less" : "expand_more"}
-            </span>
-          </button>
-
-          <Link
-            href={isHome ? "#testimonials" : "/#testimonials"}
-            className="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change ease-state-change"
-          >
-            Media Gallery
-          </Link>
-
-          <Link
-            href="/blogs"
-            className={
-              isBlog
-                ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1"
-                : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change ease-state-change"
-            }
-          >
-            Blog
-          </Link>
-
-          <Link
-            href="/about"
-            className={
-              isAbout
-                ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1"
-                : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change ease-state-change"
-            }
-          >
-            About Us
-          </Link>
+            return (
+              <Link
+                key={item.id}
+                href={resolvedHref}
+                className={
+                  active
+                    ? "font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1"
+                    : "font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change ease-state-change"
+                }
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Header Actions */}
@@ -153,7 +172,7 @@ export function Header() {
             href={contactHref}
             className="inline-flex items-center justify-center gap-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary px-4 sm:px-5 py-2.5 min-h-11 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           >
-            Contact Us
+            {navigation.headerCtaLabel || "Contact Us"}
           </Link>
 
           {/* Mobile Menu Button */}

@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageBuilderRenderer } from "@/components/sections/PageBuilderRenderer";
+import { CustomCodeInjector } from "@/components/seo/CustomCodeInjector";
+import { JsonLdRenderer } from "@/components/seo/JsonLdRenderer";
+import {
+  generateCmsRouteMetadata,
+  resolvePageSchemas,
+} from "@/lib/seo/page-loader";
+import { getAllSettings, getPageBySlug } from "@/lib/store";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions — Flexespaces",
-  description:
-    "Website terms of use, workspace and coliving booking terms, and governing law for Flexespaces (A Flexettle Initiative · Gangaur Realtech and Relocations Pvt Ltd).",
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return generateCmsRouteMetadata("/terms-and-conditions", {
+    title: "Terms & Conditions — Flexespaces",
+    description:
+      "Website terms of use, workspace and coliving booking terms, and governing law for Flexespaces (A Flexettle Initiative · Gangaur Realtech and Relocations Pvt Ltd).",
+  });
+}
 
 const TERMS_SECTIONS = [
   {
@@ -48,9 +60,17 @@ const TERMS_SECTIONS = [
   },
 ];
 
-export default function TermsAndConditionsPage() {
+export default async function TermsAndConditionsPage() {
+  const [cmsPage, settings] = await Promise.all([
+    getPageBySlug("/terms-and-conditions"),
+    getAllSettings(),
+  ]);
+  const schemas = resolvePageSchemas(cmsPage, settings.global_faqs);
+
   return (
     <main id="top" className="flex-1">
+      <JsonLdRenderer entities={schemas} />
+      <CustomCodeInjector customHead={cmsPage?.customHead} slot="head" />
       {/* Header Band */}
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col items-start gap-4">
@@ -123,6 +143,14 @@ export default function TermsAndConditionsPage() {
           </div>
         </div>
       </section>
+      {(cmsPage?.content.sections?.length ?? 0) > 0 && (
+        <PageBuilderRenderer
+          sections={cmsPage!.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+        />
+      )}
+      <CustomCodeInjector customFooter={cmsPage?.customFooter} slot="footer" />
     </main>
   );
 }

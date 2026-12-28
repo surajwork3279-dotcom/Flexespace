@@ -2,8 +2,13 @@ import crypto from "crypto";
 import fs from "fs/promises";
 import path from "path";
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/auth";
-import { ensureUploadsDir, UPLOADS_DIR } from "@/lib/store";
+import { requirePermission } from "@/lib/auth";
+import {
+  ensureUploadsDir,
+  recordAuditLog,
+  registerMediaAsset,
+  UPLOADS_DIR,
+} from "@/lib/store";
 
 const ALLOWED_MIME_EXTENSIONS: Record<string, string> = {
   "image/jpeg": ".jpg",
@@ -16,14 +21,15 @@ const ALLOWED_MIME_EXTENSIONS: Record<string, string> = {
 };
 
 export async function POST(request: Request) {
-  const authenticated = await isAdminAuthenticated();
-  if (!authenticated) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requirePermission("media:write");
+  if (auth.errorResponse || !auth.user) return auth.errorResponse!;
 
   try {
     const formData = await request.formData();
     const file = formData.get("file");
+    const altText = String(formData.get("altText") || "");
+    const caption = String(formData.get("caption") || "");
+    const title = String(formData.get("title") || "");
 
     if (!file || !(file instanceof File)) {
       return NextResponse.json(
@@ -53,7 +59,7 @@ export async function POST(request: Request) {
 
     if (!ext) {
       return NextResponse.json(
-        { error: "Unsupported image type. Use JPG, PNG, WebP, GIF, or AVIF." },
+        { error: "Unsupported image type. Use JPG, PNG, WebP, GIF, AVIF, or SVG." },
         { status: 400 },
       );
     }
@@ -63,10 +69,33 @@ export async function POST(request: Request) {
     await ensureUploadsDir();
     await fs.writeFile(path.join(UPLOADS_DIR, safeName), buffer);
 
+    const url = `/api/uploads/${safeName}`;
+    const asset = await registerMediaAsset({
+      filename: safeName,
+      originalName: file.name,
+      url,
+      mimeType: file.type || "image/jpeg",
+      sizeBytes: buffer.length,
+      altText,
+      caption,
+      title,
+      folder: "uploads",
+      uploadedBy: auth.user.username,
+    });
+
+    await recordAuditLog({
+      user: auth.user,
+      action: "upload_media",
+      entityType: "media",
+      entityId: asset.id,
+      details: { filename: asset.filename, url: asset.url },
+    });
+
     return NextResponse.json({
       ok: true,
-      url: `/api/uploads/${safeName}`,
+      url,
       filename: safeName,
+      asset,
     });
   } catch (err) {
     console.error("[POST /api/upload] Failed to upload image:", err);

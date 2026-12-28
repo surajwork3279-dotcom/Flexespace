@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { AdminDashboard } from "@/components/AdminDashboard";
-import { isAdminAuthenticated } from "@/lib/auth";
-import { getBlogs, getProperties } from "@/lib/store";
+import { getCurrentUser } from "@/lib/auth";
+import {
+  getAllSettings,
+  getBlogs,
+  getProperties,
+  listPages,
+} from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard — Flexespaces CMS",
+  title: "Admin Dashboard — Flexespaces CMS & SEO",
   robots: {
     index: false,
     follow: false,
@@ -14,16 +19,23 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPage() {
-  const authenticated = await isAdminAuthenticated();
-  const [properties, blogs] = authenticated
-    ? await Promise.all([getProperties(), getBlogs()])
-    : [[], []];
+  const user = await getCurrentUser();
+  const [pages, properties, blogs, settings] = user
+    ? await Promise.all([
+        listPages(),
+        getProperties(),
+        getBlogs(),
+        getAllSettings(),
+      ])
+    : [[], [], [], null];
 
   return (
     <AdminDashboard
-      initialAuthenticated={authenticated}
+      initialUser={user}
+      initialPages={pages}
       initialProperties={properties}
       initialBlogs={blogs}
+      initialSettings={settings}
     />
   );
 }

@@ -263,7 +263,13 @@ export function BlogPostView({
                     ariaLabel="Publish date"
                   />
                 ) : (
-                  <span>{formatBlogDate(post.date)}</span>
+                  <span>
+                    {formatBlogDate(post.date)}
+                    {post.updatedAt &&
+                    post.updatedAt.slice(0, 10) !== (post.date || "").slice(0, 10)
+                      ? ` · Updated ${formatBlogDate(post.updatedAt)}`
+                      : ""}
+                  </span>
                 )}
               </div>
             </div>

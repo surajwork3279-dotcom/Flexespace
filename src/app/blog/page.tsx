@@ -1,34 +1,54 @@
 import type { Metadata } from "next";
 import { BlogsCatalogClient } from "@/components/BlogsCatalogClient";
-import { getBlogs } from "@/lib/store";
+import { PageBuilderRenderer } from "@/components/sections/PageBuilderRenderer";
+import { CustomCodeInjector } from "@/components/seo/CustomCodeInjector";
+import { JsonLdRenderer } from "@/components/seo/JsonLdRenderer";
+import {
+  generateCmsRouteMetadata,
+  resolvePageSchemas,
+} from "@/lib/seo/page-loader";
+import { getAllSettings, getBlogs, getPageBySlug } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title:
-    "Blog — Flexespaces Journal | Coworking & Coliving Insights in Gurugram",
-  description:
-    "Guides, workplace benchmarks, and Gurugram commercial real estate insights covering flexible desks, turnkey managed offices, and corporate coliving.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return generateCmsRouteMetadata("/blogs", {
+    title:
+      "Blog — Flexespaces Journal | Coworking & Coliving Insights in Gurugram",
+    description:
+      "Guides, workplace benchmarks, and Gurugram commercial real estate insights covering flexible desks, turnkey managed offices, and corporate coliving.",
+  });
+}
 
 export default async function BlogIndexPage() {
-  const posts = await getBlogs({ publishedOnly: true });
+  const [posts, cmsPage, settings] = await Promise.all([
+    getBlogs({ publishedOnly: true }),
+    getPageBySlug("/blogs"),
+    getAllSettings(),
+  ]);
+
+  const schemas = resolvePageSchemas(cmsPage, settings.global_faqs);
 
   return (
     <main id="top" className="flex-1">
+      <JsonLdRenderer entities={schemas} />
+      <CustomCodeInjector customHead={cmsPage?.customHead} slot="head" />
+
       {/* 1. Blog Hero Header */}
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
           <div className="lg:col-span-8 flex flex-col items-start gap-4">
             <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
-              Flexespaces Journal · Workspace &amp; Stay Insights
+              {cmsPage?.content.heroEyebrow ||
+                "Flexespaces Journal · Workspace & Stay Insights"}
             </span>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-              Insights on Coworking, Managed Offices &amp; Coliving.
+              {cmsPage?.content.h1 ||
+                "Insights on Coworking, Managed Offices & Coliving."}
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl">
-              Practical playbooks for corporates, startups, SMEs, and HR leaders
-              evaluating offices and team residences across Gurugram.
+              {cmsPage?.content.subtitle ||
+                "Practical playbooks for corporates, startups, SMEs, and HR leaders evaluating offices and team residences across Gurugram."}
             </p>
           </div>
 
@@ -62,6 +82,14 @@ export default async function BlogIndexPage() {
         </div>
       </section>
 
+      {(cmsPage?.content.sections?.length ?? 0) > 0 && (
+        <PageBuilderRenderer
+          sections={cmsPage!.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+        />
+      )}
+
       {/* 3. Bottom CTA Band */}
       <section
         id="contact"
@@ -92,6 +120,8 @@ export default async function BlogIndexPage() {
           </div>
         </div>
       </section>
+
+      <CustomCodeInjector customFooter={cmsPage?.customFooter} slot="footer" />
     </main>
   );
 }

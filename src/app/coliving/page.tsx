@@ -1,21 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ReadMoreCard } from "@/components/ReadMoreCard";
-import { getPropertyById } from "@/lib/store";
+import { PageBuilderRenderer } from "@/components/sections/PageBuilderRenderer";
+import { CustomCodeInjector } from "@/components/seo/CustomCodeInjector";
+import { JsonLdRenderer } from "@/components/seo/JsonLdRenderer";
+import {
+  generateCmsRouteMetadata,
+  resolvePageSchemas,
+} from "@/lib/seo/page-loader";
+import { getAllSettings, getPageBySlug, getPropertyById } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Flexespaces — Coliving Residences in Gurugram",
-  description:
-    "Located in a peaceful residential neighborhood separate from our coworking hubs, Flexespaces Residences delivers hotel-grade monthly stays, private floors, and full corporate guest houses—without rigid leases or unpredictable hotel tariffs.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return generateCmsRouteMetadata("/coliving", {
+    title: "Flexespaces — Coliving Residences in Gurugram",
+    description:
+      "Located in a peaceful residential neighborhood separate from our coworking hubs, Flexespaces Residences delivers hotel-grade monthly stays, private floors, and full corporate guest houses—without rigid leases or unpredictable hotel tariffs.",
+  });
+}
 
 export default async function ColivingPage() {
-  const residences = await getPropertyById("residences");
+  const [residences, cmsPage, settings] = await Promise.all([
+    getPropertyById("residences"),
+    getPageBySlug("/coliving"),
+    getAllSettings(),
+  ]);
+  const schemas = resolvePageSchemas(cmsPage, settings.global_faqs);
+
+  if (
+    cmsPage?.content.renderMode === "builder" &&
+    (cmsPage.content.sections?.length ?? 0) > 0
+  ) {
+    return (
+      <main id="top" className="flex-1">
+        <JsonLdRenderer entities={schemas} />
+        <CustomCodeInjector customHead={cmsPage.customHead} slot="head" />
+        <PageBuilderRenderer
+          sections={cmsPage.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+        />
+        <CustomCodeInjector customFooter={cmsPage.customFooter} slot="footer" />
+      </main>
+    );
+  }
 
   return (
     <main id="top" className="flex-1">
+      <JsonLdRenderer entities={schemas} />
+      <CustomCodeInjector customHead={cmsPage?.customHead} slot="head" />
       {/* 1. Coliving Pillar Hero */}
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
@@ -338,6 +372,14 @@ export default async function ColivingPage() {
         </div>
       </section>
 
+      {(cmsPage?.content.sections?.length ?? 0) > 0 && (
+        <PageBuilderRenderer
+          sections={cmsPage!.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+        />
+      )}
+
       {/* 5. Bottom CTA Band */}
       <section
         id="contact"
@@ -368,6 +410,7 @@ export default async function ColivingPage() {
           </div>
         </div>
       </section>
+      <CustomCodeInjector customFooter={cmsPage?.customFooter} slot="footer" />
     </main>
   );
 }

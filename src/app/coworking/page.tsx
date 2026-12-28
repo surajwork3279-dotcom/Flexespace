@@ -1,24 +1,56 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ReadMoreCard } from "@/components/ReadMoreCard";
-import { getPropertyById } from "@/lib/store";
+import { PageBuilderRenderer } from "@/components/sections/PageBuilderRenderer";
+import { CustomCodeInjector } from "@/components/seo/CustomCodeInjector";
+import { JsonLdRenderer } from "@/components/seo/JsonLdRenderer";
+import {
+  generateCmsRouteMetadata,
+  resolvePageSchemas,
+} from "@/lib/seo/page-loader";
+import { getAllSettings, getPageBySlug, getPropertyById } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Flexespaces — Coworking Spaces in Gurugram",
-  description:
-    "Backed by the Flexettle real estate ecosystem, our coworking hubs in Sector 32 & Udyog Vihar eliminate fit-out CapEx and rigid leases—giving startups, MSMEs, SMEs, and corporates move-in ready desks, private cabins, and managed offices from Day 1.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return generateCmsRouteMetadata("/coworking", {
+    title: "Flexespaces — Coworking Spaces in Gurugram",
+    description:
+      "Backed by the Flexettle real estate ecosystem, our coworking hubs in Sector 32 & Udyog Vihar eliminate fit-out CapEx and rigid leases—giving startups, MSMEs, SMEs, and corporates move-in ready desks, private cabins, and managed offices from Day 1.",
+  });
+}
 
 export default async function CoworkingPage() {
-  const [sector32, udyogVihar] = await Promise.all([
+  const [sector32, udyogVihar, cmsPage, settings] = await Promise.all([
     getPropertyById("sector-32"),
     getPropertyById("udyog-vihar"),
+    getPageBySlug("/coworking"),
+    getAllSettings(),
   ]);
+  const schemas = resolvePageSchemas(cmsPage, settings.global_faqs);
+
+  if (
+    cmsPage?.content.renderMode === "builder" &&
+    (cmsPage.content.sections?.length ?? 0) > 0
+  ) {
+    return (
+      <main id="top" className="flex-1">
+        <JsonLdRenderer entities={schemas} />
+        <CustomCodeInjector customHead={cmsPage.customHead} slot="head" />
+        <PageBuilderRenderer
+          sections={cmsPage.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+        />
+        <CustomCodeInjector customFooter={cmsPage.customFooter} slot="footer" />
+      </main>
+    );
+  }
 
   return (
     <main id="top" className="flex-1">
+      <JsonLdRenderer entities={schemas} />
+      <CustomCodeInjector customHead={cmsPage?.customHead} slot="head" />
       {/* 1. Coworking Pillar Hero */}
       <section className="bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
@@ -414,6 +446,14 @@ export default async function CoworkingPage() {
         </div>
       </section>
 
+      {(cmsPage?.content.sections?.length ?? 0) > 0 && (
+        <PageBuilderRenderer
+          sections={cmsPage!.content.sections}
+          globalTestimonials={settings.global_testimonials}
+          globalFaqs={settings.global_faqs}
+        />
+      )}
+
       {/* 6. Bottom CTA Band */}
       <section
         id="contact"
@@ -444,6 +484,7 @@ export default async function CoworkingPage() {
           </div>
         </div>
       </section>
+      <CustomCodeInjector customFooter={cmsPage?.customFooter} slot="footer" />
     </main>
   );
 }

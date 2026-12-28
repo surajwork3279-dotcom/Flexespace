@@ -1,1 +1,1 @@
-export { dynamic, metadata, default } from "@/app/blog/page";
+export { dynamic, generateMetadata, default } from "@/app/blog/page";

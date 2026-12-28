@@ -1,7 +1,12 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/auth";
-import { getPropertyById, updateProperty } from "@/lib/store";
+import { requirePermission } from "@/lib/auth";
+import {
+  createRevision,
+  getPropertyById,
+  recordAuditLog,
+  updateProperty,
+} from "@/lib/store";
 import type { PropertyData } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -34,10 +39,8 @@ export async function PUT(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
-  const authenticated = await isAdminAuthenticated();
-  if (!authenticated) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const auth = await requirePermission("properties:write");
+  if (auth.errorResponse || !auth.user) return auth.errorResponse!;
 
   const { id } = await context.params;
   const normalized = normalizePropertyId(id);
@@ -49,6 +52,7 @@ export async function PUT(
   }
 
   try {
+    const previous = await getPropertyById(normalized);
     const payload = (await request.json()) as PropertyData;
     const saved = await updateProperty(normalized, payload);
     if (!saved) {
@@ -57,6 +61,23 @@ export async function PUT(
         { status: 404 },
       );
     }
+
+    if (previous) {
+      await createRevision({
+        entityType: "property",
+        entityId: saved.id,
+        snapshot: saved,
+        changeSummary: `Updated property "${saved.name}"`,
+        actor: auth.user,
+      });
+    }
+    await recordAuditLog({
+      user: auth.user,
+      action: "update_property",
+      entityType: "property",
+      entityId: saved.id,
+      details: { name: saved.name },
+    });
 
     revalidatePath("/");
     revalidatePath("/coworking");
