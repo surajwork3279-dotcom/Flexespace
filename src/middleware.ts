@@ -7,6 +7,7 @@ interface CachedRedirectEntry {
 }
 
 let cachedRedirects: Record<string, CachedRedirectEntry> = {};
+let cachedDiscourageSearchEngines = false;
 let cacheExpiresAt = 0;
 
 const STATIC_EXT_REGEX =
@@ -17,12 +18,16 @@ function normalizePath(pathname: string): string {
   return pathname.replace(/\/+$/, "").toLowerCase();
 }
 
-async function getRedirectMap(
-  request: NextRequest,
-): Promise<Record<string, CachedRedirectEntry>> {
+async function getRoutingState(request: NextRequest): Promise<{
+  redirects: Record<string, CachedRedirectEntry>;
+  discourageSearchEngines: boolean;
+}> {
   const now = Date.now();
   if (now < cacheExpiresAt) {
-    return cachedRedirects;
+    return {
+      redirects: cachedRedirects,
+      discourageSearchEngines: cachedDiscourageSearchEngines,
+    };
   }
 
   try {
@@ -34,8 +39,10 @@ async function getRedirectMap(
     if (res.ok) {
       const data = (await res.json()) as {
         redirects?: Record<string, CachedRedirectEntry>;
+        discourageSearchEngines?: boolean;
       };
       cachedRedirects = data.redirects || {};
+      cachedDiscourageSearchEngines = Boolean(data.discourageSearchEngines);
       // Short 1.5s TTL keeps performance fast while reflecting CMS edits almost immediately
       cacheExpiresAt = now + 1500;
     }
@@ -43,7 +50,10 @@ async function getRedirectMap(
     // Fail open if internal lookup is momentarily unavailable during cold boot
   }
 
-  return cachedRedirects;
+  return {
+    redirects: cachedRedirects,
+    discourageSearchEngines: cachedDiscourageSearchEngines,
+  };
 }
 
 export async function middleware(request: NextRequest) {
@@ -72,9 +82,10 @@ export async function middleware(request: NextRequest) {
     });
   }
 
-  // Check active managed redirects
+  // Check active managed redirects & global noindex guard
   const normalized = normalizePath(pathname);
-  const map = await getRedirectMap(request);
+  const { redirects: map, discourageSearchEngines } =
+    await getRoutingState(request);
   const match = map[normalized];
 
   if (match && match.targetUrl) {
@@ -97,12 +108,26 @@ export async function middleware(request: NextRequest) {
       // Ignore hit tracking failure
     }
 
-    return NextResponse.redirect(destination, match.statusCode);
+    const redirResponse = NextResponse.redirect(destination, match.statusCode);
+    if (discourageSearchEngines) {
+      redirResponse.headers.set(
+        "X-Robots-Tag",
+        "noindex, nofollow, noarchive, nosnippet",
+      );
+    }
+    return redirResponse;
   }
 
-  return NextResponse.next({
+  const response = NextResponse.next({
     request: { headers: requestHeaders },
   });
+  if (discourageSearchEngines) {
+    response.headers.set(
+      "X-Robots-Tag",
+      "noindex, nofollow, noarchive, nosnippet",
+    );
+  }
+  return response;
 }
 
 export const config = {

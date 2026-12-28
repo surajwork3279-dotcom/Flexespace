@@ -59,6 +59,22 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
     },
+    ...(settings.site_global.discourageSearchEngines
+      ? {
+          robots: {
+            index: false,
+            follow: false,
+            noarchive: true,
+            nosnippet: true,
+            googleBot: {
+              index: false,
+              follow: false,
+              noarchive: true,
+              nosnippet: true,
+            },
+          },
+        }
+      : {}),
   };
 }
 
@@ -80,6 +96,12 @@ export default async function RootLayout({
       className={`${redHatText.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
     >
       <head>
+        {settings.site_global.discourageSearchEngines && (
+          <>
+            <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+            <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+          </>
+        )}
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"

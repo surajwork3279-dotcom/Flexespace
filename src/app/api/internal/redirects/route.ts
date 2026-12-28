@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
-import { incrementRedirectHit, listRedirects } from "@/lib/store";
+import { getSetting, incrementRedirectHit, listRedirects } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const active = await listRedirects({ activeOnly: true });
+    const [active, siteGlobal] = await Promise.all([
+      listRedirects({ activeOnly: true }),
+      getSetting("site_global"),
+    ]);
     const map: Record<string, { targetUrl: string; statusCode: 301 | 302 }> = {};
     for (const r of active) {
       map[r.sourcePath] = {
@@ -14,7 +17,10 @@ export async function GET() {
       };
     }
     return NextResponse.json(
-      { redirects: map },
+      {
+        redirects: map,
+        discourageSearchEngines: Boolean(siteGlobal.discourageSearchEngines),
+      },
       {
         headers: {
           "Cache-Control": "no-store, max-age=0",
@@ -23,7 +29,10 @@ export async function GET() {
     );
   } catch (err) {
     console.error("[GET /api/internal/redirects] Error:", err);
-    return NextResponse.json({ redirects: {} }, { status: 200 });
+    return NextResponse.json(
+      { redirects: {}, discourageSearchEngines: false },
+      { status: 200 },
+    );
   }
 }
 
