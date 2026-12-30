@@ -493,6 +493,9 @@ export interface BlogPost {
   imageAlt: string;
   imageCaption?: string;
   blocks: BlogBlock[];
+  faqs?: FaqItem[];
+  faqEyebrow?: string;
+  faqHeading?: string;
   seo?: SeoMetadata;
   schemas?: PageSchemaEntity[];
   autoSchemaEnabled?: boolean;

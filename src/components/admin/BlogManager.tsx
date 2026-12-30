@@ -55,6 +55,9 @@ function createEmptyBlog(): BlogPost {
         text: "Start writing your article body here...",
       },
     ],
+    faqs: [],
+    faqEyebrow: "CLARITY & GOVERNANCE",
+    faqHeading: "Frequently Asked Questions",
     seo: createDefaultSeo({
       metaTitle: "Untitled Article — Flexespaces Blog",
       metaDescription: "",
@@ -728,6 +731,151 @@ export function BlogManager({
                   </div>
                 ))}
               </div>
+            </div>
+
+            {/* Per-Blog FAQ Accordion Editor */}
+            <div className="rounded-lg bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 className="font-title text-title-md text-light-on-surface">
+                    Blog FAQ Accordion ({(editing.faqs || []).length} custom item
+                    {(editing.faqs || []).length === 1 ? "" : "s"})
+                  </h4>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">
+                    Every blog renders an expandable FAQ accordion below the article and emits <code>FAQPage</code> JSON-LD. Add blog-specific FAQs here (or leave empty to automatically inherit Global FAQs).
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setEditing({
+                      ...editing,
+                      faqs: [
+                        ...(editing.faqs || []),
+                        {
+                          id: `bfaq-${Date.now()}`,
+                          question: `Q${(editing.faqs || []).length + 1}: New Frequently Asked Question?`,
+                          answer: "Write a clear, helpful answer...",
+                        },
+                      ],
+                    })
+                  }
+                  className="rounded border border-light-primary text-light-primary hover:bg-light-primary-container px-3 py-1.5 font-label text-label-sm shrink-0"
+                >
+                  + Add FAQ Item
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-label text-label-sm mb-1">
+                    FAQ Section Eyebrow
+                  </label>
+                  <input
+                    type="text"
+                    value={editing.faqEyebrow || "CLARITY & GOVERNANCE"}
+                    onChange={(e) =>
+                      setEditing({ ...editing, faqEyebrow: e.target.value })
+                    }
+                    className="w-full rounded border border-light-outline-variant px-3 py-1.5 font-body text-body-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block font-label text-label-sm mb-1">
+                    FAQ Section Heading
+                  </label>
+                  <input
+                    type="text"
+                    value={editing.faqHeading || "Frequently Asked Questions"}
+                    onChange={(e) =>
+                      setEditing({ ...editing, faqHeading: e.target.value })
+                    }
+                    className="w-full rounded border border-light-outline-variant px-3 py-1.5 font-body text-body-sm"
+                  />
+                </div>
+              </div>
+
+              {(editing.faqs || []).length === 0 ? (
+                <div className="rounded-md bg-light-surface-container-low border border-dashed border-light-outline-variant p-4 font-body text-body-sm text-light-on-surface-variant">
+                  No custom FAQs added for this post yet — it will automatically display the Global FAQs accordion on the live blog page. Click <strong>+ Add FAQ Item</strong> to customize FAQs specifically for this article.
+                </div>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  {(editing.faqs || []).map((faq, fIdx) => (
+                    <div
+                      key={faq.id}
+                      className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-2"
+                    >
+                      <div className="flex gap-2 items-center">
+                        <input
+                          type="text"
+                          value={faq.question}
+                          onChange={(e) => {
+                            const next = [...(editing.faqs || [])];
+                            next[fIdx] = { ...faq, question: e.target.value };
+                            setEditing({ ...editing, faqs: next });
+                          }}
+                          placeholder="Question"
+                          className="flex-1 rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm"
+                        />
+                        <button
+                          type="button"
+                          disabled={fIdx === 0}
+                          onClick={() => {
+                            const next = [...(editing.faqs || [])];
+                            const [m] = next.splice(fIdx, 1);
+                            next.splice(fIdx - 1, 0, m);
+                            setEditing({ ...editing, faqs: next });
+                          }}
+                          title="Move up"
+                          className="px-2 py-1 rounded border border-light-outline-variant bg-light-surface disabled:opacity-30"
+                        >
+                          ↑
+                        </button>
+                        <button
+                          type="button"
+                          disabled={fIdx === (editing.faqs || []).length - 1}
+                          onClick={() => {
+                            const next = [...(editing.faqs || [])];
+                            const [m] = next.splice(fIdx, 1);
+                            next.splice(fIdx + 1, 0, m);
+                            setEditing({ ...editing, faqs: next });
+                          }}
+                          title="Move down"
+                          className="px-2 py-1 rounded border border-light-outline-variant bg-light-surface disabled:opacity-30"
+                        >
+                          ↓
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setEditing({
+                              ...editing,
+                              faqs: (editing.faqs || []).filter(
+                                (x) => x.id !== faq.id,
+                              ),
+                            })
+                          }
+                          className="px-2 py-1 font-label text-label-sm text-light-error"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                      <textarea
+                        rows={2}
+                        value={faq.answer}
+                        onChange={(e) => {
+                          const next = [...(editing.faqs || [])];
+                          next[fIdx] = { ...faq, answer: e.target.value };
+                          setEditing({ ...editing, faqs: next });
+                        }}
+                        placeholder="Answer"
+                        className="rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-sm"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}

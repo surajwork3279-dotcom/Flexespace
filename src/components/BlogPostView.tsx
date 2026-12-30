@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { DEFAULT_FAQS } from "@/lib/db/cms-seed";
 import { formatBlogDate } from "@/lib/date";
-import type { BlogBlock, BlogPost } from "@/lib/types";
+import type { BlogBlock, BlogPost, FaqItem } from "@/lib/types";
 import { ImageDropzone } from "./ImageDropzone";
 import { InlineEditable } from "./InlineEditable";
 import { RichInlineText } from "./RichInlineText";
+import { FaqAccordionBlock } from "./sections/FaqAccordionBlock";
 
 interface BlogPostViewProps {
   post: BlogPost;
   relatedPosts?: BlogPost[];
+  fallbackFaqs?: FaqItem[];
   editable?: boolean;
   slugTouched?: boolean;
   onSlugTouched?: () => void;
@@ -47,11 +50,18 @@ function estimateReadTime(blocks: BlogBlock[]): string {
 export function BlogPostView({
   post,
   relatedPosts = [],
+  fallbackFaqs = DEFAULT_FAQS,
   editable = false,
   slugTouched = false,
   onSlugTouched,
   onChange,
 }: BlogPostViewProps) {
+  const effectiveFaqs =
+    post.faqs && post.faqs.length > 0
+      ? post.faqs
+      : fallbackFaqs.length > 0
+        ? fallbackFaqs
+        : DEFAULT_FAQS;
   const [newTag, setNewTag] = useState("");
   const paragraphRefs = useRef<Record<string, HTMLTextAreaElement | null>>({});
 
@@ -980,9 +990,20 @@ export function BlogPostView({
         </div>
       </article>
 
-      {/* 2. Related Articles (Public View Only) */}
+      {/* 2. Blog FAQ Accordion (Shown on Every Blog Post) */}
+      {!editable && effectiveFaqs.length > 0 && (
+        <FaqAccordionBlock
+          id="faq"
+          eyebrow={post.faqEyebrow || "CLARITY & GOVERNANCE"}
+          heading={post.faqHeading || "Frequently Asked Questions"}
+          items={effectiveFaqs}
+          background="slate"
+        />
+      )}
+
+      {/* 3. Related Articles (Public View Only) */}
       {!editable && relatedPosts.length > 0 && (
-        <section className="bg-light-surface-container-low border-b border-light-outline-variant">
+        <section className="bg-light-surface border-b border-light-outline-variant">
           <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="flex flex-col gap-2">
@@ -1071,11 +1092,11 @@ export function BlogPostView({
         </section>
       )}
 
-      {/* 3. Contact CTA Band (Public View Only) */}
+      {/* 4. Contact CTA Band (Public View Only) */}
       {!editable && (
         <section
           id="contact"
-          className="bg-light-surface border-b border-light-outline-variant"
+          className="bg-light-surface-container-low border-b border-light-outline-variant"
         >
           <div className="max-w-7xl mx-auto px-5 md:px-page-margin py-section-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col gap-2 max-w-2xl">
