@@ -3,6 +3,10 @@
 import { useEffect, useState } from "react";
 import type { InquirySource } from "@/lib/types";
 
+const WEB3FORMS_ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  "cbad4130-2203-4498-ad58-c8799c8c520f";
+
 interface InquiryModalProps {
   open: boolean;
   source: InquirySource;
@@ -36,6 +40,7 @@ export function InquiryModal({ open, source, onClose }: InquiryModalProps) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -83,27 +88,88 @@ export function InquiryModal({ open, source, onClose }: InquiryModalProps) {
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          source,
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          notes: notes.trim(),
+      const cleanName = name.trim();
+      const cleanEmail = email.trim();
+      const cleanPhone = phone.trim();
+      const cleanNotes = notes.trim();
+      const inquiryLabel =
+        source === "partner"
+          ? "Partner With Us (Landlords & Property Owners)"
+          : "Careers at Flexespaces";
+
+      const [web3Result, dbResult] = await Promise.allSettled([
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            from_name: "Flexespaces Website",
+            subject:
+              source === "partner"
+                ? `New Partner Inquiry from ${cleanName} — Flexespaces`
+                : `New Careers Inquiry from ${cleanName} — Flexespaces`,
+            replyto: cleanEmail,
+            name: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
+            inquiry_type: inquiryLabel,
+            message: cleanNotes || "No additional notes provided.",
+            botcheck,
+          }),
+        }).then(async (r) => {
+          const json = (await r.json().catch(() => ({}))) as {
+            success?: boolean;
+            message?: string;
+          };
+          return { ok: r.ok && Boolean(json.success), message: json.message };
         }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
-        setError(data.error || "Unable to submit right now. Please try again.");
+        fetch("/api/inquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            source,
+            name: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
+            notes: cleanNotes,
+          }),
+        }).then(async (r) => {
+          const json = (await r.json().catch(() => ({}))) as {
+            ok?: boolean;
+            error?: string;
+          };
+          return { ok: r.ok && Boolean(json.ok), error: json.error };
+        }),
+      ]);
+
+      const web3Ok =
+        web3Result.status === "fulfilled" && web3Result.value.ok;
+      const dbOk = dbResult.status === "fulfilled" && dbResult.value.ok;
+
+      if (!web3Ok) {
+        const web3Msg =
+          web3Result.status === "fulfilled" && web3Result.value.message
+            ? web3Result.value.message
+            : "Unable to send email notification right now. Please try again.";
+        if (!dbOk) {
+          setError(web3Msg);
+          return;
+        }
+        // Saved in DB but email delivery failed — surface a clear error if Web3Forms rejected it
+        console.error("[InquiryModal] Web3Forms delivery error:", web3Msg);
+        setError(web3Msg);
         return;
       }
+
       setSubmitted(true);
       setName("");
       setEmail("");
       setPhone("");
       setNotes("");
+      setBotcheck(false);
     } catch {
       setError("Network error while submitting. Please try again.");
     } finally {
@@ -186,6 +252,17 @@ export function InquiryModal({ open, source, onClose }: InquiryModalProps) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+            <input
+              type="checkbox"
+              name="botcheck"
+              checked={botcheck}
+              onChange={(e) => setBotcheck(e.target.checked)}
+              className="hidden"
+              style={{ display: "none" }}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             {error && (
               <div
                 role="alert"
